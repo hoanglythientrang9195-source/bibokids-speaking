@@ -217,10 +217,55 @@
         box-shadow: none !important;
       }
     }
+
+    /* Parent View-Only Mode locks */
+    body.parent-readonly .teacher-only {
+      display: none !important;
+    }
+    body.parent-readonly input,
+    body.parent-readonly select,
+    body.parent-readonly textarea {
+      pointer-events: none;
+      background-color: #fafaf9 !important;
+      color: #1c1917 !important;
+    }
+    body.parent-readonly .score-btn {
+      pointer-events: none;
+      cursor: default !important;
+    }
   </style>
 </head>
 <body class="min-h-screen py-4 px-3 sm:px-6 lg:px-8 font-sans antialiased">
   <div class="max-w-5xl mx-auto space-y-5">
+    <!-- Parent View-Only Mode Banner -->
+    <div
+      id="parentModeBanner"
+      class="hidden bg-gradient-to-r from-sky-50 via-emerald-50 to-amber-50 border-2 border-emerald-300 rounded-3xl px-4 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
+          👨‍👩‍👧‍👦
+        </span>
+        <div>
+          <p class="font-display font-bold text-sm sm:text-base text-emerald-900">
+            Chế độ Phụ huynh theo dõi · Chỉ xem / Parent Viewing Mode · Read-Only
+          </p>
+          <p class="text-xs text-stone-600">
+            Phụ huynh có thể chọn cấp độ, tìm tên con trong danh sách lớp để xem điểm 1–2–3, nhận xét và video Speaking (không thể chỉnh sửa).
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="exitParentPreviewBtn"
+        type="button"
+        onclick="toggleParentPreviewMode(false)"
+        class="hidden no-print px-3.5 py-2 rounded-2xl bg-bee-brown hover:bg-stone-800 text-white font-bold text-xs sm:text-sm transition shadow-2xs"
+      >
+        ← Quay lại chế độ Giáo viên / Back to Teacher Mode
+      </button>
+    </div>
+
     <!-- Top Level Switcher & Utility Bar -->
     <header class="no-print bg-white/95 backdrop-blur border-2 border-amber-200 rounded-3xl px-4 py-3.5 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -233,11 +278,19 @@
             🐝
           </span>
           <div>
-            <p id="headerMainTitle" class="font-display font-bold text-base sm:text-lg text-bee-brown leading-tight">
-              Project B · BIBOKIDS Speaking Assessment — Bee-ginner (3–4 tuổi)
-            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <p id="headerMainTitle" class="font-display font-bold text-base sm:text-lg text-bee-brown leading-tight">
+                Project B · BIBOKIDS Speaking Assessment — Bee-ginner (3–4 tuổi)
+              </p>
+              <span
+                id="syncStatusBadge"
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200"
+              >
+                ⏳ Đang kết nối / Syncing...
+              </span>
+            </div>
             <p id="headerSubTitle" class="text-xs text-stone-600">
-              Phiếu đánh giá nói tiếng Anh mầm non · Thang điểm 1–2–3 · Lưu riêng từng cấp độ
+              Song ngữ Việt – Anh · Thang điểm 1–2–3 · Danh sách học sinh &amp; Link chia sẻ Phụ huynh
             </p>
           </div>
         </div>
@@ -307,25 +360,43 @@
             <span>📖</span>
             <span id="guideBtnLabel">Tiêu chí 3–4 tuổi</span>
           </button>
+
+          <button
+            type="button"
+            onclick="toggleParentPreviewMode(true)"
+            class="teacher-only px-3 py-1.5 rounded-2xl bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-900 font-semibold text-xs sm:text-sm border border-sky-200 transition flex items-center gap-1.5"
+          >
+            <span>👁️</span>
+            <span>Xem thử góc nhìn Phụ huynh / Parent Preview</span>
+          </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="copyParentShareLink()"
+            class="teacher-only px-3.5 py-1.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5"
+          >
+            <span>🔗</span>
+            <span>Chia sẻ cho Phụ huynh / Share Parent Link</span>
+          </button>
+
           <button
             type="button"
             onclick="copyParentReport()"
             class="px-3 py-1.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 font-semibold text-xs sm:text-sm border border-emerald-200 transition flex items-center gap-1.5"
           >
             <span>📋</span>
-            <span>Copy báo cáo</span>
+            <span>Copy báo cáo / Report</span>
           </button>
 
           <button
             type="button"
             onclick="openResetModal()"
-            class="px-3 py-1.5 rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 font-semibold text-xs sm:text-sm border border-rose-200 transition flex items-center gap-1.5"
+            class="teacher-only px-3 py-1.5 rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 font-semibold text-xs sm:text-sm border border-rose-200 transition flex items-center gap-1.5"
           >
             <span>↺</span>
-            <span>Làm mới</span>
+            <span>Làm mới / Reset</span>
           </button>
 
           <button
@@ -334,11 +405,105 @@
             class="px-3.5 py-1.5 rounded-2xl bg-bee-orange hover:bg-amber-600 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5"
           >
             <span>🖨️</span>
-            <span>In phiếu</span>
+            <span>In phiếu / Print</span>
           </button>
         </div>
       </div>
     </header>
+
+    <!-- Collapsible Class Student Roster Panel -->
+    <section class="no-print themed-card border-2 rounded-[28px] shadow-sm overflow-hidden">
+      <div
+        role="button"
+        tabindex="0"
+        onclick="toggleSection('roster')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection('roster');}"
+        class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-white/40 transition select-none"
+      >
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-full bg-white border border-stone-200 text-bee-brown font-display font-bold text-xs sm:text-sm">
+            👨‍👩‍👧‍👦 DANH SÁCH LỚP / CLASS ROSTER
+          </span>
+          <span id="rosterLevelHeading" class="font-display font-bold text-base sm:text-lg text-bee-brown">
+            Bee-ginner (3–4 tuổi)
+          </span>
+          <span
+            id="rosterCountBadge"
+            class="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-bee-orange border border-stone-200"
+          >
+            1 học sinh / student
+          </span>
+          <span
+            id="rosterCodeBadge"
+            class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/80 text-stone-600 border border-stone-200"
+          >
+            Mã lớp / Roster ID: —
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="event.stopPropagation(); addNewStudent();"
+            class="teacher-only px-3.5 py-1.5 rounded-2xl bg-bee-orange hover:bg-amber-600 active:scale-95 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5"
+          >
+            <span>+</span>
+            <span>Thêm học sinh / Add Student</span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Thu gọn hoặc mở rộng danh sách lớp"
+            class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-bee-brown font-bold shadow-2xs shrink-0"
+          >
+            <span id="rosterChevron" class="transition-transform duration-300">▾</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="rosterPanel" class="collapse-panel">
+        <div class="collapse-inner">
+          <div class="px-5 pb-5 pt-2 space-y-3.5 bg-white/75 border-t border-stone-200/70">
+            <!-- Search & Class Filter Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+              <div class="sm:col-span-6 relative">
+                <input
+                  id="rosterSearchInput"
+                  type="text"
+                  placeholder="🔍 Tìm tên bé / Search student name..."
+                  oninput="renderStudentRoster()"
+                  class="w-full px-3.5 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-xs sm:text-sm font-semibold bg-white"
+                />
+              </div>
+              <div class="sm:col-span-4">
+                <select
+                  id="rosterClassFilter"
+                  onchange="renderStudentRoster()"
+                  class="w-full px-3 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-xs sm:text-sm font-semibold bg-white"
+                >
+                  <option value="">Tất cả nhóm lớp / All classes</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2 flex items-center justify-end">
+                <button
+                  type="button"
+                  onclick="duplicateCurrentStudent()"
+                  title="Nhân bản học sinh đang chọn / Duplicate current student"
+                  class="teacher-only w-full px-3 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs border border-stone-200 transition"
+                >
+                  📑 Nhân bản
+                </button>
+              </div>
+            </div>
+
+            <!-- Horizontal/Grid Student Cards -->
+            <div id="studentRosterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <!-- Student cards rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Collapsible Level-Specific Rubric Guide Banner -->
     <section id="rubricGuideCard" class="hidden no-print bg-white border-2 rounded-3xl p-4 sm:p-5 shadow-sm themed-table-wrap">
@@ -739,7 +904,7 @@
             <!-- Question Toolbar: Add Part + Collapse/Expand Individual Parts -->
             <div class="no-print flex flex-wrap items-center justify-between gap-2 themed-soft-box border rounded-2xl px-3.5 py-2.5">
               <div class="text-xs sm:text-sm text-stone-700 font-medium">
-                💡 Chọn số <strong class="text-rose-600">1</strong>, <strong class="text-amber-600">2</strong>, hoặc <strong class="text-emerald-600">3</strong> cho từng phần <strong>1 – 2 – 3</strong> (bấm lại số đang chọn để bỏ chọn).
+                💡 <span class="teacher-only">Chọn số <strong class="text-rose-600">1</strong>, <strong class="text-amber-600">2</strong>, hoặc <strong class="text-emerald-600">3</strong> cho từng phần <strong>1 – 2 – 3</strong> (bấm lại số đang chọn để bỏ chọn).</span><span id="parentTableHint" class="hidden">Bảng điểm đánh giá 3 phần <strong>1 – 2 – 3</strong> của bé theo 4 tiêu chí BIBOKIDS.</span>
               </div>
               <div class="flex items-center gap-2">
                 <button
@@ -752,7 +917,7 @@
                 <button
                   type="button"
                   onclick="addQuestion()"
-                  class="px-3 py-1.5 rounded-xl bg-bee-orange hover:bg-amber-600 text-white text-xs font-bold transition shadow-2xs"
+                  class="teacher-only px-3 py-1.5 rounded-xl bg-bee-orange hover:bg-amber-600 text-white text-xs font-bold transition shadow-2xs"
                 >
                   + Thêm phần
                 </button>
@@ -830,42 +995,49 @@
                     🎥
                   </span>
                   <div>
-                    <label for="speakingVideoUrl" class="font-display font-bold text-base sm:text-lg text-bee-brown block leading-tight">
-                      Link video Speaking của bé
+                    <label for="videoUrl" class="font-display font-bold text-base sm:text-lg text-bee-brown block leading-tight">
+                      Link video Speaking của bé / Student Speaking Video Link
                     </label>
                     <span class="text-xs text-stone-600">
-                      Hỗ trợ Google Drive, YouTube, Google Photos hoặc link video (.mp4) — Lưu riêng theo từng cấp độ
+                      Hỗ trợ Google Drive, YouTube, Google Photos hoặc link video (.mp4) — Lưu riêng theo từng học sinh
                     </span>
                   </div>
                 </div>
 
                 <!-- Quick Video Action Buttons -->
-                <div id="videoActionButtons" class="no-print hidden flex-wrap items-center gap-1.5">
+                <div class="no-print flex flex-wrap items-center gap-1.5">
+                  <span
+                    id="videoStatusBadge"
+                    class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200"
+                  >
+                    Chưa có link / No link
+                  </span>
+
                   <button
                     id="toggleVideoPreviewBtn"
                     type="button"
                     onclick="toggleVideoPreview()"
                     class="px-3 py-1.5 rounded-xl bg-bee-orange hover:bg-amber-600 text-white text-xs font-bold shadow-2xs transition flex items-center gap-1"
                   >
-                    <span id="toggleVideoPreviewIcon">▶️</span>
-                    <span id="toggleVideoPreviewLabel">Xem trực tiếp</span>
+                    <span>▶️</span>
+                    <span id="toggleVideoBtnText">Xem trực tiếp / Preview</span>
                   </button>
 
-                  <a
-                    id="openVideoExternalBtn"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-bee-brown border border-stone-300 text-xs font-bold transition flex items-center gap-1"
+                  <button
+                    id="openVideoTabBtn"
+                    type="button"
+                    onclick="openVideoInNewTab()"
+                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-bee-brown border border-stone-300 text-xs font-bold transition flex items-center gap-1 disabled:opacity-40"
                   >
                     <span>↗️</span>
-                    <span>Mở link</span>
-                  </a>
+                    <span>Mở link / Open</span>
+                  </button>
 
                   <button
+                    id="copyVideoLinkBtn"
                     type="button"
                     onclick="copyVideoLinkOnly()"
-                    class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center gap-1"
+                    class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center gap-1 disabled:opacity-40"
                   >
                     <span>🔗</span>
                     <span>Copy link</span>
@@ -875,7 +1047,7 @@
                     type="button"
                     onclick="clearVideoLink()"
                     title="Xóa link video"
-                    class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition"
+                    class="teacher-only px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition"
                   >
                     ✕
                   </button>
@@ -885,21 +1057,17 @@
               <!-- Input field -->
               <div class="relative">
                 <input
-                  id="speakingVideoUrl"
+                  id="videoUrl"
                   type="url"
                   inputmode="url"
                   placeholder="Dán link Google Drive, YouTube hoặc Google Photos bài kiểm tra của bé tại đây..."
-                  oninput="handleVideoUrlInput(this.value)"
-                  class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-white pr-10"
+                  oninput="handleVideoUrlChange()"
+                  class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-white"
                 />
-                <span
-                  id="videoPlatformBadge"
-                  class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-[11px] font-bold absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                ></span>
               </div>
 
               <!-- Helpful teacher sharing tip -->
-              <p class="no-print text-[11px] sm:text-xs text-stone-600 flex items-start gap-1.5">
+              <p class="teacher-only no-print text-[11px] sm:text-xs text-stone-600 flex items-start gap-1.5">
                 <span class="shrink-0">💡</span>
                 <span>
                   <strong>Mẹo gửi phụ huynh:</strong> Với Google Drive hãy bật quyền <em>“Bất kỳ ai có đường liên kết”</em>; với YouTube chọn chế độ <em>“Không công khai (Unlisted)”</em> để phụ huynh mở xem ngay trên điện thoại.
@@ -907,10 +1075,8 @@
               </p>
 
               <!-- Collapsible Embedded Video Player Container (hidden on print) -->
-              <div id="videoPreviewWrapper" class="no-print hidden pt-1">
-                <div class="rounded-2xl overflow-hidden border-2 border-stone-200 bg-stone-900 shadow-inner aspect-video max-h-[380px] mx-auto flex items-center justify-center">
-                  <div id="videoEmbedContainer" class="w-full h-full flex items-center justify-center"></div>
-                </div>
+              <div id="videoPreviewContainer" class="no-print hidden pt-1">
+                <div id="videoPlayerHost" class="w-full"></div>
               </div>
             </div>
 
@@ -924,14 +1090,14 @@
                   <button
                     type="button"
                     onclick="autoGenerateComment()"
-                    class="no-print px-2.5 py-1 rounded-full bg-bee-orange/15 hover:bg-bee-orange/25 text-bee-brown text-xs font-bold border border-bee-orange/40 transition"
+                    class="teacher-only no-print px-2.5 py-1 rounded-full bg-bee-orange/15 hover:bg-bee-orange/25 text-bee-brown text-xs font-bold border border-bee-orange/40 transition"
                   >
                     ✨ Gợi ý nhận xét theo điểm
                   </button>
                 </div>
 
-                <!-- Quick supportive comment chips dynamically tailored to Bee-ginner or Bee-yond -->
-                <div id="quickCommentsContainer" class="no-print flex flex-wrap gap-1.5">
+                <!-- Quick supportive comment chips dynamically tailored to Bee-little, Bee-ginner or Bee-yond -->
+                <div id="quickCommentsContainer" class="teacher-only no-print flex flex-wrap gap-1.5">
                   <!-- Populated dynamically via JS -->
                 </div>
               </div>
@@ -992,12 +1158,27 @@
     class="fixed bottom-5 right-5 z-50 hidden bg-bee-brown text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold border border-honey-300"
   ></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
     /**
      * Project B · BIBOKIDS Speaking Assessment (Bilingual VI + EN)
-     * - Displays Vietnamese & English side-by-side / dual-language across cover, student info,
-     *   3-part 1-2-3 speaking rubric, video link previewer, teacher comments, and parent report.
-     * - Supports 3 levels: Bee-little (1-2y pink), Bee-ginner (3-4y honey yellow), Bee-yond (5y green).
+     * - Multi-student Class Roster across Bee-little (1-2y), Bee-ginner (3-4y), and Bee-yond (5y).
+     * - Persists online via Firestore under /artifacts/{appId}/public/data/bibokids_rosters/{rosterId}
+     *   and mirrors to localStorage so teachers & parents can view across devices.
+     * - Supports Parent View-Only Mode (?roster=<id>&mode=parent) locking all edits.
      */
     const CRITERIA = [
       { key: 'wordUsage', vi: 'Vốn từ & Từ vựng', en: 'Word Usage' },
@@ -1012,7 +1193,7 @@
         name: 'Bee-little',
         ageBadge: '1–2 tuổi / 1–2 yrs',
         headerTitle: 'Project B · BIBOKIDS Speaking — Bee-little (1–2 tuổi / 1–2 yrs)',
-        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Lưu riêng từng cấp độ',
+        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Quản lý danh sách lớp & Chia sẻ Phụ huynh',
         coverBarTitle: 'Project B · Book 2 Assessment · Bee-little',
         studentCardHeading: 'Thông tin bé / Child Info (Bee-little · 1–2t / 1–2y)',
         classPlaceholder: 'VD: Bee-little A1 / Bee-little A1',
@@ -1104,7 +1285,7 @@
         name: 'Bee-ginner',
         ageBadge: '3–4 tuổi / 3–4 yrs',
         headerTitle: 'Project B · BIBOKIDS Speaking — Bee-ginner (3–4 tuổi / 3–4 yrs)',
-        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Lưu riêng từng cấp độ',
+        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Quản lý danh sách lớp & Chia sẻ Phụ huynh',
         coverBarTitle: 'Project B · Book 2 Assessment · Bee-ginner',
         studentCardHeading: 'Thông tin bé / Child Info (Bee-ginner · 3–4t / 3–4y)',
         classPlaceholder: 'VD: Bee-ginner A2 / Bee-ginner A2',
@@ -1195,7 +1376,7 @@
         name: 'Bee-yond',
         ageBadge: '5 tuổi / 5 yrs',
         headerTitle: 'Project B · BIBOKIDS Speaking — Bee-yond (5 tuổi / 5 yrs)',
-        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Lưu riêng từng cấp độ',
+        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Quản lý danh sách lớp & Chia sẻ Phụ huynh',
         coverBarTitle: 'Project B · Book 2 Assessment · Bee-yond',
         studentCardHeading: 'Thông tin bé / Child Info (Bee-yond · 5t / 5y)',
         classPlaceholder: 'VD: Bee-yond K1 / Bee-yond K1',
@@ -1282,11 +1463,16 @@
       },
     };
 
-    const STORAGE_KEY = 'project_b_bibokids_speaking_bilingual_v1';
+    const STORAGE_KEY_PREFIX = 'project_b_bibokids_roster_v2_';
 
-    function createEmptyLevelDraft(levelKey) {
+    function generateRosterId() {
+      return 'bibo-' + Math.random().toString(36).substring(2, 8);
+    }
+
+    function createStudentRecord(levelKey, index = 1) {
       const cfg = LEVEL_CONFIGS[levelKey];
       return {
+        id: `stu-${levelKey}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         studentName: '',
         studentAge: cfg.defaultAge,
         studentClass: '',
@@ -1295,29 +1481,119 @@
         videoUrl: '',
         teachersComments: '',
         questions: JSON.parse(JSON.stringify(cfg.defaultQuestions)),
+        updatedAt: Date.now(),
       };
     }
 
+    function createDefaultRosterPayload() {
+      const blFirst = createStudentRecord('beelittle', 1);
+      const bgFirst = createStudentRecord('beeginner', 1);
+      const byFirst = createStudentRecord('beeyond', 1);
+      return {
+        levels: {
+          beelittle: {
+            activeStudentId: blFirst.id,
+            students: [blFirst],
+          },
+          beeginner: {
+            activeStudentId: bgFirst.id,
+            students: [bgFirst],
+          },
+          beeyond: {
+            activeStudentId: byFirst.id,
+            students: [byFirst],
+          },
+        },
+        updatedAt: Date.now(),
+      };
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialRosterId = urlParams.get('roster') || localStorage.getItem('bibokids_last_roster_id') || generateRosterId();
+    const initialModeParam = urlParams.get('mode');
+    const initialLevelParam = urlParams.get('level');
+    const initialStudentParam = urlParams.get('student');
+
     let appState = {
-      activeLevel: 'beeginner',
+      rosterId: initialRosterId,
+      isParentMode: initialModeParam === 'parent',
+      activeLevel: LEVEL_CONFIGS[initialLevelParam] ? initialLevelParam : 'beeginner',
       videoPreviewOpen: false,
       sectionsCollapsed: {
+        roster: false,
         cover: false,
         speakingPart: false,
       },
-      drafts: {
-        beelittle: createEmptyLevelDraft('beelittle'),
-        beeginner: createEmptyLevelDraft('beeginner'),
-        beeyond: createEmptyLevelDraft('beeyond'),
-      },
+      roster: createDefaultRosterPayload(),
     };
 
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeRoster = null;
+    let saveCloudTimer = null;
+    let isApplyingRemoteUpdate = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    function updateUrlQueryParams() {
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('roster', appState.rosterId);
+        if (appState.isParentMode) {
+          nextUrl.searchParams.set('mode', 'parent');
+        } else {
+          nextUrl.searchParams.delete('mode');
+        }
+        window.history.replaceState({}, '', nextUrl.toString());
+        localStorage.setItem('bibokids_last_roster_id', appState.rosterId);
+      } catch (e) {
+        // Ignore history errors in sandboxed iframes
+      }
+    }
+
+    function getLevelBucket(levelKey = appState.activeLevel) {
+      if (!appState.roster.levels[levelKey]) {
+        const fresh = createStudentRecord(levelKey, 1);
+        appState.roster.levels[levelKey] = {
+          activeStudentId: fresh.id,
+          students: [fresh],
+        };
+      }
+      const bucket = appState.roster.levels[levelKey];
+      if (!Array.isArray(bucket.students) || bucket.students.length === 0) {
+        const fresh = createStudentRecord(levelKey, 1);
+        bucket.students = [fresh];
+        bucket.activeStudentId = fresh.id;
+      }
+      if (!bucket.students.some((s) => s.id === bucket.activeStudentId)) {
+        bucket.activeStudentId = bucket.students[0].id;
+      }
+      return bucket;
+    }
+
     function getActiveDraft() {
-      return appState.drafts[appState.activeLevel];
+      const bucket = getLevelBucket(appState.activeLevel);
+      return bucket.students.find((s) => s.id === bucket.activeStudentId) || bucket.students[0];
     }
 
     function getActiveConfig() {
       return LEVEL_CONFIGS[appState.activeLevel];
+    }
+
+    function setSyncStatus(text, tone = 'amber') {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      if (tone === 'emerald') {
+        badge.className =
+          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+      } else if (tone === 'rose') {
+        badge.className =
+          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200';
+      } else {
+        badge.className =
+          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+      }
     }
 
     function showToast(message) {
@@ -1333,52 +1609,464 @@
 
     function saveState() {
       try {
-        const draft = getActiveDraft();
-        draft.studentName = document.getElementById('studentName')?.value || '';
-        draft.studentAge = document.getElementById('studentAge')?.value || getActiveConfig().defaultAge;
-        draft.studentClass = document.getElementById('studentClass')?.value || '';
-        draft.assessmentDate = document.getElementById('assessmentDate')?.value || '';
-        const coverAssessed = document.getElementById('assessedBy')?.value || '';
-        const inlineAssessed = document.getElementById('inlineAssessedBy')?.value || '';
-        draft.assessedBy = coverAssessed || inlineAssessed;
-        draft.videoUrl = (document.getElementById('videoUrl')?.value || '').trim();
-        draft.teachersComments = document.getElementById('teachersComments')?.value || '';
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (!appState.isParentMode && !isApplyingRemoteUpdate) {
+          const draft = getActiveDraft();
+          draft.studentName = document.getElementById('studentName')?.value || '';
+          draft.studentAge = document.getElementById('studentAge')?.value || getActiveConfig().defaultAge;
+          draft.studentClass = document.getElementById('studentClass')?.value || '';
+          draft.assessmentDate = document.getElementById('assessmentDate')?.value || '';
+          const coverAssessed = document.getElementById('assessedBy')?.value || '';
+          const inlineAssessed = document.getElementById('inlineAssessedBy')?.value || '';
+          draft.assessedBy = coverAssessed || inlineAssessed;
+          draft.videoUrl = (document.getElementById('videoUrl')?.value || '').trim();
+          draft.teachersComments = document.getElementById('teachersComments')?.value || '';
+          draft.updatedAt = Date.now();
+          appState.roster.updatedAt = Date.now();
+        }
+
+        localStorage.setItem(
+          STORAGE_KEY_PREFIX + appState.rosterId,
+          JSON.stringify({
+            activeLevel: appState.activeLevel,
+            sectionsCollapsed: appState.sectionsCollapsed,
+            roster: appState.roster,
+          })
+        );
+
+        renderStudentRoster();
+
+        if (!appState.isParentMode && !isApplyingRemoteUpdate) {
+          scheduleCloudSave();
+        }
       } catch (err) {
         console.warn('Could not save assessment state:', err);
       }
     }
 
-    function loadState() {
+    function scheduleCloudSave() {
+      if (!db || !currentUser || appState.isParentMode) return;
+      setSyncStatus('⏳ Đang lưu / Saving...', 'amber');
+      clearTimeout(saveCloudTimer);
+      saveCloudTimer = setTimeout(async () => {
+        if (!db || !currentUser || appState.isParentMode) return;
+        try {
+          const rosterDocRef = doc(
+            db,
+            'artifacts',
+            appId,
+            'public',
+            'data',
+            'bibokids_rosters',
+            appState.rosterId
+          );
+          await setDoc(
+            rosterDocRef,
+            {
+              rosterId: appState.rosterId,
+              levelsJson: JSON.stringify(appState.roster.levels),
+              updatedAt: Date.now(),
+              updatedBy: currentUser.uid,
+            },
+            { merge: true }
+          );
+          setSyncStatus('☁️ Đã lưu trực tuyến / Cloud Synced', 'emerald');
+        } catch (err) {
+          console.error('Firestore save error:', err);
+          setSyncStatus('⚠️ Lưu cục bộ / Local Only', 'rose');
+        }
+      }, 450);
+    }
+
+    function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + appState.rosterId);
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
-          appState.activeLevel = LEVEL_CONFIGS[parsed.activeLevel] ? parsed.activeLevel : 'beeginner';
-          appState.videoPreviewOpen = !!parsed.videoPreviewOpen;
+          if (!initialLevelParam && LEVEL_CONFIGS[parsed.activeLevel]) {
+            appState.activeLevel = parsed.activeLevel;
+          }
           appState.sectionsCollapsed = {
             ...appState.sectionsCollapsed,
             ...(parsed.sectionsCollapsed || {}),
           };
-          if (parsed.drafts) {
-            ['beelittle', 'beeginner', 'beeyond'].forEach((lvl) => {
-              if (parsed.drafts[lvl]) {
-                appState.drafts[lvl] = {
-                  ...createEmptyLevelDraft(lvl),
-                  ...parsed.drafts[lvl],
-                  questions:
-                    Array.isArray(parsed.drafts[lvl].questions) && parsed.drafts[lvl].questions.length > 0
-                      ? parsed.drafts[lvl].questions
-                      : JSON.parse(JSON.stringify(LEVEL_CONFIGS[lvl].defaultQuestions)),
-                };
-              }
-            });
+          if (parsed.roster && parsed.roster.levels) {
+            hydrateRosterLevels(parsed.roster.levels);
           }
         }
       } catch (err) {
-        console.warn('Could not load saved state:', err);
+        console.warn('Could not load local state:', err);
       }
+    }
+
+    function hydrateRosterLevels(levelsObj) {
+      ['beelittle', 'beeginner', 'beeyond'].forEach((lvl) => {
+        const incoming = levelsObj[lvl];
+        if (incoming && Array.isArray(incoming.students) && incoming.students.length > 0) {
+          appState.roster.levels[lvl] = {
+            activeStudentId: incoming.activeStudentId || incoming.students[0].id,
+            students: incoming.students.map((s) => ({
+              ...createStudentRecord(lvl, 1),
+              ...s,
+              questions:
+                Array.isArray(s.questions) && s.questions.length > 0
+                  ? s.questions
+                  : JSON.parse(JSON.stringify(LEVEL_CONFIGS[lvl].defaultQuestions)),
+            })),
+          };
+        }
+      });
+
+      if (initialStudentParam) {
+        ['beelittle', 'beeginner', 'beeyond'].forEach((lvl) => {
+          const found = appState.roster.levels[lvl].students.find((s) => s.id === initialStudentParam);
+          if (found) {
+            appState.activeLevel = lvl;
+            appState.roster.levels[lvl].activeStudentId = found.id;
+          }
+        });
+      }
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setSyncStatus('💾 Lưu trên máy / Offline Mode', 'amber');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (!user) return;
+          subscribeToRosterDoc();
+        });
+      } catch (err) {
+        console.warn('Firebase init fallback to local:', err);
+        setSyncStatus('💾 Lưu cục bộ / Local Cache', 'amber');
+      }
+    }
+
+    function subscribeToRosterDoc() {
+      if (!db || !currentUser) return;
+      if (unsubscribeRoster) unsubscribeRoster();
+
+      const rosterDocRef = doc(
+        db,
+        'artifacts',
+        appId,
+        'public',
+        'data',
+        'bibokids_rosters',
+        appState.rosterId
+      );
+
+      unsubscribeRoster = onSnapshot(
+        rosterDocRef,
+        (snap) => {
+          if (!snap.exists()) {
+            setSyncStatus('☁️ Sẵn sàng lưu / Cloud Ready', 'emerald');
+            if (!appState.isParentMode) {
+              scheduleCloudSave();
+            }
+            return;
+          }
+          const data = snap.data();
+          if (data && data.levelsJson) {
+            try {
+              const parsedLevels = JSON.parse(data.levelsJson);
+              const currentFocusedTag = document.activeElement?.tagName;
+              const isUserTyping =
+                !appState.isParentMode &&
+                (currentFocusedTag === 'INPUT' || currentFocusedTag === 'TEXTAREA');
+
+              if (!isUserTyping) {
+                isApplyingRemoteUpdate = true;
+                const prevActiveStudentId = getActiveDraft()?.id;
+                hydrateRosterLevels(parsedLevels);
+                if (prevActiveStudentId) {
+                  const bucket = getLevelBucket(appState.activeLevel);
+                  if (bucket.students.some((s) => s.id === prevActiveStudentId)) {
+                    bucket.activeStudentId = prevActiveStudentId;
+                  }
+                }
+                applyLevelUI();
+                isApplyingRemoteUpdate = false;
+              }
+              setSyncStatus('☁️ Đã đồng bộ / Synced', 'emerald');
+            } catch (parseErr) {
+              console.warn('Error parsing cloud roster JSON:', parseErr);
+            }
+          }
+        },
+        (err) => {
+          console.error('Firestore listener error:', err);
+          setSyncStatus('⚠️ Ngoại tuyến / Offline', 'rose');
+        }
+      );
+    }
+
+    /* Parent View-Only Mode & Share Link */
+    function applyParentModeUI() {
+      document.body.classList.toggle('parent-readonly', appState.isParentMode);
+      const banner = document.getElementById('parentModeBanner');
+      const exitBtn = document.getElementById('exitParentPreviewBtn');
+      const parentTableHint = document.getElementById('parentTableHint');
+
+      if (banner) {
+        banner.classList.toggle('hidden', !appState.isParentMode);
+      }
+      if (exitBtn) {
+        exitBtn.classList.toggle('hidden', !(appState.isParentMode && initialModeParam !== 'parent'));
+      }
+      if (parentTableHint) {
+        parentTableHint.classList.toggle('hidden', !appState.isParentMode);
+      }
+      updateUrlQueryParams();
+    }
+
+    function toggleParentPreviewMode(enable) {
+      if (initialModeParam === 'parent' && !enable) return;
+      if (enable) saveState();
+      appState.isParentMode = !!enable;
+      applyParentModeUI();
+      renderStudentRoster();
+      renderQuestionDetails();
+      showToast(
+        appState.isParentMode
+          ? '👁️ Đang xem góc nhìn Phụ huynh (Chỉ xem) / Parent Read-Only Preview'
+          : '✏️ Đã quay lại chế độ Giáo viên / Back to Teacher Mode'
+      );
+    }
+
+    function copyParentShareLink() {
+      saveState();
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('roster', appState.rosterId);
+      shareUrl.searchParams.set('mode', 'parent');
+      shareUrl.searchParams.set('level', appState.activeLevel);
+      copyPlainText(
+        shareUrl.toString(),
+        '🔗 Đã sao chép link Phụ huynh (Chỉ xem) / Parent Read-Only Link copied!'
+      );
+    }
+
+    /* Class Roster Operations */
+    function computeStudentScoreSummary(student) {
+      let total = 0;
+      let count = 0;
+      const qs = Array.isArray(student.questions) ? student.questions : [];
+      const maxPossible = qs.length * CRITERIA.length * 3;
+      qs.forEach((q) => {
+        CRITERIA.forEach((c) => {
+          const v = q.scores?.[c.key];
+          if (typeof v === 'number' && v >= 1 && v <= 3) {
+            total += v;
+            count += 1;
+          }
+        });
+      });
+      return { total, maxPossible, count };
+    }
+
+    function addNewStudent() {
+      if (appState.isParentMode) return;
+      saveState();
+      const bucket = getLevelBucket(appState.activeLevel);
+      const currentDraft = getActiveDraft();
+      const newStu = createStudentRecord(appState.activeLevel, bucket.students.length + 1);
+      newStu.studentClass = currentDraft?.studentClass || '';
+      newStu.assessedBy = currentDraft?.assessedBy || '';
+      bucket.students.push(newStu);
+      bucket.activeStudentId = newStu.id;
+      appState.videoPreviewOpen = false;
+      appState.sectionsCollapsed.cover = false;
+      applySectionCollapseUI('cover');
+      applyLevelUI();
+      saveState();
+      showToast(`+ Đã thêm học sinh mới / Added new student (#${bucket.students.length})`);
+      const nameInput = document.getElementById('studentName');
+      if (nameInput) nameInput.focus();
+    }
+
+    function duplicateCurrentStudent() {
+      if (appState.isParentMode) return;
+      saveState();
+      const bucket = getLevelBucket(appState.activeLevel);
+      const current = getActiveDraft();
+      const copy = JSON.parse(JSON.stringify(current));
+      copy.id = `stu-${appState.activeLevel}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      copy.studentName = current.studentName ? `${current.studentName} (Copy)` : '';
+      copy.updatedAt = Date.now();
+      bucket.students.push(copy);
+      bucket.activeStudentId = copy.id;
+      applyLevelUI();
+      saveState();
+      showToast('📑 Đã nhân bản phiếu học sinh / Duplicated student record.');
+    }
+
+    function selectStudentFromRoster(studentId) {
+      const bucket = getLevelBucket(appState.activeLevel);
+      if (bucket.activeStudentId === studentId) return;
+      if (!appState.isParentMode) {
+        saveState();
+      }
+      bucket.activeStudentId = studentId;
+      appState.videoPreviewOpen = false;
+      applyLevelUI();
+    }
+
+    function deleteStudentFromRoster(studentId) {
+      if (appState.isParentMode) return;
+      const bucket = getLevelBucket(appState.activeLevel);
+      if (bucket.students.length <= 1) {
+        showToast('Cần giữ ít nhất 1 học sinh trong danh sách / Keep at least 1 student.');
+        return;
+      }
+      bucket.students = bucket.students.filter((s) => s.id !== studentId);
+      if (!bucket.students.some((s) => s.id === bucket.activeStudentId)) {
+        bucket.activeStudentId = bucket.students[0].id;
+      }
+      applyLevelUI();
+      saveState();
+      showToast('🗑️ Đã xóa học sinh khỏi danh sách / Removed student.');
+    }
+
+    function renderStudentRoster() {
+      const grid = document.getElementById('studentRosterGrid');
+      const countBadge = document.getElementById('rosterCountBadge');
+      const codeBadge = document.getElementById('rosterCodeBadge');
+      const levelHeading = document.getElementById('rosterLevelHeading');
+      const classFilterSelect = document.getElementById('rosterClassFilter');
+      if (!grid) return;
+
+      const cfg = getActiveConfig();
+      const bucket = getLevelBucket(appState.activeLevel);
+      const activeId = bucket.activeStudentId;
+
+      if (levelHeading) levelHeading.textContent = `${cfg.name} (${cfg.ageBadge})`;
+      if (countBadge) {
+        countBadge.textContent = `${bucket.students.length} học sinh / students`;
+      }
+      if (codeBadge) {
+        codeBadge.textContent = `Mã lớp / Roster ID: ${appState.rosterId}`;
+      }
+
+      // Update class filter dropdown options dynamically
+      if (classFilterSelect) {
+        const prevFilter = classFilterSelect.value;
+        const distinctClasses = Array.from(
+          new Set(
+            bucket.students
+              .map((s) => (s.studentClass || '').trim())
+              .filter(Boolean)
+          )
+        );
+        classFilterSelect.innerHTML =
+          `<option value="">Tất cả nhóm lớp / All classes (${bucket.students.length})</option>` +
+          distinctClasses
+            .map((cls) => `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}</option>`)
+            .join('');
+        if (distinctClasses.includes(prevFilter)) {
+          classFilterSelect.value = prevFilter;
+        }
+      }
+
+      const query = (document.getElementById('rosterSearchInput')?.value || '').trim().toLowerCase();
+      const selectedClass = (classFilterSelect?.value || '').trim();
+
+      const filtered = bucket.students
+        .map((stu, idx) => ({ stu, idx }))
+        .filter(({ stu }) => {
+          const matchesQuery =
+            !query ||
+            (stu.studentName || '').toLowerCase().includes(query) ||
+            (stu.studentClass || '').toLowerCase().includes(query);
+          const matchesClass = !selectedClass || (stu.studentClass || '').trim() === selectedClass;
+          return matchesQuery && matchesClass;
+        });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-5 px-4 rounded-2xl bg-stone-50 border border-dashed border-stone-300 text-xs sm:text-sm text-stone-500">
+            Không tìm thấy học sinh phù hợp / No matching students found.
+          </div>
+        `;
+        return;
+      }
+
+      const activeRingClass =
+        appState.activeLevel === 'beeyond'
+          ? 'border-sage-500 bg-sage-50/90 ring-2 ring-sage-300'
+          : appState.activeLevel === 'beelittle'
+          ? 'border-pink-500 bg-pink-50/90 ring-2 ring-pink-300'
+          : 'border-bee-orange bg-honey-50/95 ring-2 ring-honey-300';
+
+      grid.innerHTML = filtered
+        .map(({ stu, idx }) => {
+          const isSelected = stu.id === activeId;
+          const summary = computeStudentScoreSummary(stu);
+          const displayName = (stu.studentName || '').trim() || `Bé #${idx + 1} (Chưa nhập tên / Unnamed)`;
+          const hasVideo = !!(stu.videoUrl || '').trim();
+
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              onclick="selectStudentFromRoster('${stu.id}')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectStudentFromRoster('${stu.id}');}"
+              class="p-3 rounded-2xl border-2 text-left transition cursor-pointer flex items-start justify-between gap-2 ${
+                isSelected ? activeRingClass : 'border-stone-200 bg-white hover:border-stone-300'
+              }"
+            >
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full bg-bee-brown text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+                    ${idx + 1}
+                  </span>
+                  <p class="font-display font-bold text-sm text-stone-900 truncate">
+                    ${escapeHtml(displayName)}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-stone-600">
+                  <span>${escapeHtml(stu.studentClass || cfg.name)}</span>
+                  <span>•</span>
+                  <span class="font-bold text-bee-orange">${summary.total}/${summary.maxPossible} đ</span>
+                  ${hasVideo ? '<span class="px-1.5 py-0.2 rounded bg-sky-100 text-sky-800 font-bold">🎥 Video</span>' : ''}
+                  ${
+                    summary.count > 0
+                      ? '<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">✓ Đã chấm</span>'
+                      : '<span class="px-1.5 py-0.2 rounded bg-stone-100 text-stone-500">Chưa chấm</span>'
+                  }
+                </div>
+              </div>
+
+              ${
+                !appState.isParentMode && bucket.students.length > 1
+                  ? `<button
+                      type="button"
+                      onclick="event.stopPropagation(); deleteStudentFromRoster('${stu.id}');"
+                      title="Xóa học sinh / Delete student"
+                      class="teacher-only p-1.5 rounded-xl text-rose-500 hover:bg-rose-100 text-xs font-bold shrink-0"
+                    >
+                      ✕
+                    </button>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
     }
 
     /* Convert Google Drive / YouTube / MP4 links into an embeddable preview descriptor */
@@ -1476,6 +2164,15 @@
         draft.videoUrl,
         '🎥 Đã sao chép link video / Video link copied!'
       );
+    }
+
+    function clearVideoLink() {
+      if (appState.isParentMode) return;
+      const input = document.getElementById('videoUrl');
+      if (input) input.value = '';
+      appState.videoPreviewOpen = false;
+      handleVideoUrlChange();
+      showToast('Đã xóa link video / Video link cleared.');
     }
 
     function updateVideoPreviewUI() {
@@ -1577,10 +2274,11 @@
     /* Switch between Bee-little (1-2y), Bee-ginner (3-4y), and Bee-yond (5y) */
     function switchLevel(levelKey) {
       if (!LEVEL_CONFIGS[levelKey] || appState.activeLevel === levelKey) return;
-      saveState();
+      if (!appState.isParentMode) saveState();
       appState.activeLevel = levelKey;
+      appState.videoPreviewOpen = false;
       applyLevelUI();
-      saveState();
+      if (!appState.isParentMode) saveState();
       showToast(`${LEVEL_CONFIGS[levelKey].name} (${LEVEL_CONFIGS[levelKey].ageBadge})`);
     }
 
@@ -1700,8 +2398,8 @@
       document.getElementById('scaleAgeTip').textContent = cfg.scaleTip;
       renderRubricGuide(cfg);
       renderQuickComments(cfg);
-
-      // Re-render table, collapsible parts, video preview, totals, and badges
+      // Re-render roster, table, collapsible parts, video preview, totals, and badges
+      renderStudentRoster();
       updateSummaryBadge();
       renderRubricTable();
       renderQuestionDetails();
@@ -1810,6 +2508,7 @@
     function syncToggleAllButtonLabel() {
       const draft = getActiveDraft();
       const allCollapsed =
+        !!appState.sectionsCollapsed.roster &&
         !!appState.sectionsCollapsed.cover &&
         !!appState.sectionsCollapsed.speakingPart &&
         draft.questions.every((q) => !!q.collapsed);
@@ -1835,17 +2534,20 @@
     function toggleAllSections() {
       const draft = getActiveDraft();
       const allCollapsed =
+        !!appState.sectionsCollapsed.roster &&
         !!appState.sectionsCollapsed.cover &&
         !!appState.sectionsCollapsed.speakingPart &&
         draft.questions.every((q) => !!q.collapsed);
 
       const nextState = !allCollapsed;
+      appState.sectionsCollapsed.roster = nextState;
       appState.sectionsCollapsed.cover = nextState;
       appState.sectionsCollapsed.speakingPart = nextState;
       draft.questions.forEach((q) => {
         q.collapsed = nextState;
       });
 
+      applySectionCollapseUI('roster');
       applySectionCollapseUI('cover');
       applySectionCollapseUI('speakingPart');
       renderQuestionDetails();
@@ -1882,6 +2584,7 @@
 
     /* Score Selection (1, 2, or 3) */
     function selectScore(qId, criteriaKey, value) {
+      if (appState.isParentMode) return;
       const draft = getActiveDraft();
       const q = draft.questions.find((item) => item.id === qId);
       if (!q) return;
@@ -1892,6 +2595,7 @@
     }
 
     function updateQuestionMeta(qId, field, value) {
+      if (appState.isParentMode) return;
       const draft = getActiveDraft();
       const q = draft.questions.find((item) => item.id === qId);
       if (!q) return;
@@ -1900,6 +2604,7 @@
     }
 
     function addQuestion() {
+      if (appState.isParentMode) return;
       const draft = getActiveDraft();
       const maxNum = draft.questions.reduce((acc, q) => Math.max(acc, Number(q.number) || 0), 0);
       const nextNum = maxNum + 1;
@@ -1920,6 +2625,7 @@
     }
 
     function removeQuestion(qId) {
+      if (appState.isParentMode) return;
       const draft = getActiveDraft();
       if (draft.questions.length <= 1) {
         showToast('Cần ít nhất 1 phần / Keep at least 1 part.');
@@ -2072,12 +2778,12 @@
                 </button>
 
                 ${
-                  draft.questions.length > 1
+                  !appState.isParentMode && draft.questions.length > 1
                     ? `<button
                         type="button"
                         onclick="removeQuestion('${q.id}')"
                         title="Xóa / Remove"
-                        class="no-print px-2 py-1 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-100 transition"
+                        class="teacher-only no-print px-2 py-1 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-100 transition"
                       >
                         ✕
                       </button>`
@@ -2275,13 +2981,21 @@
     }
 
     function confirmResetAssessment() {
+      if (appState.isParentMode) return;
       const lvl = appState.activeLevel;
-      appState.drafts[lvl] = createEmptyLevelDraft(lvl);
+      const bucket = getLevelBucket(lvl);
+      const current = getActiveDraft();
+      const resetStu = createStudentRecord(lvl, 1);
+      resetStu.id = current.id;
+      const idx = bucket.students.findIndex((s) => s.id === current.id);
+      if (idx !== -1) {
+        bucket.students[idx] = resetStu;
+      }
       appState.videoPreviewOpen = false;
       applyLevelUI();
       saveState();
       closeResetModal();
-      showToast(`Đã làm mới / Reset ${LEVEL_CONFIGS[lvl].name}.`);
+      showToast(`Đã làm mới phiếu / Reset ${LEVEL_CONFIGS[lvl].name}.`);
     }
 
     function escapeHtml(str) {
@@ -2292,12 +3006,50 @@
         .replace(/"/g, '&quot;');
     }
 
+    /* Expose handlers for inline HTML attributes */
+    Object.assign(window, {
+      switchLevel,
+      toggleSection,
+      toggleAllSections,
+      toggleAllQuestions,
+      toggleSingleQuestionCollapse,
+      toggleRubricGuide,
+      toggleParentPreviewMode,
+      copyParentShareLink,
+      copyParentReport,
+      openResetModal,
+      closeResetModal,
+      confirmResetAssessment,
+      addNewStudent,
+      duplicateCurrentStudent,
+      selectStudentFromRoster,
+      deleteStudentFromRoster,
+      renderStudentRoster,
+      updateSummaryBadge,
+      syncAssessedBy,
+      saveState,
+      selectScore,
+      updateQuestionMeta,
+      addQuestion,
+      removeQuestion,
+      handleVideoUrlChange,
+      toggleVideoPreview,
+      openVideoInNewTab,
+      copyVideoLinkOnly,
+      clearVideoLink,
+      appendComment,
+      autoGenerateComment,
+    });
+
     /* Initialize application on DOMContentLoaded */
     document.addEventListener('DOMContentLoaded', () => {
-      loadState();
+      loadLocalState();
+      applyParentModeUI();
+      applySectionCollapseUI('roster');
       applySectionCollapseUI('cover');
       applySectionCollapseUI('speakingPart');
       applyLevelUI();
+      initCloudSync();
     });
   </script>
 </body>
