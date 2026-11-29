@@ -1,770 +1,4 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project B · BIBOKIDS — Speaking Assessment (Bee-little, Bee-ginner &amp; Bee-yond)</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka, Quicksand & Nunito for warm preschool aesthetic -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Fredoka"', '"Quicksand"', '"Nunito"', 'sans-serif'],
-            sans: ['"Nunito"', '"Quicksand"', '"Inter"', 'sans-serif'],
-          },
-          colors: {
-            honey: {
-              50: '#FFFDF5',
-              100: '#FFF8E1',
-              200: '#FFECB3',
-              300: '#FFE082',
-              400: '#FFD54F',
-              500: '#FFB300',
-              600: '#F59E0B',
-            },
-            sage: {
-              50: '#F7FAF0',
-              100: '#EEF5DE',
-              200: '#DCEBBE',
-              300: '#C5DF96',
-              400: '#A5C85E',
-              500: '#8AB43E',
-              600: '#6E942B',
-            },
-            blossom: {
-              50: '#FFF5F8',
-              100: '#FFE8F0',
-              200: '#FFD0E0',
-              300: '#FFB0CC',
-              400: '#F48FB1',
-              500: '#EC407A',
-              600: '#D81B60',
-            },
-            bee: {
-              brown: '#5C3A21',
-              orange: '#F48C06',
-              cream: '#FFFDF7',
-              meadow: '#E8F5E9',
-            },
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    /* Dynamic CSS custom properties for Bee-little (Pink), Bee-ginner (Yellow), and Bee-yond (Green) */
-    :root {
-      --theme-bg: #fffdf6;
-      --theme-surface: #fff8e1;
-      --theme-surface-soft: #fffdf2;
-      --theme-header-strip: #f6e7c1;
-      --theme-border: #ffd54f;
-      --theme-border-soft: #ffecb3;
-      --theme-table-head: #ffecb3;
-      --theme-table-subhead: #fff3cd;
-      --theme-accent: #f48c06;
-      --theme-accent-pill: #ffd54f;
-      --theme-heading-stroke: #c79a2b;
-      --theme-grad-1: rgba(255, 224, 130, 0.28);
-      --theme-grad-2: rgba(255, 183, 77, 0.22);
-      --theme-grad-3: rgba(165, 214, 167, 0.22);
-    }
-
-    body.theme-beelittle {
-      --theme-bg: #fff7fa;
-      --theme-surface: #ffeef4;
-      --theme-surface-soft: #fff8fb;
-      --theme-header-strip: #fce1ec;
-      --theme-border: #f48fb1;
-      --theme-border-soft: #ffd0e0;
-      --theme-table-head: #ffd6e5;
-      --theme-table-subhead: #ffe8f0;
-      --theme-accent: #e91e63;
-      --theme-accent-pill: #f48fb1;
-      --theme-heading-stroke: #c2185b;
-      --theme-grad-1: rgba(255, 176, 204, 0.28);
-      --theme-grad-2: rgba(244, 143, 177, 0.22);
-      --theme-grad-3: rgba(255, 224, 130, 0.2);
-    }
-
-    body.theme-beeyond {
-      --theme-bg: #f6faee;
-      --theme-surface: #eef5de;
-      --theme-surface-soft: #f5f9eb;
-      --theme-header-strip: #e6f0d0;
-      --theme-border: #a5c85e;
-      --theme-border-soft: #dcebbe;
-      --theme-table-head: #dcebbe;
-      --theme-table-subhead: #e9f3d4;
-      --theme-accent: #f48c06;
-      --theme-accent-pill: #a5c85e;
-      --theme-heading-stroke: #7a9d38;
-      --theme-grad-1: rgba(165, 200, 94, 0.26);
-      --theme-grad-2: rgba(197, 223, 150, 0.28);
-      --theme-grad-3: rgba(255, 213, 79, 0.16);
-    }
-
-    body {
-      background-color: var(--theme-bg);
-      background-image:
-        radial-gradient(circle at 12% 14%, var(--theme-grad-1) 0%, transparent 38%),
-        radial-gradient(circle at 88% 18%, var(--theme-grad-2) 0%, transparent 40%),
-        radial-gradient(circle at 18% 88%, var(--theme-grad-3) 0%, transparent 42%);
-      color: #2c241b;
-      overflow-x: hidden;
-      transition: background-color 0.3s ease;
-    }
-
-    .themed-card {
-      background-color: var(--theme-surface);
-      border-color: var(--theme-border);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .themed-soft-box {
-      background-color: var(--theme-surface-soft);
-      border-color: var(--theme-border);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .themed-speaking-header {
-      background-color: var(--theme-header-strip);
-      border-bottom-color: var(--theme-border);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .themed-part-pill {
-      background-color: var(--theme-accent-pill);
-      border-color: var(--theme-border);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .themed-table-wrap {
-      border-color: var(--theme-border);
-    }
-
-    .themed-th-main {
-      background-color: var(--theme-table-head);
-      border-color: var(--theme-border);
-      color: var(--theme-heading-stroke);
-    }
-
-    .themed-th-sub {
-      background-color: var(--theme-table-subhead);
-      border-color: var(--theme-border);
-      color: var(--theme-heading-stroke);
-    }
-
-    .themed-circle-num {
-      background-color: var(--theme-accent-pill);
-      border-color: var(--theme-border);
-    }
-
-    /* Wavy storybook border for Teacher's Comments card */
-    .storybook-comment-box {
-      background: #ffffff;
-      border: 3px solid var(--theme-border);
-      border-radius: 28px 22px 30px 24px / 24px 30px 22px 28px;
-      box-shadow: 0 8px 24px rgba(92, 58, 33, 0.06);
-      transition: border-color 0.3s ease;
-    }
-
-    /* Smooth accordion collapse transition using CSS grid-template-rows */
-    .collapse-panel {
-      display: grid;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-      opacity: 1;
-    }
-    .collapse-panel.is-collapsed {
-      grid-template-rows: 0fr;
-      opacity: 0;
-    }
-    .collapse-inner {
-      overflow: hidden;
-    }
-
-    /* Subtle tactile press on score pills */
-    .score-btn {
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .score-btn:active {
-      transform: scale(0.92);
-    }
-
-    /* Print styling */
-    @media print {
-      body {
-        background: #ffffff !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .collapse-panel.is-collapsed {
-        grid-template-rows: 1fr !important;
-        opacity: 1 !important;
-      }
-      .print-shadow-none {
-        box-shadow: none !important;
-      }
-    }
-
-    /* Parent View-Only Mode locks */
-    body.parent-readonly .teacher-only {
-      display: none !important;
-    }
-    body.parent-readonly input,
-    body.parent-readonly select,
-    body.parent-readonly textarea {
-      pointer-events: none;
-      background-color: #fafaf9 !important;
-      color: #1c1917 !important;
-    }
-    body.parent-readonly .score-btn {
-      pointer-events: none;
-      cursor: default !important;
-    }
-  </style>
-</head>
-<body class="min-h-screen py-4 px-3 sm:px-6 lg:px-8 font-sans antialiased">
-  <div class="max-w-5xl mx-auto space-y-5">
-    <!-- Parent View-Only Mode Banner -->
-    <div
-      id="parentModeBanner"
-      class="hidden bg-gradient-to-r from-sky-50 via-emerald-50 to-amber-50 border-2 border-emerald-300 rounded-3xl px-4 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3"
-    >
-      <div class="flex items-center gap-3">
-        <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
-          👨‍👩‍👧‍👦
-        </span>
-        <div>
-          <p class="font-display font-bold text-sm sm:text-base text-emerald-900">
-            Chế độ Phụ huynh theo dõi · Chỉ xem / Parent Viewing Mode · Read-Only
-          </p>
-          <p class="text-xs text-stone-600">
-            Phụ huynh có thể chọn cấp độ, tìm tên con trong danh sách lớp để xem điểm 1–2–3, nhận xét và video Speaking (không thể chỉnh sửa).
-          </p>
-        </div>
-      </div>
-
-      <button
-        id="exitParentPreviewBtn"
-        type="button"
-        onclick="toggleParentPreviewMode(false)"
-        class="hidden no-print px-3.5 py-2 rounded-2xl bg-bee-brown hover:bg-stone-800 text-white font-bold text-xs sm:text-sm transition shadow-2xs"
-      >
-        ← Quay lại chế độ Giáo viên / Back to Teacher Mode
-      </button>
-    </div>
-
-    <!-- Top Level Switcher & Utility Bar -->
-    <header class="no-print bg-white/95 backdrop-blur border-2 border-amber-200 rounded-3xl px-4 py-3.5 shadow-sm space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand & Dynamic Level Title -->
-        <div class="flex items-center gap-2.5">
-          <span
-            id="headerBeeBadge"
-            class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-honey-200 text-bee-brown font-display font-bold text-xl shadow-2xs"
-          >
-            🐝
-          </span>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <p id="headerMainTitle" class="font-display font-bold text-base sm:text-lg text-bee-brown leading-tight">
-                Project B · BIBOKIDS Speaking Assessment — Bee-ginner (3–4 tuổi)
-              </p>
-              <span
-                id="syncStatusBadge"
-                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200"
-              >
-                ⏳ Đang kết nối / Syncing...
-              </span>
-            </div>
-            <p id="headerSubTitle" class="text-xs text-stone-600">
-              Song ngữ Việt – Anh · Thang điểm 1–2–3 · Danh sách học sinh &amp; Link chia sẻ Phụ huynh
-            </p>
-          </div>
-        </div>
-
-        <!-- Level Switcher Pills: Bee-little (1-2t), Bee-ginner (3-4t), Bee-yond (5t) -->
-        <div
-          role="tablist"
-          aria-label="Chọn cấp độ lớp học"
-          class="inline-flex flex-wrap p-1 rounded-2xl bg-stone-100 border border-stone-200 shadow-inner gap-1"
-        >
-          <button
-            id="tabBeelittle"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchLevel('beelittle')"
-            class="px-3 sm:px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-600 hover:text-stone-900"
-          >
-            <span>🌸</span>
-            <span>Bee-little (1–2 tuổi)</span>
-          </button>
-
-          <button
-            id="tabBeeginner"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            onclick="switchLevel('beeginner')"
-            class="px-3 sm:px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-honey-400 text-bee-brown shadow-xs"
-          >
-            <span>🌼</span>
-            <span>Bee-ginner (3–4 tuổi)</span>
-          </button>
-
-          <button
-            id="tabBeeyond"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchLevel('beeyond')"
-            class="px-3 sm:px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-600 hover:text-stone-900"
-          >
-            <span>🌿</span>
-            <span>Bee-yond (5 tuổi)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Action Toolbar -->
-      <div class="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            id="toggleAllBtn"
-            type="button"
-            onclick="toggleAllSections()"
-            class="px-3 py-1.5 rounded-2xl bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-800 font-semibold text-xs sm:text-sm border border-stone-200 transition flex items-center gap-1.5"
-          >
-            <span id="toggleAllIcon">▾</span>
-            <span id="toggleAllLabel">Thu gọn tất cả</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="toggleRubricGuide()"
-            class="px-3 py-1.5 rounded-2xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-900 font-semibold text-xs sm:text-sm border border-amber-300 transition flex items-center gap-1.5"
-          >
-            <span>📖</span>
-            <span id="guideBtnLabel">Tiêu chí 3–4 tuổi</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="toggleParentPreviewMode(true)"
-            class="teacher-only px-3 py-1.5 rounded-2xl bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-900 font-semibold text-xs sm:text-sm border border-sky-200 transition flex items-center gap-1.5"
-          >
-            <span>👁️</span>
-            <span>Xem thử góc nhìn Phụ huynh / Parent Preview</span>
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onclick="copyParentShareLink()"
-            class="teacher-only px-3.5 py-1.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5"
-          >
-            <span>🔗</span>
-            <span>Chia sẻ cho Phụ huynh / Share Parent Link</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="copyParentReport()"
-            class="px-3 py-1.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 font-semibold text-xs sm:text-sm border border-emerald-200 transition flex items-center gap-1.5"
-          >
-            <span>📋</span>
-            <span>Copy báo cáo / Report</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="openResetModal()"
-            class="teacher-only px-3 py-1.5 rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 font-semibold text-xs sm:text-sm border border-rose-200 transition flex items-center gap-1.5"
-          >
-            <span>↺</span>
-            <span>Làm mới / Reset</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="window.print()"
-            class="px-3.5 py-1.5 rounded-2xl bg-bee-orange hover:bg-amber-600 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5"
-          >
-            <span>🖨️</span>
-            <span>In phiếu / Print</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Collapsible Class Student Roster Panel -->
-    <section class="no-print themed-card border-2 rounded-[28px] shadow-sm overflow-hidden">
-      <div
-        role="button"
-        tabindex="0"
-        onclick="toggleSection('roster')"
-        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection('roster');}"
-        class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-white/40 transition select-none"
-      >
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-full bg-white border border-stone-200 text-bee-brown font-display font-bold text-xs sm:text-sm">
-            👨‍👩‍👧‍👦 DANH SÁCH LỚP / CLASS ROSTER
-          </span>
-          <span id="rosterLevelHeading" class="font-display font-bold text-base sm:text-lg text-bee-brown">
-            Bee-ginner (3–4 tuổi)
-          </span>
-          <span
-            id="rosterCountBadge"
-            class="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-bee-orange border border-stone-200"
-          >
-            1 học sinh / student
-          </span>
-          <span
-            id="rosterCodeBadge"
-            class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/80 text-stone-600 border border-stone-200"
-          >
-            Mã lớp / Roster ID: —
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="event.stopPropagation(); addNewStudent();"
-            class="teacher-only px-3.5 py-1.5 rounded-2xl bg-bee-orange hover:bg-amber-600 active:scale-95 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5"
-          >
-            <span>+</span>
-            <span>Thêm học sinh / Add Student</span>
-          </button>
-
-          <button
-            type="button"
-            aria-label="Thu gọn hoặc mở rộng danh sách lớp"
-            class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-bee-brown font-bold shadow-2xs shrink-0"
-          >
-            <span id="rosterChevron" class="transition-transform duration-300">▾</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="rosterPanel" class="collapse-panel">
-        <div class="collapse-inner">
-          <div class="px-5 pb-5 pt-2 space-y-3.5 bg-white/75 border-t border-stone-200/70">
-            <!-- Search & Class Filter Bar -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
-              <div class="sm:col-span-6 relative">
-                <input
-                  id="rosterSearchInput"
-                  type="text"
-                  placeholder="🔍 Tìm tên bé / Search student name..."
-                  oninput="renderStudentRoster()"
-                  class="w-full px-3.5 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-xs sm:text-sm font-semibold bg-white"
-                />
-              </div>
-              <div class="sm:col-span-4">
-                <select
-                  id="rosterClassFilter"
-                  onchange="renderStudentRoster()"
-                  class="w-full px-3 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-xs sm:text-sm font-semibold bg-white"
-                >
-                  <option value="">Tất cả nhóm lớp / All classes</option>
-                </select>
-              </div>
-              <div class="sm:col-span-2 flex items-center justify-end">
-                <button
-                  type="button"
-                  onclick="duplicateCurrentStudent()"
-                  title="Nhân bản học sinh đang chọn / Duplicate current student"
-                  class="teacher-only w-full px-3 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs border border-stone-200 transition"
-                >
-                  📑 Nhân bản
-                </button>
-              </div>
-            </div>
-
-            <!-- Horizontal/Grid Student Cards -->
-            <div id="studentRosterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              <!-- Student cards rendered dynamically -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Collapsible Level-Specific Rubric Guide Banner -->
-    <section id="rubricGuideCard" class="hidden no-print bg-white border-2 rounded-3xl p-4 sm:p-5 shadow-sm themed-table-wrap">
-      <div class="flex items-start justify-between gap-3 mb-3">
-        <div>
-          <h2 id="rubricGuideHeading" class="font-display font-bold text-lg text-bee-brown flex items-center gap-2">
-            <span>🌼</span> Hướng dẫn chấm điểm Speaking cho trẻ 2–5 tuổi (Thang 1–2–3)
-          </h2>
-          <p id="rubricGuideIntro" class="text-xs sm:text-sm text-stone-600 mt-0.5">
-            Đánh giá tập trung vào nhận diện từ/âm thanh, cụm từ ngắn tự nhiên, sự tự tin và hứng thú tương tác.
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="toggleRubricGuide()"
-          class="p-2 rounded-xl text-stone-500 hover:bg-stone-100 font-bold"
-          aria-label="Đóng hướng dẫn"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div id="rubricGuideGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-        <!-- Dynamically populated for Bee-ginner vs Bee-yond -->
-      </div>
-    </section>
-
-    <!-- 1. COLLAPSIBLE COVER SECTION ("Project B - Book 2 Assessment - Bee-ginner / Bee-yond") -->
-    <section class="themed-card border-2 rounded-[28px] shadow-md print-shadow-none overflow-hidden relative">
-      <!-- Top decorative ribbon matching Bee-ginner (yellow) or Bee-yond (lime-sage) -->
-      <div
-        id="coverTopRibbon"
-        class="h-3 w-full bg-gradient-to-r from-honey-300 via-bee-orange to-honey-300 transition-all duration-300"
-      ></div>
-
-      <!-- Collapse Header Bar for Cover -->
-      <div
-        role="button"
-        tabindex="0"
-        onclick="toggleSection('cover')"
-        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection('cover');}"
-        class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/40 transition select-none"
-      >
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-full bg-white border border-stone-200 text-bee-orange font-display font-bold text-xs sm:text-sm">
-            BÌA &amp; THÔNG TIN BÉ
-          </span>
-          <span id="coverBarTitle" class="font-display font-bold text-base sm:text-lg text-bee-brown">
-            Project B · Book 2 Assessment · Bee-ginner
-          </span>
-          <span id="coverBadgeSummary" class="hidden md:inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-white/90 text-stone-700 border border-stone-200">
-            Chưa nhập tên bé
-          </span>
-        </div>
-
-        <button
-          type="button"
-          aria-label="Thu gọn hoặc mở rộng phần bìa"
-          class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-bee-brown font-bold shadow-2xs shrink-0"
-        >
-          <span id="coverChevron" class="transition-transform duration-300">▾</span>
-        </button>
-      </div>
-
-      <!-- Collapsible Cover Body -->
-      <div id="coverPanel" class="collapse-panel">
-        <div class="collapse-inner">
-          <div class="px-5 pb-6 pt-2 relative">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <!-- Left/Center Brand Cover Card matching uploaded reference covers -->
-              <div class="lg:col-span-7 themed-soft-box border-2 rounded-3xl p-5 sm:p-6 relative overflow-hidden">
-                <!-- Bee-little Illustration: Pastel Pink Cherry Blossoms & Baby Bee with Pink Bow -->
-                <svg
-                  id="coverIllustrationBeelittle"
-                  class="hidden absolute -right-2 -bottom-2 w-52 h-44 opacity-95 pointer-events-none"
-                  viewBox="0 0 220 190"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <!-- Soft Pastel Pink Hills -->
-                  <path d="M0 158 Q60 140 125 158 T220 154 L220 190 L0 190 Z" fill="#F8BBD0" />
-                  <path d="M25 170 Q110 150 220 172 L220 190 L25 190 Z" fill="#F48FB1" opacity="0.6" />
-                  <!-- Cherry Blossom Flowers -->
-                  <g transform="translate(46, 146)">
-                    <circle cx="0" cy="-9" r="7" fill="#FFFFFF" />
-                    <circle cx="9" cy="-2" r="7" fill="#FFFFFF" />
-                    <circle cx="6" cy="8" r="7" fill="#FFFFFF" />
-                    <circle cx="-6" cy="8" r="7" fill="#FFFFFF" />
-                    <circle cx="-9" cy="-2" r="7" fill="#FFFFFF" />
-                    <circle cx="0" cy="0" r="5" fill="#F48FB1" />
-                  </g>
-                  <g transform="translate(174, 142)">
-                    <circle cx="0" cy="-10" r="8" fill="#FFE8F0" />
-                    <circle cx="10" cy="-2" r="8" fill="#FFE8F0" />
-                    <circle cx="6" cy="9" r="8" fill="#FFE8F0" />
-                    <circle cx="-6" cy="9" r="8" fill="#FFE8F0" />
-                    <circle cx="-10" cy="-2" r="8" fill="#FFE8F0" />
-                    <circle cx="0" cy="0" r="5.5" fill="#EC407A" />
-                  </g>
-                  <!-- Floating Pink Hearts -->
-                  <path d="M74 62 C74 57 67 57 67 62 C67 66 74 71 74 71 C74 71 81 66 81 62 C81 57 74 57 74 62 Z" fill="#F48FB1" />
-                  <path d="M188 46 C188 42 183 42 183 46 C183 49 188 53 188 53 C188 53 193 49 193 46 C193 42 188 42 188 46 Z" fill="#EC407A" opacity="0.8" />
-                  <!-- Cute Chubby Baby Bee with Pink Bow -->
-                  <ellipse cx="114" cy="58" rx="13" ry="9" transform="rotate(-22 114 58)" fill="#FFFFFF" stroke="#F48FB1" stroke-width="2" />
-                  <ellipse cx="136" cy="55" rx="13" ry="9" transform="rotate(22 136 55)" fill="#FFFFFF" stroke="#F48FB1" stroke-width="2" />
-                  <ellipse cx="125" cy="86" rx="27" ry="22" fill="#FFB74D" />
-                  <path d="M116 66 Q112 86 116 106" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round" />
-                  <path d="M130 65 Q126 86 130 107" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round" />
-                  <!-- Cute Pink Ribbon Bow on head -->
-                  <path d="M111 63 L102 57 L104 68 Z" fill="#EC407A" />
-                  <path d="M113 63 L122 57 L120 68 Z" fill="#EC407A" />
-                  <circle cx="112" cy="63" r="3" fill="#AD1457" />
-                  <!-- Rosy cheeks & happy baby smile -->
-                  <circle cx="105" cy="82" r="3" fill="#5C3A21" />
-                  <circle cx="116" cy="82" r="3" fill="#5C3A21" />
-                  <circle cx="101" cy="87" r="3.5" fill="#F48FB1" opacity="0.85" />
-                  <circle cx="120" cy="87" r="3.5" fill="#F48FB1" opacity="0.85" />
-                  <path d="M107 89 Q111 94 115 89" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round" />
-                </svg>
-
-                <!-- Bee-ginner Illustration: Flower Meadow & Honey Bees -->
-                <svg
-                  id="coverIllustrationBeeginner"
-                  class="hidden sm:block absolute -right-2 -bottom-2 w-48 h-44 opacity-95 pointer-events-none"
-                  viewBox="0 0 210 190"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path d="M0 162 Q55 148 110 162 T210 162 L210 190 L0 190 Z" fill="#C8E6C9" />
-                  <circle cx="42" cy="150" r="14" fill="#F48FB1" opacity="0.88" />
-                  <circle cx="42" cy="150" r="5" fill="#FFD54F" />
-                  <circle cx="164" cy="146" r="16" fill="#CE93D8" opacity="0.82" />
-                  <circle cx="164" cy="146" r="5.5" fill="#FFE082" />
-                  <!-- Flying Bee -->
-                  <ellipse cx="105" cy="60" rx="14" ry="9" transform="rotate(-20 105 60)" fill="#FFFFFF" stroke="#FFD54F" stroke-width="2" />
-                  <ellipse cx="126" cy="56" rx="14" ry="9" transform="rotate(20 126 56)" fill="#FFFFFF" stroke="#FFD54F" stroke-width="2" />
-                  <ellipse cx="116" cy="86" rx="28" ry="22" fill="#FFA726" />
-                  <path d="M106 66 Q102 86 106 106" stroke="#5C3A21" stroke-width="5" stroke-linecap="round" />
-                  <path d="M120 65 Q116 86 120 107" stroke="#5C3A21" stroke-width="5" stroke-linecap="round" />
-                  <circle cx="96" cy="82" r="3" fill="#5C3A21" />
-                  <circle cx="107" cy="82" r="3" fill="#5C3A21" />
-                  <path d="M98 89 Q102 93 106 89" stroke="#5C3A21" stroke-width="2.5" stroke-linecap="round" />
-                  <!-- Honey pot -->
-                  <rect x="136" y="95" width="20" height="22" rx="6" fill="#8D6E63" />
-                  <rect x="134" y="92" width="24" height="6" rx="3" fill="#FFD54F" />
-                </svg>
-
-                <!-- Bee-yond Illustration: Wooden Beehives, Green Hills & Honey-Bucket Bees -->
-                <svg
-                  id="coverIllustrationBeeyond"
-                  class="hidden absolute -right-2 -bottom-2 w-52 h-44 opacity-95 pointer-events-none"
-                  viewBox="0 0 220 190"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <!-- Lush Sage Hills -->
-                  <path d="M0 156 Q65 135 135 154 T220 150 L220 190 L0 190 Z" fill="#B5D376" />
-                  <path d="M35 168 Q115 146 220 168 L220 190 L35 190 Z" fill="#95BA4F" />
-                  <!-- Wooden Beehives matching Bee-yond reference cover -->
-                  <rect x="92" y="108" width="44" height="58" rx="6" fill="#D49A6A" stroke="#A66E3E" stroke-width="2" />
-                  <rect x="88" y="102" width="52" height="9" rx="4" fill="#E2AE7E" stroke="#A66E3E" stroke-width="1.8" />
-                  <rect x="106" y="122" width="16" height="4" rx="2" fill="#8D582C" />
-                  <rect x="106" y="140" width="16" height="4" rx="2" fill="#8D582C" />
-                  <rect x="142" y="126" width="36" height="42" rx="5" fill="#C98D5B" stroke="#9C6538" stroke-width="1.8" />
-                  <rect x="139" y="121" width="42" height="8" rx="3.5" fill="#DDA676" stroke="#9C6538" stroke-width="1.6" />
-                  <!-- White Meadow Flower -->
-                  <circle cx="72" cy="146" r="8" fill="#FFFFFF" />
-                  <circle cx="72" cy="146" r="3.5" fill="#F48C06" />
-                  <!-- Bee-yond Explorer Bee carrying golden honey bucket -->
-                  <ellipse cx="164" cy="52" rx="13" ry="8" transform="rotate(-22 164 52)" fill="#FFFFFF" stroke="#A5C85E" stroke-width="1.8" />
-                  <ellipse cx="183" cy="49" rx="13" ry="8" transform="rotate(22 183 49)" fill="#FFFFFF" stroke="#A5C85E" stroke-width="1.8" />
-                  <ellipse cx="174" cy="76" rx="24" ry="19" fill="#FFA726" />
-                  <path d="M165 59 Q161 76 165 93" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round" />
-                  <path d="M178 58 Q174 76 178 94" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round" />
-                  <circle cx="157" cy="73" r="2.6" fill="#5C3A21" />
-                  <circle cx="166" cy="73" r="2.6" fill="#5C3A21" />
-                  <path d="M159 79 Q162 83 165 79" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round" />
-                  <!-- Honey Bucket -->
-                  <rect x="150" y="92" width="18" height="19" rx="5" fill="#8D6E63" />
-                  <path d="M150 96 Q159 102 168 96" stroke="#FFD54F" stroke-width="4" stroke-linecap="round" />
-                </svg>
-
-                <div class="relative z-10 text-center sm:text-left">
-                  <!-- Project B Logo Lockup -->
-                  <div class="inline-flex items-center justify-center sm:justify-start gap-2 mb-1">
-                    <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-bee-brown">
-                      Project
-                    </span>
-                    <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-bee-orange text-white font-display font-bold text-2xl shadow-sm rotate-3 border-2 border-white">
-                      B
-                    </span>
-                  </div>
-
-                  <p class="text-xs sm:text-sm font-semibold text-stone-700 max-w-md">
-                    Immersive project-based English that awakens the bilingual brain
-                  </p>
-
-                  <div class="mt-4 space-y-1">
-                    <div class="font-display font-bold text-2xl sm:text-3xl text-stone-900">
-                      Book 2 Assessment
-                    </div>
-                    <div class="inline-flex items-center gap-2 mt-1 px-6 py-1.5 rounded-2xl bg-white border-2 border-stone-200/80 shadow-2xs">
-                      <span id="coverLevelPillText" class="font-display font-bold text-xl sm:text-2xl text-bee-orange">
-                        Bee-ginner
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right Editable Preschool Child & Evaluator Details -->
-              <div class="lg:col-span-5 bg-white/95 border-2 border-stone-200/80 rounded-3xl p-4 sm:p-5 space-y-3.5">
-                <h3 class="font-display font-bold text-base text-bee-brown flex items-center gap-2">
-                  <span>🎒</span> <span id="studentCardHeading">Thông tin trẻ (Bee-ginner · 3–4 tuổi)</span>
-                </h3>
-
-                <div>
-                  <label for="studentName" class="block text-xs font-bold text-stone-700 mb-1">
-                    Họ và tên bé (Student Name)
-                  </label>
-                  <input
-                    id="studentName"
-                    type="text"
-                    placeholder="VD: Nguyễn Minh Khôi (Bé Sóc)"
-                    oninput="updateSummaryBadge(); saveState();"
-                    class="w-full px-3.5 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/50"
-                  />
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label for="studentAge" class="block text-xs font-bold text-stone-700 mb-1">
-                      Độ tuổi (Age)
-                    </label>
-                    <select
-                      id="studentAge"
-                      onchange="saveState()"
-                      class="w-full px-3 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/50"
-                    >
-                      <!-- Populated dynamically based on Bee-ginner vs Bee-yond -->
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="studentClass" class="block text-xs font-bold text-stone-700 mb-1">
-                      Lớp / Nhóm (Class)
-                    </label>
-                    <input
-                      id="studentClass"
-                      type="text"
-                      placeholder="VD: Bee-ginner A2"
-                      oninput="saveState()"
-                      class="w-full px-3 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/50"
-                    />
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- ... existing code ... -->
                   <div>
                     <label for="assessmentDate" class="block text-xs font-bold text-stone-700 mb-1">
                       Ngày đánh giá (Date)
@@ -772,7 +6,7 @@
                     <input
                       id="assessmentDate"
                       type="date"
-                      oninput="saveState()"
+                      oninput="handleAssessmentDateChange(this.value)"
                       class="w-full px-3 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/50"
                     />
                   </div>
@@ -790,6 +24,60 @@
                     />
                   </div>
                 </div>
+
+                <div>
+                  <label for="assessmentLabel" class="block text-xs font-bold text-stone-700 mb-1">
+                    Tên đợt / Chủ đề tháng (Assessment Milestone / Month)
+                  </label>
+                  <input
+                    id="assessmentLabel"
+                    type="text"
+                    placeholder="VD: Tháng 11 · Book 2 Unit 1 / Nov · Book 2 Unit 1"
+                    oninput="handleAssessmentLabelChange(this.value)"
+                    class="w-full px-3.5 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/50"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- STUDENT LEARNING ROADMAP & CHRONOLOGICAL TIMELINE -->
+            <div class="mt-5 bg-white/95 border-2 border-stone-200/90 rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xs">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-2xl bg-amber-100 text-bee-orange flex items-center justify-center text-lg shadow-2xs shrink-0">
+                    🗺️
+                  </span>
+                  <div>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-bee-brown leading-tight">
+                      Lộ trình học &amp; Lịch sử đánh giá theo ngày/tháng / Learning Roadmap &amp; Timeline
+                    </h3>
+                    <p class="text-xs text-stone-600">
+                      Tự động sắp xếp theo ngày/tháng · Theo dõi sự tiến bộ qua từng đợt kiểm tra / Sorted chronologically by date
+                    </p>
+                  </div>
+                </div>
+
+                <div class="no-print flex flex-wrap items-center gap-2">
+                  <span
+                    id="roadmapCountBadge"
+                    class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-bee-brown border border-stone-200"
+                  >
+                    1 đợt / 1 entry
+                  </span>
+                  <button
+                    type="button"
+                    onclick="addNewAssessmentEntry()"
+                    class="teacher-only px-3.5 py-1.5 rounded-2xl bg-bee-orange hover:bg-amber-600 active:scale-95 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5"
+                  >
+                    <span>+</span>
+                    <span>Thêm đợt đánh giá mới / New Date</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Horizontal / Responsive Chronological Milestone Track -->
+              <div id="studentRoadmapContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <!-- Milestones rendered dynamically via JS -->
               </div>
             </div>
           </div>
@@ -798,185 +86,7 @@
     </section>
 
     <!-- 2. COLLAPSIBLE SPEAKING PART 5 ASSESSMENT SHEET -->
-    <section class="bg-white border-2 themed-table-wrap rounded-[28px] shadow-md print-shadow-none overflow-hidden">
-      <!-- Top Header Strip matching reference Speaking Part 5 banner -->
-      <div class="themed-speaking-header px-5 py-3.5 border-b-2 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <!-- Cute Singing Bee Mascot holding a microphone -->
-          <div class="w-12 h-12 rounded-2xl bg-white/90 border border-stone-200 flex items-center justify-center shadow-2xs shrink-0">
-            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="16" cy="30" rx="9" ry="6" transform="rotate(-25 16 30)" fill="#FFFDF7" stroke="#F48C06" stroke-width="1.8" />
-              <ellipse cx="48" cy="30" rx="9" ry="6" transform="rotate(25 48 30)" fill="#FFFDF7" stroke="#F48C06" stroke-width="1.8" />
-              <ellipse cx="32" cy="38" rx="14" ry="16" fill="#F48C06" />
-              <path d="M20 40 Q32 45 44 40" stroke="#5C3A21" stroke-width="3.5" stroke-linecap="round" />
-              <path d="M22 47 Q32 51 42 47" stroke="#5C3A21" stroke-width="3.5" stroke-linecap="round" />
-              <circle cx="32" cy="22" r="13" fill="#FF9F1C" stroke="#5C3A21" stroke-width="2" />
-              <path d="M26 10 Q22 4 18 6" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round" />
-              <circle cx="18" cy="6" r="2.5" fill="#F48C06" />
-              <path d="M38 10 Q42 4 46 6" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round" />
-              <circle cx="46" cy="6" r="2.5" fill="#F48C06" />
-              <path d="M26 21 Q28 18 30 21" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M34 21 Q36 18 38 21" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M29 26 Q32 29 35 26" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round" />
-              <rect x="28" y="34" width="8" height="12" rx="4" fill="#374151" />
-              <circle cx="32" cy="34" r="5.5" fill="#1F2937" />
-              <path d="M32 46 V54" stroke="#5C3A21" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2">
-              <h1
-                class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight"
-                style="-webkit-text-stroke: 1.4px #2c241b; text-shadow: 0 2px 0 rgba(0,0,0,0.18);"
-              >
-                Speaking
-              </h1>
-              <span
-                id="speakingHeaderLevelChip"
-                class="px-2.5 py-0.5 rounded-full bg-white text-bee-orange font-display font-bold text-xs sm:text-sm border border-stone-200 shadow-2xs"
-              >
-                Bee-ginner
-              </span>
-            </div>
-            <p class="text-xs text-bee-brown font-semibold">
-              Bấm nút mũi tên bên phải để thu gọn / mở rộng nội dung đánh giá
-            </p>
-          </div>
-        </div>
-
-        <!-- BIBOKIDS Brand Pill on top right (replaces Part 5) -->
-        <div class="flex items-center gap-2.5">
-          <div class="themed-part-pill px-4 sm:px-5 py-1.5 rounded-full border-2 flex items-center gap-2 shadow-2xs">
-            <span class="w-7 h-7 rounded-full bg-white text-bee-orange font-display font-bold text-sm flex items-center justify-center shadow-2xs">
-              🐝
-            </span>
-            <span
-              id="bibokidsBrandBadge"
-              class="font-display font-bold text-white text-base sm:text-lg tracking-wider uppercase"
-              style="text-shadow: 0 1px 2px rgba(92, 58, 33, 0.35);"
-            >
-              BIBOKIDS
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onclick="toggleSection('speakingPart')"
-            aria-label="Thu gọn hoặc mở rộng phần đánh giá BIBOKIDS"
-            class="w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-stone-300 flex items-center justify-center text-bee-brown font-bold"
-          >
-            <span id="speakingPartChevron" class="transition-transform duration-300">▾</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Collapsible Speaking Body -->
-      <div id="speakingPartPanel" class="collapse-panel">
-        <div class="collapse-inner">
-          <div class="p-4 sm:p-6 space-y-5 bg-gradient-to-b from-white via-white to-stone-50/60">
-            <!-- Assessed by bar + Live Score Pill -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 flex-1">
-                <span id="assessedDot" class="w-5 h-5 rounded-full bg-stone-900 ring-4 ring-honey-300 inline-block shrink-0 transition-all"></span>
-                <span class="font-display font-bold text-lg sm:text-xl text-stone-900 shrink-0">
-                  Assessed by :
-                </span>
-                <input
-                  id="inlineAssessedBy"
-                  type="text"
-                  placeholder="___________________________"
-                  oninput="syncAssessedBy(this.value)"
-                  class="flex-1 max-w-md border-b-2 border-stone-800 bg-transparent px-2 py-0.5 font-semibold text-stone-800 focus:border-bee-orange focus:outline-none text-sm sm:text-base"
-                />
-              </div>
-
-              <!-- Live Preschool Summary Pill -->
-              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm themed-soft-box border rounded-2xl px-3.5 py-2 self-start sm:self-auto">
-                <span class="font-bold text-bee-brown">Tổng điểm:</span>
-                <span id="totalScoreDisplay" class="font-display font-bold text-base text-bee-orange">0 / 36</span>
-                <span class="text-stone-400">|</span>
-                <span id="avgScoreDisplay" class="font-bold text-emerald-700">TB: 0.0</span>
-                <span id="levelRatingPill" class="hidden px-2 py-0.5 rounded-full bg-white text-xs font-bold text-bee-brown border border-stone-200"></span>
-              </div>
-            </div>
-
-            <!-- Question Toolbar: Add Part + Collapse/Expand Individual Parts -->
-            <div class="no-print flex flex-wrap items-center justify-between gap-2 themed-soft-box border rounded-2xl px-3.5 py-2.5">
-              <div class="text-xs sm:text-sm text-stone-700 font-medium">
-                💡 <span class="teacher-only">Chọn số <strong class="text-rose-600">1</strong>, <strong class="text-amber-600">2</strong>, hoặc <strong class="text-emerald-600">3</strong> cho từng phần <strong>1 – 2 – 3</strong> (bấm lại số đang chọn để bỏ chọn).</span><span id="parentTableHint" class="hidden">Bảng điểm đánh giá 3 phần <strong>1 – 2 – 3</strong> của bé theo 4 tiêu chí BIBOKIDS.</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  onclick="toggleAllQuestions()"
-                  class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-xs font-bold text-bee-brown transition"
-                >
-                  <span id="toggleQuestionsLabel">Thu gọn từng phần</span>
-                </button>
-                <button
-                  type="button"
-                  onclick="addQuestion()"
-                  class="teacher-only px-3 py-1.5 rounded-xl bg-bee-orange hover:bg-amber-600 text-white text-xs font-bold transition shadow-2xs"
-                >
-                  + Thêm phần
-                </button>
-              </div>
-            </div>
-
-            <!-- MAIN RUBRIC TABLE (Part / Question 1, 2, 3 | Grade [Word Usage | Sentence Organization | Fluency | Attitude]) -->
-            <div class="overflow-x-auto rounded-2xl border-[3px] themed-table-wrap bg-white shadow-2xs">
-              <table class="w-full min-w-[680px] border-collapse text-center">
-                <thead>
-                  <!-- Top row: Part / Question & Grade -->
-                  <tr>
-                    <th
-                      rowspan="2"
-                      class="themed-th-main w-40 sm:w-48 px-3 py-3 text-lg sm:text-xl font-display font-bold border-b-2 border-r-2 align-middle"
-                    >
-                      Question / Part
-                    </th>
-                    <th
-                      colspan="4"
-                      class="themed-th-main px-3 py-2 text-lg sm:text-xl font-display font-bold border-b-2"
-                    >
-                      Grade
-                    </th>
-                  </tr>
-                  <!-- Second row: 4 Criteria matching reference -->
-                  <tr class="font-display text-sm sm:text-base font-bold">
-                    <th class="themed-th-sub w-[19%] px-2 py-2.5 border-b-2 border-r">
-                      Word<br />Usage
-                    </th>
-                    <th class="themed-th-sub w-[21%] px-2 py-2.5 border-b-2 border-r">
-                      Sentence<br />Organization
-                    </th>
-                    <th class="themed-th-sub w-[18%] px-2 py-2.5 border-b-2 border-r">
-                      Fluency
-                    </th>
-                    <th class="themed-th-sub w-[18%] px-2 py-2.5 border-b-2">
-                      Attitude
-                    </th>
-                  </tr>
-                </thead>
-                <tbody id="rubricTableBody">
-                  <!-- Rows rendered dynamically via JS for Parts 1, 2, 3 (+ any added parts) -->
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Collapsible Individual Part Cards (for Level-Specific Prompts & Per-Part Collapse) -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h2 id="partDetailsSectionHeading" class="font-display font-bold text-base sm:text-lg text-bee-brown flex items-center gap-2">
-                  <span>🧸</span> Chi tiết 3 phần đánh giá Speaking (Bee-ginner 3–4 tuổi) — Có thể thu gọn từng phần
-                </h2>
-              </div>
-              <div id="questionDetailsContainer" class="space-y-2.5">
-                <!-- Individual collapsible part cards rendered via JS -->
-              </div>
-            </div>
-
+<!-- ... existing code ... -->
             <!-- Scale Legend matching reference image: *Excellent - 3, Good - 2, Need improvement - 1 -->
             <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <p class="font-display font-bold text-sm sm:text-base text-stone-900">
@@ -987,533 +97,249 @@
               </p>
             </div>
 
-            <!-- VIDEO SPEAKING LINK & EMBED PREVIEW BOX -->
-            <div class="themed-soft-box border-2 rounded-3xl p-4 sm:p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-8 h-8 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-base shadow-2xs">
-                    🎥
+            <!-- STUDENT TEST MATERIALS: PAPER + AUDIO (COLLAPSIBLE) -->
+            <div class="themed-soft-box border-2 rounded-3xl overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                onclick="toggleSection('testMaterials')"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection('testMaterials');}"
+                class="px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/40 transition select-none"
+              >
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-base shadow-2xs shrink-0">
+                    📎
                   </span>
                   <div>
-                    <label for="videoUrl" class="font-display font-bold text-base sm:text-lg text-bee-brown block leading-tight">
-                      Link video Speaking của bé / Student Speaking Video Link
-                    </label>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-bee-brown leading-tight">
+                      Bài kiểm tra của học sinh (Paper + Audio) / Student Test Files (Paper + Audio)
+                    </h3>
                     <span class="text-xs text-stone-600">
-                      Hỗ trợ Google Drive, YouTube, Google Photos hoặc link video (.mp4) — Lưu riêng theo từng học sinh
+                      Tải ảnh/PDF bài giấy &amp; file ghi âm giọng nói hoặc dán link Drive / Upload Paper &amp; Audio
                     </span>
                   </div>
                 </div>
 
-                <!-- Quick Video Action Buttons -->
-                <div class="no-print flex flex-wrap items-center gap-1.5">
-                  <span
-                    id="videoStatusBadge"
-                    class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200"
-                  >
-                    Chưa có link / No link
-                  </span>
-
-                  <button
-                    id="toggleVideoPreviewBtn"
-                    type="button"
-                    onclick="toggleVideoPreview()"
-                    class="px-3 py-1.5 rounded-xl bg-bee-orange hover:bg-amber-600 text-white text-xs font-bold shadow-2xs transition flex items-center gap-1"
-                  >
-                    <span>▶️</span>
-                    <span id="toggleVideoBtnText">Xem trực tiếp / Preview</span>
-                  </button>
-
-                  <button
-                    id="openVideoTabBtn"
-                    type="button"
-                    onclick="openVideoInNewTab()"
-                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-bee-brown border border-stone-300 text-xs font-bold transition flex items-center gap-1 disabled:opacity-40"
-                  >
-                    <span>↗️</span>
-                    <span>Mở link / Open</span>
-                  </button>
-
-                  <button
-                    id="copyVideoLinkBtn"
-                    type="button"
-                    onclick="copyVideoLinkOnly()"
-                    class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center gap-1 disabled:opacity-40"
-                  >
-                    <span>🔗</span>
-                    <span>Copy link</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onclick="clearVideoLink()"
-                    title="Xóa link video"
-                    class="teacher-only px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              <!-- Input field -->
-              <div class="relative">
-                <input
-                  id="videoUrl"
-                  type="url"
-                  inputmode="url"
-                  placeholder="Dán link Google Drive, YouTube hoặc Google Photos bài kiểm tra của bé tại đây..."
-                  oninput="handleVideoUrlChange()"
-                  class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-white"
-                />
-              </div>
-
-              <!-- Helpful teacher sharing tip -->
-              <p class="teacher-only no-print text-[11px] sm:text-xs text-stone-600 flex items-start gap-1.5">
-                <span class="shrink-0">💡</span>
-                <span>
-                  <strong>Mẹo gửi phụ huynh:</strong> Với Google Drive hãy bật quyền <em>“Bất kỳ ai có đường liên kết”</em>; với YouTube chọn chế độ <em>“Không công khai (Unlisted)”</em> để phụ huynh mở xem ngay trên điện thoại.
-                </span>
-              </p>
-
-              <!-- Collapsible Embedded Video Player Container (hidden on print) -->
-              <div id="videoPreviewContainer" class="no-print hidden pt-1">
-                <div id="videoPlayerHost" class="w-full"></div>
-              </div>
-            </div>
-
-            <!-- TEACHER'S COMMENTS BOX (Matching reference wavy frame + level-specific quick chips & auto-summary) -->
-            <div class="storybook-comment-box p-4 sm:p-6 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <label for="teachersComments" class="font-display font-bold text-lg sm:text-xl text-stone-900">
-                    Teacher’s Comments:
-                  </label>
+                  <span
+                    id="testMaterialsStatusBadge"
+                    class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-stone-600 border border-stone-200"
+                  >
+                    Paper: — · Audio: —
+                  </span>
                   <button
                     type="button"
-                    onclick="autoGenerateComment()"
-                    class="teacher-only no-print px-2.5 py-1 rounded-full bg-bee-orange/15 hover:bg-bee-orange/25 text-bee-brown text-xs font-bold border border-bee-orange/40 transition"
+                    aria-label="Thu gọn hoặc mở rộng bài kiểm tra Paper + Audio"
+                    class="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center text-bee-brown font-bold shadow-2xs"
                   >
-                    ✨ Gợi ý nhận xét theo điểm
+                    <span id="testMaterialsChevron" class="transition-transform duration-300">▾</span>
                   </button>
-                </div>
-
-                <!-- Quick supportive comment chips dynamically tailored to Bee-little, Bee-ginner or Bee-yond -->
-                <div id="quickCommentsContainer" class="teacher-only no-print flex flex-wrap gap-1.5">
-                  <!-- Populated dynamically via JS -->
                 </div>
               </div>
 
-              <textarea
-                id="teachersComments"
-                rows="5"
-                oninput="saveState()"
-                placeholder="Nhận xét của giáo viên về khả năng nói, sự tự tin và điểm cần hỗ trợ thêm của bé..."
-                class="w-full rounded-2xl border border-stone-200 focus:border-bee-orange focus:outline-none p-3 text-sm sm:text-base text-stone-800 bg-stone-50/40 resize-y"
-              ></textarea>
+              <div id="testMaterialsPanel" class="collapse-panel">
+                <div class="collapse-inner">
+                  <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-stone-200/70 bg-white/80 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- PAPER TEST CARD -->
+                    <div class="bg-white border-2 border-stone-200 rounded-2xl p-3.5 sm:p-4 space-y-3 flex flex-col justify-between">
+                      <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-display font-bold text-sm sm:text-base text-bee-brown flex items-center gap-1.5">
+                            <span>📄</span> Bài kiểm tra giấy / Paper Test (Ảnh / PDF)
+                          </span>
+                          <button
+                            type="button"
+                            onclick="clearPaperAttachment()"
+                            class="teacher-only no-print px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200"
+                          >
+                            ✕ Xóa
+                          </button>
+                        </div>
+
+                        <!-- Upload from Device Button -->
+                        <div class="teacher-only no-print flex flex-wrap items-center gap-2">
+                          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-bee-orange hover:bg-amber-600 text-white text-xs font-bold shadow-2xs transition inline-flex items-center gap-1.5">
+                            <span>📤</span>
+                            <span>Tải ảnh / PDF từ máy / Upload File</span>
+                            <input
+                              id="paperFileInput"
+                              type="file"
+                              accept="image/*,.pdf"
+                              onchange="handlePaperFileUpload(event)"
+                              class="hidden"
+                            />
+                          </label>
+                          <span class="text-[11px] text-stone-500">Ảnh tự nén nhẹ để đồng bộ / Auto-compressed</span>
+                        </div>
+
+                        <!-- Or Paste Drive / File Link -->
+                        <div>
+                          <label for="paperUrlInput" class="block text-[11px] font-bold text-stone-600 mb-1">
+                            Hoặc dán link bài giấy (Google Drive / PDF / Ảnh):
+                          </label>
+                          <input
+                            id="paperUrlInput"
+                            type="url"
+                            placeholder="https://drive.google.com/..."
+                            oninput="handlePaperUrlChange(this.value)"
+                            class="w-full px-3 py-2 rounded-xl border border-stone-200 focus:border-bee-orange focus:outline-none text-xs sm:text-sm font-semibold text-stone-800 bg-stone-50/50"
+                          />
+                        </div>
+                      </div>
+
+                      <!-- Inline Paper Preview -->
+                      <div id="paperPreviewHost" class="pt-1"></div>
+                    </div>
+
+                    <!-- AUDIO TEST CARD -->
+                    <div class="bg-white border-2 border-stone-200 rounded-2xl p-3.5 sm:p-4 space-y-3 flex flex-col justify-between">
+                      <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-display font-bold text-sm sm:text-base text-bee-brown flex items-center gap-1.5">
+                            <span>🎧</span> Ghi âm bài nói / Speaking Audio (MP3/M4A/WAV)
+                          </span>
+                          <button
+                            type="button"
+                            onclick="clearAudioAttachment()"
+                            class="teacher-only no-print px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200"
+                          >
+                            ✕ Xóa
+                          </button>
+                        </div>
+
+                        <!-- Upload Audio from Device -->
+                        <div class="teacher-only no-print flex flex-wrap items-center gap-2">
+                          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition inline-flex items-center gap-1.5">
+                            <span>🎙️</span>
+                            <span>Tải file ghi âm / Upload Audio</span>
+                            <input
+                              id="audioFileInput"
+                              type="file"
+                              accept="audio/*"
+                              onchange="handleAudioFileUpload(event)"
+                              class="hidden"
+                            />
+                          </label>
+                          <span class="text-[11px] text-stone-500">MP3, M4A, WAV (&lt; 650KB) hoặc link Drive</span>
+                        </div>
+
+                        <!-- Or Paste Audio Link -->
+                        <div>
+                          <label for="audioUrlInput" class="block text-[11px] font-bold text-stone-600 mb-1">
+                            Hoặc dán link file âm thanh (Google Drive / MP3):
+                          </label>
+                          <input
+                            id="audioUrlInput"
+                            type="url"
+                            placeholder="https://drive.google.com/... hoặc .mp3"
+                            oninput="handleAudioUrlChange(this.value)"
+                            class="w-full px-3 py-2 rounded-xl border border-stone-200 focus:border-bee-orange focus:outline-none text-xs sm:text-sm font-semibold text-stone-800 bg-stone-50/50"
+                          />
+                        </div>
+                      </div>
+
+                      <!-- Inline Audio Player -->
+                      <div id="audioPreviewHost" class="pt-1"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
 
-  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
-  <div
-    id="resetModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/40 backdrop-blur-xs p-4"
-  >
-    <div class="bg-white border-2 border-stone-200 rounded-3xl max-w-sm w-full p-5 shadow-xl space-y-4">
-      <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold">
-          ↺
-        </span>
-        <div>
-          <h3 id="resetModalTitle" class="font-display font-bold text-lg text-stone-900">Làm mới phiếu đánh giá? / Reset assessment?</h3>
-          <p class="text-xs sm:text-sm text-stone-600">
-            Toàn bộ điểm 1–2–3, link video và nhận xét của cấp độ đang chọn sẽ được xóa trắng. / All 1–2–3 scores, video link, and comments for the active level will be cleared.
-          </p>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2">
-        <button
-          type="button"
-          onclick="closeResetModal()"
-          class="px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition"
-        >
-          Hủy / Cancel
-        </button>
-        <button
-          type="button"
-          onclick="confirmResetAssessment()"
-          class="px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition"
-        >
-          Xóa &amp; làm mới / Reset
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Banner (No native alert) -->
-  <div
-    id="toastBanner"
-    class="fixed bottom-5 right-5 z-50 hidden bg-bee-brown text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold border border-honey-300"
-  ></div>
-
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
-      onAuthStateChanged,
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      onSnapshot,
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
-
-    /**
-     * Project B · BIBOKIDS Speaking Assessment (Bilingual VI + EN)
-     * - Multi-student Class Roster across Bee-little (1-2y), Bee-ginner (3-4y), and Bee-yond (5y).
-     * - Persists online via Firestore under /artifacts/{appId}/public/data/bibokids_rosters/{rosterId}
-     *   and mirrors to localStorage so teachers & parents can view across devices.
-     * - Supports Parent View-Only Mode (?roster=<id>&mode=parent) locking all edits.
-     */
-    const CRITERIA = [
-      { key: 'wordUsage', vi: 'Vốn từ & Từ vựng', en: 'Word Usage' },
-      { key: 'sentenceOrganization', vi: 'Cấu trúc câu / Cụm từ', en: 'Sentence Organization' },
-      { key: 'fluency', vi: 'Độ trôi chảy', en: 'Fluency' },
-      { key: 'attitude', vi: 'Thái độ & Tự tin', en: 'Attitude' },
-    ];
-
-    const LEVEL_CONFIGS = {
-      beelittle: {
-        key: 'beelittle',
-        name: 'Bee-little',
-        ageBadge: '1–2 tuổi / 1–2 yrs',
-        headerTitle: 'Project B · BIBOKIDS Speaking — Bee-little (1–2 tuổi / 1–2 yrs)',
-        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Quản lý danh sách lớp & Chia sẻ Phụ huynh',
-        coverBarTitle: 'Project B · Book 2 Assessment · Bee-little',
-        studentCardHeading: 'Thông tin bé / Child Info (Bee-little · 1–2t / 1–2y)',
-        classPlaceholder: 'VD: Bee-little A1 / Bee-little A1',
-        partDetailsHeading: '🌸 Chi tiết 3 phần (1–2–3) / 3 Speaking Parts (Bee-little 1–2y)',
-        scaleTip: '1–2 tuổi: Trân trọng phản xạ âm thanh, từ đơn, chỉ tay & nụ cười tương tác.',
-        guideBtnLabel: 'Tiêu chí / Rubric 1–2y',
-        guideHeading: '🌸 Tiêu chí đánh giá Bee-little (1–2 tuổi / 1–2 Years Old)',
-        guideIntro:
-          'VI: Tập trung phản xạ nghe gọi tên, từ đơn/âm đầu và cử chỉ tương tác vui vẻ. | EN: Focus on name response, single words/sounds, and joyful gestures.',
-        ageOptions: [
-          { value: '12–17 months (Early Bee)', label: '12–17 tháng / 12–17 mos' },
-          { value: '18–23 months (Toddler)', label: '18–23 tháng / 18–23 mos' },
-          { value: '2 years (Bee-little)', label: '2 tuổi / 2 years old' },
-        ],
-        defaultAge: '18–23 months (Toddler)',
-        defaultQuestions: [
-          {
-            id: 'bl-part-1',
-            number: 1,
-            title: 'Phần 1: Chào hỏi & Chỉ đồ vật / Part 1: Greeting & Pointing',
-            preschoolPrompt:
-              'VI: Cô gọi tên & hỏi nhẹ ("Hi! Where is the ball?"). Bé nhìn, cười hoặc chỉ vào thẻ/đồ vật. | EN: Teacher greets & asks ("Where is the ball?"); child looks, smiles, or points.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-          {
-            id: 'bl-part-2',
-            number: 2,
-            title: 'Phần 2: Bắt chước âm & Từ đơn / Part 2: Sound & Single-Word Echo',
-            preschoolPrompt:
-              'VI: Bé bắt chước tiếng kêu con vật hoặc từ đơn quen thuộc ("bee", "mama", "up"). | EN: Child imitates animal sounds or simple single words ("bee", "mama", "up").',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-          {
-            id: 'bl-part-3',
-            number: 3,
-            title: 'Phần 3: Vỗ tay & Hát theo nhịp / Part 3: Clapping & Song Rhythm',
-            preschoolPrompt:
-              'VI: Bé nhún nhảy, vỗ tay hoặc phát âm theo giai điệu bài hát ngắn cùng cô. | EN: Child bounces, claps, or vocalizes along with a short rhyme/song.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-        ],
-        rubricItems: [
-          {
-            title: '1. Word Usage · Vốn từ & Âm thanh',
-            s3: 'VI: Bật từ đơn/âm đầu rõ ràng khi nhìn tranh. | EN: Clear single words/sounds on cue.',
-            s2: 'VI: Có cố gắng bật âm nhưng còn nhỏ/chưa rõ. | EN: Attempts sounds softly or partially.',
-            s1: 'VI: Chủ yếu chỉ/nhìn, chưa bật từ/âm. | EN: Mostly points/looks without vocalizing.',
-          },
-          {
-            title: '2. Sentence Organization · Cụm từ / Từ đơn',
-            s3: 'VI: Nói từ đơn hoặc cụm 2 từ ngắn tự nhiên. | EN: Uses single words or 2-word pairs naturally.',
-            s2: 'VI: Nói 1 từ rời khi được nhắc mẫu. | EN: Produces isolated single words with modeling.',
-            s1: 'VI: Chưa ghép/bật từ theo mẫu. | EN: No word combination yet.',
-          },
-          {
-            title: '3. Fluency · Phản xạ & Nhịp điệu',
-            s3: 'VI: Phản xạ nhanh, theo nhịp vui vẻ. | EN: Quick response and cheerful rhythm.',
-            s2: 'VI: Ngập ngừng vài giây rồi mới phản hồi. | EN: Brief pause before responding.',
-            s1: 'VI: Cần dỗ dành nhiều mới phản hồi. | EN: Needs gentle coaxing to respond.',
-          },
-          {
-            title: '4. Attitude · Thái độ & Tương tác',
-            s3: 'VI: Vui vẻ, nhìn cô, hào hứng tương tác. | EN: Cheerful, makes eye contact, engaged.',
-            s2: 'VI: Hơi rụt rè nhưng hợp tác khi được khen. | EN: Slightly shy, warms up with praise.',
-            s1: 'VI: Còn ngại ngùng, quay đi hoặc mệt. | EN: Shy, turns away, or tired.',
-          },
-        ],
-        quickComments: [
-          {
-            label: '+ Vui vẻ & hợp tác / Cheerful',
-            text: 'VI: Bé vui vẻ, tương tác tốt với cô. | EN: Cheerful and engaged during speaking time.',
-          },
-          {
-            label: '+ Bắt chước âm tốt / Good sounds',
-            text: 'VI: Bé bắt chước từ đơn và nhịp điệu rất đáng yêu. | EN: Sweet sound imitation and song rhythm.',
-          },
-          {
-            label: '+ Động viên thêm / Gentle support',
-            text: 'VI: Bé còn nhỏ, cần thêm thời gian làm quen và khích lệ nhẹ nhàng. | EN: Young learner; gentle encouragement helps.',
-          },
-        ],
-      },
-
-      beeginner: {
-        key: 'beeginner',
-        name: 'Bee-ginner',
-        ageBadge: '3–4 tuổi / 3–4 yrs',
-        headerTitle: 'Project B · BIBOKIDS Speaking — Bee-ginner (3–4 tuổi / 3–4 yrs)',
-        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Quản lý danh sách lớp & Chia sẻ Phụ huynh',
-        coverBarTitle: 'Project B · Book 2 Assessment · Bee-ginner',
-        studentCardHeading: 'Thông tin bé / Child Info (Bee-ginner · 3–4t / 3–4y)',
-        classPlaceholder: 'VD: Bee-ginner A2 / Bee-ginner A2',
-        partDetailsHeading: '🌼 Chi tiết 3 phần (1–2–3) / 3 Speaking Parts (Bee-ginner 3–4y)',
-        scaleTip: '3–4 tuổi: Khuyến khích gọi đúng từ chủ đề và ghép cụm 2–3 từ ngắn tự nhiên.',
-        guideBtnLabel: 'Tiêu chí / Rubric 3–4y',
-        guideHeading: '🌼 Tiêu chí đánh giá Bee-ginner (3–4 tuổi / 3–4 Years Old)',
-        guideIntro:
-          'VI: Đánh giá gọi tên từ vựng quen thuộc, cụm từ 2–3 từ ngắn và sự hào hứng tham gia. | EN: Evaluates topic vocabulary, short 2–3 word phrases, and enthusiastic participation.',
-        ageOptions: [
-          { value: '3 years (Seedling)', label: '3 tuổi / 3 years old (Mầm)' },
-          { value: '4 years (Bud)', label: '4 tuổi / 4 years old (Chồi)' },
-        ],
-        defaultAge: '3 years (Seedling)',
-        defaultQuestions: [
-          {
-            id: 'bg-part-1',
-            number: 1,
-            title: 'Phần 1: Chào hỏi & Từ vựng chủ đề / Part 1: Greeting & Topic Words',
-            preschoolPrompt:
-              'VI: Cô chào hỏi ("Hello! What\'s your name?") và chỉ tranh/thẻ đồ vật, màu sắc, con vật. | EN: Teacher greets & points to flashcards/objects for child to name.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-          {
-            id: 'bg-part-2',
-            number: 2,
-            title: 'Phần 2: Phản xạ & Cụm từ 2–3 từ / Part 2: Response & 2–3 Word Phrases',
-            preschoolPrompt:
-              'VI: Cô hỏi gợi mở ("What is it? / Do you like...?"); bé trả lời cụm từ hoặc mẫu câu ngắn. | EN: Teacher prompts ("What is it? / Do you like...?"); child answers in short phrases.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-          {
-            id: 'bg-part-3',
-            number: 3,
-            title: 'Phần 3: Hát, Vè & Vận động / Part 3: Chant, Song & Action',
-            preschoolPrompt:
-              'VI: Bé cùng đọc vè/hát và làm động tác minh họa cùng bạn Ong BIBOKIDS. | EN: Child joins a chant/song with actions alongside BIBOKIDS Bee.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-        ],
-        rubricItems: [
-          {
-            title: '1. Word Usage · Vốn từ vựng',
-            s3: 'VI: Gọi tên từ vựng chủ đề rõ ràng, dễ hiểu. | EN: Names topic words clearly and accurately.',
-            s2: 'VI: Nhớ từ nhưng cần gợi ý tranh/âm đầu. | EN: Knows words with light visual/sound cues.',
-            s1: 'VI: Chưa gọi được từ khóa khi không có gợi ý. | EN: Struggles to recall key words.',
-          },
-          {
-            title: '2. Sentence Organization · Cụm từ / Câu ngắn',
-            s3: 'VI: Ghép được cụm 2–3 từ hoặc câu ngắn phù hợp. | EN: Uses 2–3 word phrases or short sentences.',
-            s2: 'VI: Nói từ đơn hoặc cụm 2 từ khi được hỏi. | EN: Uses single words or 2-word prompts.',
-            s1: 'VI: Chỉ lặp lại từ đơn khi cô làm mẫu. | EN: Repeats single words after teacher.',
-          },
-          {
-            title: '3. Fluency · Độ trôi chảy',
-            s3: 'VI: Trả lời tự nhiên, nhịp điệu thoải mái. | EN: Natural pace with minimal hesitation.',
-            s2: 'VI: Có ngập ngừng ngắn rồi hoàn thành ý. | EN: Brief pauses before finishing response.',
-            s1: 'VI: Ngắt quãng nhiều, cần cô dẫn từng từ. | EN: Frequent pauses; needs word-by-word help.',
-          },
-          {
-            title: '4. Attitude · Thái độ & Tự tin',
-            s3: 'VI: Hào hứng, mạnh dạn nói và tương tác. | EN: Enthusiastic, confident, and interactive.',
-            s2: 'VI: Hơi ngại lúc đầu nhưng hợp tác tốt. | EN: Slightly shy at first, cooperates well.',
-            s1: 'VI: Còn rụt rè hoặc thiếu tập trung. | EN: Shy or easily distracted.',
-          },
-        ],
-        quickComments: [
-          {
-            label: '+ Mạnh dạn & hào hứng / Confident',
-            text: 'VI: Bé hào hứng, gọi từ rõ và mạnh dạn trả lời. | EN: Enthusiastic, clear vocabulary, and confident responses.',
-          },
-          {
-            label: '+ Khuyến khích cụm 2–3 từ / Short phrases',
-            text: 'VI: Bé nhớ từ tốt; khuyến khích thêm cụm 2–3 từ ngắn. | EN: Good word recall; encourage short 2–3 word phrases.',
-          },
-          {
-            label: '+ Hợp tác tốt / Good effort',
-            text: 'VI: Bé hợp tác ngoan và cố gắng hoàn thành các phần nói. | EN: Cooperative and tries well across all parts.',
-          },
-        ],
-      },
-
-      beeyond: {
-        key: 'beeyond',
-        name: 'Bee-yond',
-        ageBadge: '5 tuổi / 5 yrs',
-        headerTitle: 'Project B · BIBOKIDS Speaking — Bee-yond (5 tuổi / 5 yrs)',
-        headerSub: 'Song ngữ Việt – Anh · Thang điểm 1–2–3 · Quản lý danh sách lớp & Chia sẻ Phụ huynh',
-        coverBarTitle: 'Project B · Book 2 Assessment · Bee-yond',
-        studentCardHeading: 'Thông tin bé / Child Info (Bee-yond · 5t / 5y)',
-        classPlaceholder: 'VD: Bee-yond K1 / Bee-yond K1',
-        partDetailsHeading: '🌿 Chi tiết 3 phần (1–2–3) / 3 Speaking Parts (Bee-yond 5y)',
-        scaleTip: '5 tuổi: Khuyến khích nói câu hoàn chỉnh, trả lời hỏi–đáp và mô tả tranh tự tin.',
-        guideBtnLabel: 'Tiêu chí / Rubric 5y',
-        guideHeading: '🌿 Tiêu chí đánh giá Bee-yond (5 tuổi / 5 Years Old)',
-        guideIntro:
-          'VI: Đánh giá vốn từ dự án, câu hoàn chỉnh, phản xạ hỏi–đáp và tự tin trình bày. | EN: Evaluates project vocabulary, complete sentences, Q&A fluency, and presentation confidence.',
-        ageOptions: [
-          { value: '5 years (Bee-yond Pre-K)', label: '5 tuổi / 5 years old (Lớp Lá / Pre-K)' },
-          { value: '5.5 years (Kindergarten)', label: '5.5 tuổi / 5.5 years old (Pre-Primary)' },
-        ],
-        defaultAge: '5 years (Bee-yond Pre-K)',
-        defaultQuestions: [
-          {
-            id: 'by-part-1',
-            number: 1,
-            title: 'Phần 1: Giới thiệu & Từ vựng dự án / Part 1: Intro & Project Vocabulary',
-            preschoolPrompt:
-              'VI: Bé giới thiệu tên, tuổi, sở thích và gọi tên bộ từ vựng chủ đề Book 2. | EN: Child shares name, age, likes, and names Book 2 project vocabulary.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-          {
-            id: 'by-part-2',
-            number: 2,
-            title: 'Phần 2: Câu hoàn chỉnh & Hỏi – Đáp / Part 2: Full Sentences & Q&A',
-            preschoolPrompt:
-              'VI: Bé trả lời câu hỏi ngữ cảnh ("What is it doing? / Where is...?") bằng câu rõ ràng. | EN: Child answers context questions ("What is it doing? / Where is...?") in clear sentences.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-          {
-            id: 'by-part-3',
-            number: 3,
-            title: 'Phần 3: Mô tả tranh & Trình bày ngắn / Part 3: Picture Talk & Mini Sharing',
-            preschoolPrompt:
-              'VI: Bé quan sát tranh/dự án và nói 1–3 câu mô tả tự tin trước giáo viên. | EN: Child describes a picture/project in 1–3 sentences with confidence.',
-            collapsed: false,
-            scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-          },
-        ],
-        rubricItems: [
-          {
-            title: '1. Word Usage · Vốn từ & Phát âm',
-            s3: 'VI: Dùng đúng từ vựng chủ đề, phát âm rõ ràng. | EN: Accurate topic vocabulary and clear pronunciation.',
-            s2: 'VI: Dùng đúng từ cơ bản, cần gợi ý từ mở rộng. | EN: Uses core words well; occasional prompt needed.',
-            s1: 'VI: Vốn từ còn hạn chế hoặc hay nhầm từ. | EN: Limited vocabulary or frequent word mix-ups.',
-          },
-          {
-            title: '2. Sentence Organization · Cấu trúc câu',
-            s3: 'VI: Nói câu hoàn chỉnh chủ – vị rõ ràng. | EN: Speaks in clear subject-verb sentences.',
-            s2: 'VI: Nói được câu đơn giản hoặc cụm từ ngắn. | EN: Uses simple sentences or short phrases.',
-            s1: 'VI: Chủ yếu dùng từ đơn, chưa thành câu. | EN: Mostly single words rather than sentences.',
-          },
-          {
-            title: '3. Fluency · Độ trôi chảy',
-            s3: 'VI: Phản xạ nhanh, nói liền mạch tự nhiên. | EN: Smooth, natural pace with quick responses.',
-            s2: 'VI: Có dừng suy nghĩ nhưng hoàn thành ý. | EN: Pauses to think yet completes ideas.',
-            s1: 'VI: Ngập ngừng nhiều, cần hỗ trợ liên tục. | EN: Hesitant; needs frequent teacher prompts.',
-          },
-          {
-            title: '4. Attitude · Thái độ & Tự tin',
-            s3: 'VI: Tự tin, giao tiếp mắt tốt, giọng rõ. | EN: Confident, good eye contact, clear voice.',
-            s2: 'VI: Hợp tác tốt nhưng giọng còn hơi nhỏ. | EN: Cooperative with a somewhat soft voice.',
-            s1: 'VI: Còn rụt rè hoặc thiếu tập trung. | EN: Shy or low focus during speaking.',
-          },
-        ],
-        quickComments: [
-          {
-            label: '+ Nói tròn câu & tự tin / Clear & confident',
-            text: 'VI: Bé nói tròn câu, phát âm rõ và rất tự tin! | EN: Speaks in clear sentences with great confidence!',
-          },
-          {
-            label: '+ Vốn từ tốt / Strong vocabulary',
-            text: 'VI: Bé nắm từ vựng tốt; nên luyện thêm câu dài hơn. | EN: Strong vocabulary; keep practicing longer sentences.',
-          },
-          {
-            label: '+ Cố gắng tốt / Steady progress',
-            text: 'VI: Bé hiểu bài và cố gắng trả lời đầy đủ ý. | EN: Understands prompts and tries to answer fully.',
-          },
-        ],
-      },
-    };
-
-    const STORAGE_KEY_PREFIX = 'project_b_bibokids_roster_v2_';
-
+            <!-- VIDEO SPEAKING LINK & EMBED PREVIEW BOX -->
+<!-- ... existing code ... -->
     function generateRosterId() {
       return 'bibo-' + Math.random().toString(36).substring(2, 8);
     }
 
+    function createAssessmentRecord(levelKey, overrides = {}) {
+      const cfg = LEVEL_CONFIGS[levelKey];
+      const todayStr = new Date().toISOString().split('T')[0];
+      return {
+        id: `asm-${levelKey}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        date: overrides.date || todayStr,
+        label: overrides.label || '',
+        level: levelKey,
+        assessedBy: overrides.assessedBy || '',
+        videoUrl: overrides.videoUrl || '',
+        paperUrl: overrides.paperUrl || '',
+        paperName: overrides.paperName || '',
+        paperDataUrl: overrides.paperDataUrl || '',
+        audioUrl: overrides.audioUrl || '',
+        audioName: overrides.audioName || '',
+        audioDataUrl: overrides.audioDataUrl || '',
+        teachersComments: overrides.teachersComments || '',
+        questions:
+          Array.isArray(overrides.questions) && overrides.questions.length > 0
+            ? JSON.parse(JSON.stringify(overrides.questions))
+            : JSON.parse(JSON.stringify(cfg.defaultQuestions)),
+        updatedAt: Date.now(),
+      };
+    }
+
     function createStudentRecord(levelKey, index = 1) {
       const cfg = LEVEL_CONFIGS[levelKey];
+      const firstAssessment = createAssessmentRecord(levelKey);
       return {
         id: `stu-${levelKey}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         studentName: '',
         studentAge: cfg.defaultAge,
         studentClass: '',
-        assessmentDate: new Date().toISOString().split('T')[0],
-        assessedBy: '',
-        videoUrl: '',
-        teachersComments: '',
-        questions: JSON.parse(JSON.stringify(cfg.defaultQuestions)),
+        activeAssessmentId: firstAssessment.id,
+        assessments: [firstAssessment],
         updatedAt: Date.now(),
       };
+    }
+
+    function normalizeStudentAssessments(student, fallbackLevelKey) {
+      if (!Array.isArray(student.assessments) || student.assessments.length === 0) {
+        const migrated = createAssessmentRecord(fallbackLevelKey, {
+          date: student.assessmentDate || new Date().toISOString().split('T')[0],
+          label: student.assessmentLabel || '',
+          assessedBy: student.assessedBy || '',
+          videoUrl: student.videoUrl || '',
+          paperUrl: student.paperUrl || '',
+          paperName: student.paperName || '',
+          paperDataUrl: student.paperDataUrl || '',
+          audioUrl: student.audioUrl || '',
+          audioName: student.audioName || '',
+          audioDataUrl: student.audioDataUrl || '',
+          teachersComments: student.teachersComments || '',
+          questions: student.questions,
+        });
+        student.assessments = [migrated];
+        student.activeAssessmentId = migrated.id;
+      } else {
+        student.assessments = student.assessments.map((a) => {
+          const lvl = LEVEL_CONFIGS[a.level] ? a.level : fallbackLevelKey;
+          return {
+            ...createAssessmentRecord(lvl),
+            ...a,
+            level: lvl,
+            questions:
+              Array.isArray(a.questions) && a.questions.length > 0
+                ? a.questions
+                : JSON.parse(JSON.stringify(LEVEL_CONFIGS[lvl].defaultQuestions)),
+          };
+        });
+      }
+
+      // Sort chronologically by date (YYYY-MM-DD), then updatedAt
+      student.assessments.sort((a, b) => {
+        const da = a.date || '0000-00-00';
+        const dbDate = b.date || '0000-00-00';
+        if (da !== dbDate) return da.localeCompare(dbDate);
+        return (a.updatedAt || 0) - (b.updatedAt || 0);
+      });
+
+      if (!student.assessments.some((a) => a.id === student.activeAssessmentId)) {
+        student.activeAssessmentId = student.assessments[student.assessments.length - 1].id;
+      }
+      return student;
     }
 
     function createDefaultRosterPayload() {
-      const blFirst = createStudentRecord('beelittle', 1);
-      const bgFirst = createStudentRecord('beeginner', 1);
-      const byFirst = createStudentRecord('beeyond', 1);
-      return {
-        levels: {
-          beelittle: {
-            activeStudentId: blFirst.id,
-            students: [blFirst],
-          },
-          beeginner: {
-            activeStudentId: bgFirst.id,
-            students: [bgFirst],
-          },
-          beeyond: {
-            activeStudentId: byFirst.id,
-            students: [byFirst],
-          },
-        },
-        updatedAt: Date.now(),
-      };
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialRosterId = urlParams.get('roster') || localStorage.getItem('bibokids_last_roster_id') || generateRosterId();
-    const initialModeParam = urlParams.get('mode');
-    const initialLevelParam = urlParams.get('level');
-    const initialStudentParam = urlParams.get('student');
-
+<!-- ... existing code ... -->
     let appState = {
       rosterId: initialRosterId,
       isParentMode: initialModeParam === 'parent',
@@ -1523,90 +349,62 @@
         roster: false,
         cover: false,
         speakingPart: false,
+        testMaterials: false,
       },
       roster: createDefaultRosterPayload(),
     };
-
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeRoster = null;
-    let saveCloudTimer = null;
-    let isApplyingRemoteUpdate = false;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-    function updateUrlQueryParams() {
-      try {
-        const nextUrl = new URL(window.location.href);
-        nextUrl.searchParams.set('roster', appState.rosterId);
-        if (appState.isParentMode) {
-          nextUrl.searchParams.set('mode', 'parent');
-        } else {
-          nextUrl.searchParams.delete('mode');
-        }
-        window.history.replaceState({}, '', nextUrl.toString());
-        localStorage.setItem('bibokids_last_roster_id', appState.rosterId);
-      } catch (e) {
-        // Ignore history errors in sandboxed iframes
-      }
-    }
-
-    function getLevelBucket(levelKey = appState.activeLevel) {
-      if (!appState.roster.levels[levelKey]) {
-        const fresh = createStudentRecord(levelKey, 1);
-        appState.roster.levels[levelKey] = {
-          activeStudentId: fresh.id,
-          students: [fresh],
-        };
-      }
-      const bucket = appState.roster.levels[levelKey];
-      if (!Array.isArray(bucket.students) || bucket.students.length === 0) {
-        const fresh = createStudentRecord(levelKey, 1);
-        bucket.students = [fresh];
-        bucket.activeStudentId = fresh.id;
-      }
-      if (!bucket.students.some((s) => s.id === bucket.activeStudentId)) {
-        bucket.activeStudentId = bucket.students[0].id;
-      }
-      return bucket;
-    }
-
+<!-- ... existing code ... -->
     function getActiveDraft() {
       const bucket = getLevelBucket(appState.activeLevel);
-      return bucket.students.find((s) => s.id === bucket.activeStudentId) || bucket.students[0];
+      const stu = bucket.students.find((s) => s.id === bucket.activeStudentId) || bucket.students[0];
+      normalizeStudentAssessments(stu, appState.activeLevel);
+      const activeAsm =
+        stu.assessments.find((a) => a.id === stu.activeAssessmentId) ||
+        stu.assessments[stu.assessments.length - 1];
+
+      // Provide a unified proxy view for existing UI helpers while keeping student + activeAssessment synced
+      return new Proxy(activeAsm, {
+        get(target, prop) {
+          if (prop === 'studentName') return stu.studentName;
+          if (prop === 'studentAge') return stu.studentAge;
+          if (prop === 'studentClass') return stu.studentClass;
+          if (prop === 'assessmentDate') return target.date;
+          if (prop === 'assessmentLabel') return target.label;
+          if (prop === '_student') return stu;
+          if (prop === '_assessment') return target;
+          return target[prop];
+        },
+        set(target, prop, value) {
+          if (prop === 'studentName') {
+            stu.studentName = value;
+            return true;
+          }
+          if (prop === 'studentAge') {
+            stu.studentAge = value;
+            return true;
+          }
+          if (prop === 'studentClass') {
+            stu.studentClass = value;
+            return true;
+          }
+          if (prop === 'assessmentDate') {
+            target.date = value;
+            return true;
+          }
+          if (prop === 'assessmentLabel') {
+            target.label = value;
+            return true;
+          }
+          target[prop] = value;
+          return true;
+        },
+      });
     }
 
     function getActiveConfig() {
       return LEVEL_CONFIGS[appState.activeLevel];
     }
-
-    function setSyncStatus(text, tone = 'amber') {
-      const badge = document.getElementById('syncStatusBadge');
-      if (!badge) return;
-      badge.textContent = text;
-      if (tone === 'emerald') {
-        badge.className =
-          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
-      } else if (tone === 'rose') {
-        badge.className =
-          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200';
-      } else {
-        badge.className =
-          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
-      }
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toastBanner');
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
-    }
-
+<!-- ... existing code ... -->
     function saveState() {
       try {
         if (!appState.isParentMode && !isApplyingRemoteUpdate) {
@@ -1615,12 +413,17 @@
           draft.studentAge = document.getElementById('studentAge')?.value || getActiveConfig().defaultAge;
           draft.studentClass = document.getElementById('studentClass')?.value || '';
           draft.assessmentDate = document.getElementById('assessmentDate')?.value || '';
+          draft.assessmentLabel = document.getElementById('assessmentLabel')?.value || '';
           const coverAssessed = document.getElementById('assessedBy')?.value || '';
           const inlineAssessed = document.getElementById('inlineAssessedBy')?.value || '';
           draft.assessedBy = coverAssessed || inlineAssessed;
           draft.videoUrl = (document.getElementById('videoUrl')?.value || '').trim();
+          draft.paperUrl = (document.getElementById('paperUrlInput')?.value || '').trim();
+          draft.audioUrl = (document.getElementById('audioUrlInput')?.value || '').trim();
           draft.teachersComments = document.getElementById('teachersComments')?.value || '';
           draft.updatedAt = Date.now();
+          draft._student.updatedAt = Date.now();
+          normalizeStudentAssessments(draft._student, appState.activeLevel);
           appState.roster.updatedAt = Date.now();
         }
 
@@ -1634,6 +437,7 @@
         );
 
         renderStudentRoster();
+        renderStudentRoadmap();
 
         if (!appState.isParentMode && !isApplyingRemoteUpdate) {
           scheduleCloudSave();
@@ -1642,77 +446,22 @@
         console.warn('Could not save assessment state:', err);
       }
     }
-
-    function scheduleCloudSave() {
-      if (!db || !currentUser || appState.isParentMode) return;
-      setSyncStatus('⏳ Đang lưu / Saving...', 'amber');
-      clearTimeout(saveCloudTimer);
-      saveCloudTimer = setTimeout(async () => {
-        if (!db || !currentUser || appState.isParentMode) return;
-        try {
-          const rosterDocRef = doc(
-            db,
-            'artifacts',
-            appId,
-            'public',
-            'data',
-            'bibokids_rosters',
-            appState.rosterId
-          );
-          await setDoc(
-            rosterDocRef,
-            {
-              rosterId: appState.rosterId,
-              levelsJson: JSON.stringify(appState.roster.levels),
-              updatedAt: Date.now(),
-              updatedBy: currentUser.uid,
-            },
-            { merge: true }
-          );
-          setSyncStatus('☁️ Đã lưu trực tuyến / Cloud Synced', 'emerald');
-        } catch (err) {
-          console.error('Firestore save error:', err);
-          setSyncStatus('⚠️ Lưu cục bộ / Local Only', 'rose');
-        }
-      }, 450);
-    }
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + appState.rosterId);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          if (!initialLevelParam && LEVEL_CONFIGS[parsed.activeLevel]) {
-            appState.activeLevel = parsed.activeLevel;
-          }
-          appState.sectionsCollapsed = {
-            ...appState.sectionsCollapsed,
-            ...(parsed.sectionsCollapsed || {}),
-          };
-          if (parsed.roster && parsed.roster.levels) {
-            hydrateRosterLevels(parsed.roster.levels);
-          }
-        }
-      } catch (err) {
-        console.warn('Could not load local state:', err);
-      }
-    }
-
+<!-- ... existing code ... -->
     function hydrateRosterLevels(levelsObj) {
       ['beelittle', 'beeginner', 'beeyond'].forEach((lvl) => {
         const incoming = levelsObj[lvl];
         if (incoming && Array.isArray(incoming.students) && incoming.students.length > 0) {
           appState.roster.levels[lvl] = {
             activeStudentId: incoming.activeStudentId || incoming.students[0].id,
-            students: incoming.students.map((s) => ({
-              ...createStudentRecord(lvl, 1),
-              ...s,
-              questions:
-                Array.isArray(s.questions) && s.questions.length > 0
-                  ? s.questions
-                  : JSON.parse(JSON.stringify(LEVEL_CONFIGS[lvl].defaultQuestions)),
-            })),
+            students: incoming.students.map((s) =>
+              normalizeStudentAssessments(
+                {
+                  ...createStudentRecord(lvl, 1),
+                  ...s,
+                },
+                lvl
+              )
+            ),
           };
         }
       });
@@ -1727,144 +476,12 @@
         });
       }
     }
-
-    async function initCloudSync() {
-      try {
-        if (typeof __firebase_config === 'undefined') {
-          setSyncStatus('💾 Lưu trên máy / Offline Mode', 'amber');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, (user) => {
-          currentUser = user;
-          if (!user) return;
-          subscribeToRosterDoc();
-        });
-      } catch (err) {
-        console.warn('Firebase init fallback to local:', err);
-        setSyncStatus('💾 Lưu cục bộ / Local Cache', 'amber');
-      }
-    }
-
-    function subscribeToRosterDoc() {
-      if (!db || !currentUser) return;
-      if (unsubscribeRoster) unsubscribeRoster();
-
-      const rosterDocRef = doc(
-        db,
-        'artifacts',
-        appId,
-        'public',
-        'data',
-        'bibokids_rosters',
-        appState.rosterId
-      );
-
-      unsubscribeRoster = onSnapshot(
-        rosterDocRef,
-        (snap) => {
-          if (!snap.exists()) {
-            setSyncStatus('☁️ Sẵn sàng lưu / Cloud Ready', 'emerald');
-            if (!appState.isParentMode) {
-              scheduleCloudSave();
-            }
-            return;
-          }
-          const data = snap.data();
-          if (data && data.levelsJson) {
-            try {
-              const parsedLevels = JSON.parse(data.levelsJson);
-              const currentFocusedTag = document.activeElement?.tagName;
-              const isUserTyping =
-                !appState.isParentMode &&
-                (currentFocusedTag === 'INPUT' || currentFocusedTag === 'TEXTAREA');
-
-              if (!isUserTyping) {
-                isApplyingRemoteUpdate = true;
-                const prevActiveStudentId = getActiveDraft()?.id;
-                hydrateRosterLevels(parsedLevels);
-                if (prevActiveStudentId) {
-                  const bucket = getLevelBucket(appState.activeLevel);
-                  if (bucket.students.some((s) => s.id === prevActiveStudentId)) {
-                    bucket.activeStudentId = prevActiveStudentId;
-                  }
-                }
-                applyLevelUI();
-                isApplyingRemoteUpdate = false;
-              }
-              setSyncStatus('☁️ Đã đồng bộ / Synced', 'emerald');
-            } catch (parseErr) {
-              console.warn('Error parsing cloud roster JSON:', parseErr);
-            }
-          }
-        },
-        (err) => {
-          console.error('Firestore listener error:', err);
-          setSyncStatus('⚠️ Ngoại tuyến / Offline', 'rose');
-        }
-      );
-    }
-
-    /* Parent View-Only Mode & Share Link */
-    function applyParentModeUI() {
-      document.body.classList.toggle('parent-readonly', appState.isParentMode);
-      const banner = document.getElementById('parentModeBanner');
-      const exitBtn = document.getElementById('exitParentPreviewBtn');
-      const parentTableHint = document.getElementById('parentTableHint');
-
-      if (banner) {
-        banner.classList.toggle('hidden', !appState.isParentMode);
-      }
-      if (exitBtn) {
-        exitBtn.classList.toggle('hidden', !(appState.isParentMode && initialModeParam !== 'parent'));
-      }
-      if (parentTableHint) {
-        parentTableHint.classList.toggle('hidden', !appState.isParentMode);
-      }
-      updateUrlQueryParams();
-    }
-
-    function toggleParentPreviewMode(enable) {
-      if (initialModeParam === 'parent' && !enable) return;
-      if (enable) saveState();
-      appState.isParentMode = !!enable;
-      applyParentModeUI();
-      renderStudentRoster();
-      renderQuestionDetails();
-      showToast(
-        appState.isParentMode
-          ? '👁️ Đang xem góc nhìn Phụ huynh (Chỉ xem) / Parent Read-Only Preview'
-          : '✏️ Đã quay lại chế độ Giáo viên / Back to Teacher Mode'
-      );
-    }
-
-    function copyParentShareLink() {
-      saveState();
-      const shareUrl = new URL(window.location.href);
-      shareUrl.searchParams.set('roster', appState.rosterId);
-      shareUrl.searchParams.set('mode', 'parent');
-      shareUrl.searchParams.set('level', appState.activeLevel);
-      copyPlainText(
-        shareUrl.toString(),
-        '🔗 Đã sao chép link Phụ huynh (Chỉ xem) / Parent Read-Only Link copied!'
-      );
-    }
-
-    /* Class Roster Operations */
-    function computeStudentScoreSummary(student) {
+<!-- ... existing code ... -->
+    /* Class Roster Operations & Student Chronological Roadmap */
+    function computeAssessmentScoreSummary(asm) {
       let total = 0;
       let count = 0;
-      const qs = Array.isArray(student.questions) ? student.questions : [];
+      const qs = Array.isArray(asm.questions) ? asm.questions : [];
       const maxPossible = qs.length * CRITERIA.length * 3;
       qs.forEach((q) => {
         CRITERIA.forEach((c) => {
@@ -1878,130 +495,95 @@
       return { total, maxPossible, count };
     }
 
-    function addNewStudent() {
+    function computeStudentScoreSummary(student) {
+      normalizeStudentAssessments(student, appState.activeLevel);
+      const activeAsm =
+        student.assessments.find((a) => a.id === student.activeAssessmentId) ||
+        student.assessments[student.assessments.length - 1];
+      return computeAssessmentScoreSummary(activeAsm);
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || 'Chưa chọn ngày / No date';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y} (Tháng ${Number(m)}/${y})`;
+    }
+
+    function handleAssessmentDateChange(newDate) {
+      if (appState.isParentMode) return;
+      const draft = getActiveDraft();
+      draft.assessmentDate = newDate;
+      normalizeStudentAssessments(draft._student, appState.activeLevel);
+      saveState();
+    }
+
+    function handleAssessmentLabelChange(newLabel) {
+      if (appState.isParentMode) return;
+      const draft = getActiveDraft();
+      draft.assessmentLabel = newLabel;
+      saveState();
+    }
+
+    function addNewAssessmentEntry() {
       if (appState.isParentMode) return;
       saveState();
-      const bucket = getLevelBucket(appState.activeLevel);
-      const currentDraft = getActiveDraft();
-      const newStu = createStudentRecord(appState.activeLevel, bucket.students.length + 1);
-      newStu.studentClass = currentDraft?.studentClass || '';
-      newStu.assessedBy = currentDraft?.assessedBy || '';
-      bucket.students.push(newStu);
-      bucket.activeStudentId = newStu.id;
+      const draft = getActiveDraft();
+      const stu = draft._student;
+      const nextNum = stu.assessments.length + 1;
+      const now = new Date();
+      const monthNum = now.getMonth() + 1;
+      const newAsm = createAssessmentRecord(appState.activeLevel, {
+        date: now.toISOString().split('T')[0],
+        label: `Đợt ${nextNum} · Tháng ${monthNum}/${now.getFullYear()}`,
+        assessedBy: draft.assessedBy || '',
+      });
+      stu.assessments.push(newAsm);
+      stu.activeAssessmentId = newAsm.id;
+      normalizeStudentAssessments(stu, appState.activeLevel);
       appState.videoPreviewOpen = false;
-      appState.sectionsCollapsed.cover = false;
-      applySectionCollapseUI('cover');
       applyLevelUI();
       saveState();
-      showToast(`+ Đã thêm học sinh mới / Added new student (#${bucket.students.length})`);
-      const nameInput = document.getElementById('studentName');
-      if (nameInput) nameInput.focus();
+      showToast(`🗓️ Đã thêm đợt đánh giá #${nextNum} / Added new assessment milestone!`);
     }
 
-    function duplicateCurrentStudent() {
-      if (appState.isParentMode) return;
-      saveState();
-      const bucket = getLevelBucket(appState.activeLevel);
-      const current = getActiveDraft();
-      const copy = JSON.parse(JSON.stringify(current));
-      copy.id = `stu-${appState.activeLevel}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-      copy.studentName = current.studentName ? `${current.studentName} (Copy)` : '';
-      copy.updatedAt = Date.now();
-      bucket.students.push(copy);
-      bucket.activeStudentId = copy.id;
-      applyLevelUI();
-      saveState();
-      showToast('📑 Đã nhân bản phiếu học sinh / Duplicated student record.');
-    }
-
-    function selectStudentFromRoster(studentId) {
-      const bucket = getLevelBucket(appState.activeLevel);
-      if (bucket.activeStudentId === studentId) return;
+    function selectAssessmentMilestone(asmId) {
+      const draft = getActiveDraft();
+      const stu = draft._student;
+      if (stu.activeAssessmentId === asmId) return;
       if (!appState.isParentMode) {
         saveState();
       }
-      bucket.activeStudentId = studentId;
+      stu.activeAssessmentId = asmId;
       appState.videoPreviewOpen = false;
       applyLevelUI();
     }
 
-    function deleteStudentFromRoster(studentId) {
+    function deleteAssessmentMilestone(asmId) {
       if (appState.isParentMode) return;
-      const bucket = getLevelBucket(appState.activeLevel);
-      if (bucket.students.length <= 1) {
-        showToast('Cần giữ ít nhất 1 học sinh trong danh sách / Keep at least 1 student.');
+      const draft = getActiveDraft();
+      const stu = draft._student;
+      if (stu.assessments.length <= 1) {
+        showToast('Cần giữ ít nhất 1 đợt đánh giá / Keep at least 1 assessment entry.');
         return;
       }
-      bucket.students = bucket.students.filter((s) => s.id !== studentId);
-      if (!bucket.students.some((s) => s.id === bucket.activeStudentId)) {
-        bucket.activeStudentId = bucket.students[0].id;
-      }
+      stu.assessments = stu.assessments.filter((a) => a.id !== asmId);
+      normalizeStudentAssessments(stu, appState.activeLevel);
       applyLevelUI();
       saveState();
-      showToast('🗑️ Đã xóa học sinh khỏi danh sách / Removed student.');
+      showToast('🗑️ Đã xóa đợt đánh giá / Removed assessment milestone.');
     }
 
-    function renderStudentRoster() {
-      const grid = document.getElementById('studentRosterGrid');
-      const countBadge = document.getElementById('rosterCountBadge');
-      const codeBadge = document.getElementById('rosterCodeBadge');
-      const levelHeading = document.getElementById('rosterLevelHeading');
-      const classFilterSelect = document.getElementById('rosterClassFilter');
-      if (!grid) return;
+    function renderStudentRoadmap() {
+      const container = document.getElementById('studentRoadmapContainer');
+      const countBadge = document.getElementById('roadmapCountBadge');
+      if (!container) return;
 
-      const cfg = getActiveConfig();
-      const bucket = getLevelBucket(appState.activeLevel);
-      const activeId = bucket.activeStudentId;
+      const draft = getActiveDraft();
+      const stu = draft._student;
+      normalizeStudentAssessments(stu, appState.activeLevel);
 
-      if (levelHeading) levelHeading.textContent = `${cfg.name} (${cfg.ageBadge})`;
       if (countBadge) {
-        countBadge.textContent = `${bucket.students.length} học sinh / students`;
-      }
-      if (codeBadge) {
-        codeBadge.textContent = `Mã lớp / Roster ID: ${appState.rosterId}`;
-      }
-
-      // Update class filter dropdown options dynamically
-      if (classFilterSelect) {
-        const prevFilter = classFilterSelect.value;
-        const distinctClasses = Array.from(
-          new Set(
-            bucket.students
-              .map((s) => (s.studentClass || '').trim())
-              .filter(Boolean)
-          )
-        );
-        classFilterSelect.innerHTML =
-          `<option value="">Tất cả nhóm lớp / All classes (${bucket.students.length})</option>` +
-          distinctClasses
-            .map((cls) => `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}</option>`)
-            .join('');
-        if (distinctClasses.includes(prevFilter)) {
-          classFilterSelect.value = prevFilter;
-        }
-      }
-
-      const query = (document.getElementById('rosterSearchInput')?.value || '').trim().toLowerCase();
-      const selectedClass = (classFilterSelect?.value || '').trim();
-
-      const filtered = bucket.students
-        .map((stu, idx) => ({ stu, idx }))
-        .filter(({ stu }) => {
-          const matchesQuery =
-            !query ||
-            (stu.studentName || '').toLowerCase().includes(query) ||
-            (stu.studentClass || '').toLowerCase().includes(query);
-          const matchesClass = !selectedClass || (stu.studentClass || '').trim() === selectedClass;
-          return matchesQuery && matchesClass;
-        });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-5 px-4 rounded-2xl bg-stone-50 border border-dashed border-stone-300 text-xs sm:text-sm text-stone-500">
-            Không tìm thấy học sinh phù hợp / No matching students found.
-          </div>
-        `;
-        return;
+        countBadge.textContent = `${stu.assessments.length} đợt / ${stu.assessments.length} entries`;
       }
 
       const activeRingClass =
@@ -2011,12 +593,94 @@
           ? 'border-pink-500 bg-pink-50/90 ring-2 ring-pink-300'
           : 'border-bee-orange bg-honey-50/95 ring-2 ring-honey-300';
 
-      grid.innerHTML = filtered
-        .map(({ stu, idx }) => {
+      container.innerHTML = stu.assessments
+        .map((asm, idx) => {
+          const isCurrent = asm.id === stu.activeAssessmentId;
+          const summary = computeAssessmentScoreSummary(asm);
+          const prevSummary = idx > 0 ? computeAssessmentScoreSummary(stu.assessments[idx - 1]) : null;
+          const lvlName = LEVEL_CONFIGS[asm.level]?.name || getActiveConfig().name;
+
+          let trendHtml = '';
+          if (prevSummary && summary.count > 0 && prevSummary.count > 0) {
+            const diff = summary.total - prevSummary.total;
+            if (diff > 0) {
+              trendHtml = `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">▲ +${diff} đ</span>`;
+            } else if (diff === 0) {
+              trendHtml = `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">● Giữ vững / Steady</span>`;
+            } else {
+              trendHtml = `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">▼ ${diff} đ</span>`;
+            }
+          }
+
+          const hasPaper = !!(asm.paperDataUrl || asm.paperUrl);
+          const hasAudio = !!(asm.audioDataUrl || asm.audioUrl);
+          const hasVideo = !!(asm.videoUrl || '').trim();
+
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              onclick="selectAssessmentMilestone('${asm.id}')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAssessmentMilestone('${asm.id}');}"
+              class="p-3 rounded-2xl border-2 text-left transition cursor-pointer flex items-start justify-between gap-2 ${
+                isCurrent ? activeRingClass : 'border-stone-200 bg-stone-50/60 hover:border-stone-300'
+              }"
+            >
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-bee-brown text-white text-[11px] font-bold">
+                    #${idx + 1}
+                  </span>
+                  <span class="font-display font-bold text-xs sm:text-sm text-stone-900">
+                    ${escapeHtml(formatDisplayDate(asm.date))}
+                  </span>
+                </div>
+
+                <p class="text-xs font-semibold text-stone-700 truncate">
+                  ${escapeHtml(asm.label || `${lvlName} · Đánh giá định kỳ / Assessment #${idx + 1}`)}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 font-bold text-bee-brown">
+                    ${escapeHtml(lvlName)}
+                  </span>
+                  <span class="font-bold text-bee-orange">
+                    ${summary.total}/${summary.maxPossible} đ
+                  </span>
+                  ${trendHtml}
+                  ${hasPaper ? '<span title="Có bài kiểm tra giấy / Paper attached">📄</span>' : ''}
+                  ${hasAudio ? '<span title="Có file ghi âm / Audio attached">🎧</span>' : ''}
+                  ${hasVideo ? '<span title="Có video Speaking / Video attached">🎥</span>' : ''}
+                </div>
+              </div>
+
+              ${
+                !appState.isParentMode && stu.assessments.length > 1
+                  ? `<button
+                      type="button"
+                      onclick="event.stopPropagation(); deleteAssessmentMilestone('${asm.id}');"
+                      title="Xóa đợt đánh giá này / Delete milestone"
+                      class="teacher-only p-1.5 rounded-xl text-rose-500 hover:bg-rose-100 text-xs font-bold shrink-0"
+                    >
+                      ✕
+                    </button>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+<!-- ... existing code ... -->
           const isSelected = stu.id === activeId;
           const summary = computeStudentScoreSummary(stu);
           const displayName = (stu.studentName || '').trim() || `Bé #${idx + 1} (Chưa nhập tên / Unnamed)`;
-          const hasVideo = !!(stu.videoUrl || '').trim();
+          const activeAsm =
+            stu.assessments.find((a) => a.id === stu.activeAssessmentId) ||
+            stu.assessments[stu.assessments.length - 1];
+          const hasVideo = !!(activeAsm?.videoUrl || '').trim();
+          const hasPaper = !!(activeAsm?.paperDataUrl || activeAsm?.paperUrl);
+          const hasAudio = !!(activeAsm?.audioDataUrl || activeAsm?.audioUrl);
 
           return `
             <div
@@ -2042,355 +706,308 @@
                   <span>${escapeHtml(stu.studentClass || cfg.name)}</span>
                   <span>•</span>
                   <span class="font-bold text-bee-orange">${summary.total}/${summary.maxPossible} đ</span>
+                  <span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">🗓️ ${stu.assessments.length} đợt</span>
+                  ${hasPaper ? '<span class="px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-800 font-bold">📄 Paper</span>' : ''}
+                  ${hasAudio ? '<span class="px-1.5 py-0.2 rounded bg-purple-100 text-purple-800 font-bold">🎧 Audio</span>' : ''}
                   ${hasVideo ? '<span class="px-1.5 py-0.2 rounded bg-sky-100 text-sky-800 font-bold">🎥 Video</span>' : ''}
-                  ${
-                    summary.count > 0
-                      ? '<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">✓ Đã chấm</span>'
-                      : '<span class="px-1.5 py-0.2 rounded bg-stone-100 text-stone-500">Chưa chấm</span>'
-                  }
                 </div>
               </div>
-
-              ${
-                !appState.isParentMode && bucket.students.length > 1
-                  ? `<button
-                      type="button"
-                      onclick="event.stopPropagation(); deleteStudentFromRoster('${stu.id}');"
-                      title="Xóa học sinh / Delete student"
-                      class="teacher-only p-1.5 rounded-xl text-rose-500 hover:bg-rose-100 text-xs font-bold shrink-0"
-                    >
-                      ✕
-                    </button>`
-                  : ''
+<!-- ... existing code ... -->
+    /* Paper & Audio Student Test Materials Handlers */
+    function compressImageToDataUrl(file, maxDim = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image load error'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
               }
-            </div>
-          `;
-        })
-        .join('');
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    /* Convert Google Drive / YouTube / MP4 links into an embeddable preview descriptor */
-    function resolveVideoEmbed(rawUrl) {
-      const url = (rawUrl || '').trim();
-      if (!url) return null;
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePaperFileUpload(event) {
+      if (appState.isParentMode) return;
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const draft = getActiveDraft();
 
       try {
-        const parsed = new URL(url);
-        if (!['http:', 'https:'].includes(parsed.protocol)) return null;
-
-        // YouTube watch / share / shorts links
-        if (parsed.hostname.includes('youtube.com') || parsed.hostname.includes('youtu.be')) {
-          let videoId = '';
-          if (parsed.hostname.includes('youtu.be')) {
-            videoId = parsed.pathname.replace('/', '').split('/')[0];
-          } else if (parsed.pathname.startsWith('/shorts/')) {
-            videoId = parsed.pathname.split('/shorts/')[1]?.split('/')[0] || '';
-          } else {
-            videoId = parsed.searchParams.get('v') || '';
+        if (file.type.startsWith('image/')) {
+          const compressed = await compressImageToDataUrl(file, 960, 0.72);
+          draft.paperDataUrl = compressed;
+          draft.paperName = file.name;
+          saveState();
+          updateTestMaterialsUI();
+          showToast(`📄 Đã tải bài giấy / Paper uploaded: ${file.name}`);
+        } else if (file.type === 'application/pdf') {
+          if (file.size > 650 * 1024) {
+            showToast('PDF lớn hơn 650KB nên tải lên Google Drive rồi dán link nhé / Please use Drive link for PDFs > 650KB.');
+            event.target.value = '';
+            return;
           }
-          if (videoId) {
-            return {
-              type: 'iframe',
-              src: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}`,
-              label: 'YouTube Video',
-            };
-          }
+          const dataUrl = await readFileAsDataUrl(file);
+          draft.paperDataUrl = dataUrl;
+          draft.paperName = file.name;
+          saveState();
+          updateTestMaterialsUI();
+          showToast(`📄 Đã tải PDF bài kiểm tra / PDF uploaded: ${file.name}`);
+        } else {
+          showToast('Vui lòng chọn file ảnh hoặc PDF / Please select an image or PDF file.');
         }
+      } catch (err) {
+        showToast('Không thể đọc file bài kiểm tra / Could not read paper file.');
+      }
+      event.target.value = '';
+    }
 
-        // Google Drive file links (/file/d/<id>/view or ?id=<id>)
+    function handlePaperUrlChange(urlVal) {
+      if (appState.isParentMode) return;
+      const draft = getActiveDraft();
+      draft.paperUrl = (urlVal || '').trim();
+      saveState();
+      updateTestMaterialsUI();
+    }
+
+    function clearPaperAttachment() {
+      if (appState.isParentMode) return;
+      const draft = getActiveDraft();
+      draft.paperDataUrl = '';
+      draft.paperName = '';
+      draft.paperUrl = '';
+      const input = document.getElementById('paperUrlInput');
+      if (input) input.value = '';
+      saveState();
+      updateTestMaterialsUI();
+      showToast('Đã xóa bài kiểm tra giấy / Paper attachment cleared.');
+    }
+
+    async function handleAudioFileUpload(event) {
+      if (appState.isParentMode) return;
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      if (file.size > 680 * 1024) {
+        showToast('File ghi âm > 680KB nên tải lên Google Drive rồi dán link để đồng bộ mượt / Use Drive link for audio > 680KB.');
+        event.target.value = '';
+        return;
+      }
+      try {
+        const dataUrl = await readFileAsDataUrl(file);
+        const draft = getActiveDraft();
+        draft.audioDataUrl = dataUrl;
+        draft.audioName = file.name;
+        saveState();
+        updateTestMaterialsUI();
+        showToast(`🎧 Đã tải file ghi âm / Audio uploaded: ${file.name}`);
+      } catch (err) {
+        showToast('Không thể đọc file ghi âm / Could not read audio file.');
+      }
+      event.target.value = '';
+    }
+
+    function handleAudioUrlChange(urlVal) {
+      if (appState.isParentMode) return;
+      const draft = getActiveDraft();
+      draft.audioUrl = (urlVal || '').trim();
+      saveState();
+      updateTestMaterialsUI();
+    }
+
+    function clearAudioAttachment() {
+      if (appState.isParentMode) return;
+      const draft = getActiveDraft();
+      draft.audioDataUrl = '';
+      draft.audioName = '';
+      draft.audioUrl = '';
+      const input = document.getElementById('audioUrlInput');
+      if (input) input.value = '';
+      saveState();
+      updateTestMaterialsUI();
+      showToast('Đã xóa file ghi âm / Audio attachment cleared.');
+    }
+
+    function resolveGoogleDrivePreview(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl);
         if (parsed.hostname.includes('drive.google.com')) {
           const match = parsed.pathname.match(/\/file\/d\/([^/]+)/);
           const fileId = match ? match[1] : parsed.searchParams.get('id');
           if (fileId) {
-            return {
-              type: 'iframe',
-              src: `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`,
-              label: 'Google Drive Video',
-            };
+            return `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
           }
         }
-
-        // Direct video file extensions (.mp4, .webm, .mov, .ogg)
-        if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(parsed.pathname)) {
-          return {
-            type: 'video',
-            src: parsed.href,
-            label: 'Direct Video File',
-          };
-        }
-
-        return {
-          type: 'external',
-          src: parsed.href,
-          label: 'External Link',
-        };
       } catch (e) {
         return null;
       }
+      return null;
     }
 
-    function handleVideoUrlChange() {
-      saveState();
-      updateVideoPreviewUI();
-    }
-
-    function toggleVideoPreview() {
+    function updateTestMaterialsUI() {
       const draft = getActiveDraft();
-      if (!draft.videoUrl) {
-        showToast('Vui lòng dán link video trước / Please paste a video link first.');
-        return;
-      }
-      appState.videoPreviewOpen = !appState.videoPreviewOpen;
-      saveState();
-      updateVideoPreviewUI();
-    }
+      const statusBadge = document.getElementById('testMaterialsStatusBadge');
+      const paperHost = document.getElementById('paperPreviewHost');
+      const audioHost = document.getElementById('audioPreviewHost');
 
-    function openVideoInNewTab() {
-      const draft = getActiveDraft();
-      if (!draft.videoUrl) {
-        showToast('Chưa có link video / No video link yet.');
-        return;
-      }
-      window.open(draft.videoUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    function copyVideoLinkOnly() {
-      const draft = getActiveDraft();
-      if (!draft.videoUrl) {
-        showToast('Chưa có link video để sao chép / No video link to copy.');
-        return;
-      }
-      copyPlainText(
-        draft.videoUrl,
-        '🎥 Đã sao chép link video / Video link copied!'
-      );
-    }
-
-    function clearVideoLink() {
-      if (appState.isParentMode) return;
-      const input = document.getElementById('videoUrl');
-      if (input) input.value = '';
-      appState.videoPreviewOpen = false;
-      handleVideoUrlChange();
-      showToast('Đã xóa link video / Video link cleared.');
-    }
-
-    function updateVideoPreviewUI() {
-      const draft = getActiveDraft();
-      const statusBadge = document.getElementById('videoStatusBadge');
-      const previewBox = document.getElementById('videoPreviewContainer');
-      const playerHost = document.getElementById('videoPlayerHost');
-      const toggleBtnText = document.getElementById('toggleVideoBtnText');
-      const openBtn = document.getElementById('openVideoTabBtn');
-      const copyBtn = document.getElementById('copyVideoLinkBtn');
-
-      const hasLink = !!draft.videoUrl;
-      const embedInfo = resolveVideoEmbed(draft.videoUrl);
-
-      if (openBtn) openBtn.disabled = !hasLink;
-      if (copyBtn) copyBtn.disabled = !hasLink;
+      const hasPaper = !!(draft.paperDataUrl || draft.paperUrl);
+      const hasAudio = !!(draft.audioDataUrl || draft.audioUrl);
 
       if (statusBadge) {
-        if (!hasLink) {
-          statusBadge.textContent = 'Chưa có link / No link';
-          statusBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200';
-        } else if (!embedInfo) {
-          statusBadge.textContent = 'Link chưa hợp lệ / Invalid URL';
-          statusBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200';
-        } else {
-          statusBadge.textContent = `✓ ${embedInfo.label}`;
-          statusBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+        statusBadge.textContent = `Paper: ${hasPaper ? '✓ Đã có' : '—'} · Audio: ${hasAudio ? '✓ Đã có' : '—'}`;
+        statusBadge.className =
+          hasPaper || hasAudio
+            ? 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200'
+            : 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-stone-600 border border-stone-200';
+      }
+
+      // Render Paper Preview
+      if (paperHost) {
+        if (!hasPaper) {
+          paperHost.innerHTML = `
+            <div class="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-200 text-center text-xs text-stone-500">
+              Chưa có bài kiểm tra giấy / No paper test attached yet.
+            </div>
+          `;
+        } else if (draft.paperDataUrl) {
+          const isPdf = draft.paperDataUrl.startsWith('data:application/pdf');
+          paperHost.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-stone-700 truncate">📎 ${escapeHtml(draft.paperName || 'Paper Test')}</span>
+                <a
+                  href="${draft.paperDataUrl}"
+                  download="${escapeHtml(draft.paperName || 'bibokids-paper-test')}"
+                  class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-bee-brown font-bold shrink-0"
+                >
+                  ⬇️ Tải về / Download
+                </a>
+              </div>
+              ${
+                isPdf
+                  ? `<iframe src="${draft.paperDataUrl}" class="w-full h-56 rounded-xl border border-stone-200" title="PDF Paper Test"></iframe>`
+                  : `<img src="${draft.paperDataUrl}" alt="Student Paper Test" class="w-full max-h-60 object-contain rounded-xl border border-stone-200 bg-stone-50" />`
+              }
+            </div>
+          `;
+        } else if (draft.paperUrl) {
+          const drivePreview = resolveGoogleDrivePreview(draft.paperUrl);
+          paperHost.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-emerald-800">✓ Đã gắn link bài giấy / Paper link attached</span>
+                <a
+                  href="${escapeHtml(draft.paperUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-lg bg-bee-orange text-white font-bold hover:bg-amber-600 shrink-0"
+                >
+                  Mở bài giấy / Open ↗
+                </a>
+              </div>
+              ${
+                drivePreview
+                  ? `<iframe src="${escapeHtml(drivePreview)}" class="w-full h-56 rounded-xl border border-stone-200" title="Drive Paper Preview"></iframe>`
+                  : ''
+              }
+            </div>
+          `;
         }
       }
 
-      if (toggleBtnText) {
-        toggleBtnText.textContent = appState.videoPreviewOpen
-          ? 'Ẩn video / Hide'
-          : 'Xem trực tiếp / Preview';
-      }
-
-      if (!previewBox || !playerHost) return;
-
-      if (!appState.videoPreviewOpen || !hasLink) {
-        previewBox.classList.add('hidden');
-        playerHost.innerHTML = '';
-        return;
-      }
-
-      previewBox.classList.remove('hidden');
-
-      if (!embedInfo) {
-        playerHost.innerHTML = `
-          <div class="p-4 text-center text-xs sm:text-sm text-rose-700 bg-rose-50 rounded-2xl border border-rose-200">
-            Vui lòng nhập đường dẫn hợp lệ bắt đầu bằng <strong>https://</strong> (Google Drive, YouTube hoặc file .mp4).<br/>
-            Please enter a valid <strong>https://</strong> link (Google Drive, YouTube, or .mp4 file).
-          </div>
-        `;
-        return;
-      }
-
-      if (embedInfo.type === 'iframe') {
-        playerHost.innerHTML = `
-          <div class="aspect-video w-full rounded-2xl overflow-hidden bg-stone-900 border border-stone-200">
-            <iframe
-              src="${escapeHtml(embedInfo.src)}"
-              class="w-full h-full"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-              title="Speaking Video Preview"
-            ></iframe>
-          </div>
-        `;
-      } else if (embedInfo.type === 'video') {
-        playerHost.innerHTML = `
-          <video
-            src="${escapeHtml(embedInfo.src)}"
-            controls
-            playsinline
-            class="w-full max-h-[360px] rounded-2xl bg-stone-900 border border-stone-200"
-          ></video>
-        `;
-      } else {
-        playerHost.innerHTML = `
-          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-            <span class="text-stone-700">
-              Trang lưu trữ này mở tốt nhất ở tab mới / Best viewed in a new tab:
-              <strong class="break-all">${escapeHtml(embedInfo.src)}</strong>
-            </span>
-            <a
-              href="${escapeHtml(embedInfo.src)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-xl bg-bee-orange text-white font-bold hover:bg-amber-600 transition"
-            >
-              Mở video / Open Video ↗
-            </a>
-          </div>
-        `;
+      // Render Audio Preview
+      if (audioHost) {
+        if (!hasAudio) {
+          audioHost.innerHTML = `
+            <div class="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-200 text-center text-xs text-stone-500">
+              Chưa có file ghi âm / No speaking audio attached yet.
+            </div>
+          `;
+        } else if (draft.audioDataUrl) {
+          audioHost.innerHTML = `
+            <div class="space-y-2 bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-200">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-emerald-900 truncate">🎧 ${escapeHtml(draft.audioName || 'Speaking Audio')}</span>
+                <a
+                  href="${draft.audioDataUrl}"
+                  download="${escapeHtml(draft.audioName || 'bibokids-speaking-audio')}"
+                  class="px-2.5 py-1 rounded-lg bg-white hover:bg-stone-100 text-emerald-800 border border-emerald-200 font-bold shrink-0"
+                >
+                  ⬇️ Tải về / Download
+                </a>
+              </div>
+              <audio controls preload="metadata" src="${draft.audioDataUrl}" class="w-full h-10"></audio>
+            </div>
+          `;
+        } else if (draft.audioUrl) {
+          const driveAudioPreview = resolveGoogleDrivePreview(draft.audioUrl);
+          audioHost.innerHTML = `
+            <div class="space-y-2 bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-200">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-emerald-900">✓ Đã gắn link ghi âm / Audio link attached</span>
+                <a
+                  href="${escapeHtml(draft.audioUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 shrink-0"
+                >
+                  Mở ghi âm / Open ↗
+                </a>
+              </div>
+              ${
+                driveAudioPreview
+                  ? `<iframe src="${escapeHtml(driveAudioPreview)}" class="w-full h-24 rounded-xl border border-emerald-200 bg-white" allow="autoplay" title="Drive Audio Player"></iframe>`
+                  : `<audio controls preload="metadata" src="${escapeHtml(draft.audioUrl)}" class="w-full h-10"></audio>`
+              }
+            </div>
+          `;
+        }
       }
     }
 
-    /* Switch between Bee-little (1-2y), Bee-ginner (3-4y), and Bee-yond (5y) */
-    function switchLevel(levelKey) {
-      if (!LEVEL_CONFIGS[levelKey] || appState.activeLevel === levelKey) return;
-      if (!appState.isParentMode) saveState();
-      appState.activeLevel = levelKey;
-      appState.videoPreviewOpen = false;
-      applyLevelUI();
-      if (!appState.isParentMode) saveState();
-      showToast(`${LEVEL_CONFIGS[levelKey].name} (${LEVEL_CONFIGS[levelKey].ageBadge})`);
-    }
-
-    function applyLevelUI() {
-      const cfg = getActiveConfig();
-      const draft = getActiveDraft();
-      const isBeeyond = cfg.key === 'beeyond';
-      const isBeelittle = cfg.key === 'beelittle';
-
-      document.body.classList.toggle('theme-beeyond', isBeeyond);
-      document.body.classList.toggle('theme-beelittle', isBeelittle);
-
-      // Update Tab buttons
-      const tabBl = document.getElementById('tabBeelittle');
-      const tabBg = document.getElementById('tabBeeginner');
-      const tabBy = document.getElementById('tabBeeyond');
-
-      const inactiveTabClass =
-        'px-3 sm:px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-600 hover:text-stone-900';
-
-      if (tabBl) {
-        tabBl.className = isBeelittle
-          ? 'px-3 sm:px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-rose-400 text-white shadow-xs'
-          : inactiveTabClass;
-        tabBl.setAttribute('aria-selected', String(isBeelittle));
-      }
-      if (tabBg) {
-        tabBg.className =
-          !isBeelittle && !isBeeyond
-            ? 'px-3 sm:px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-honey-400 text-bee-brown shadow-xs'
-            : inactiveTabClass;
-        tabBg.setAttribute('aria-selected', String(!isBeelittle && !isBeeyond));
-      }
-      if (tabBy) {
-        tabBy.className = isBeeyond
-          ? 'px-3 sm:px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-sage-400 text-white shadow-xs'
-          : inactiveTabClass;
-        tabBy.setAttribute('aria-selected', String(isBeeyond));
-      }
-
-      // Header & Cover visual tokens
-      document.getElementById('headerBeeBadge').textContent = isBeeyond ? '🌿' : isBeelittle ? '🌸' : '🐝';
-      document.getElementById('headerBeeBadge').className = `inline-flex items-center justify-center w-10 h-10 rounded-2xl font-display font-bold text-xl shadow-2xs ${
-        isBeeyond
-          ? 'bg-sage-200 text-sage-600'
-          : isBeelittle
-          ? 'bg-pink-200 text-pink-700'
-          : 'bg-honey-200 text-bee-brown'
-      }`;
-      document.getElementById('headerMainTitle').textContent = cfg.headerTitle;
-      document.getElementById('headerSubTitle').textContent = cfg.headerSub;
-      document.getElementById('guideBtnLabel').textContent = cfg.guideBtnLabel;
-
-      const ribbon = document.getElementById('coverTopRibbon');
-      ribbon.className = `h-3 w-full transition-all duration-300 ${
-        isBeeyond
-          ? 'bg-gradient-to-r from-sage-300 via-sage-400 to-sage-300'
-          : isBeelittle
-          ? 'bg-gradient-to-r from-pink-300 via-rose-400 to-pink-300'
-          : 'bg-gradient-to-r from-honey-300 via-bee-orange to-honey-300'
-      }`;
-
-      document.getElementById('coverBarTitle').textContent = cfg.coverBarTitle;
-      document.getElementById('coverLevelPillText').textContent = cfg.name;
-      document.getElementById('studentCardHeading').textContent = cfg.studentCardHeading;
-      document.getElementById('studentClass').placeholder = cfg.classPlaceholder;
-      document.getElementById('speakingHeaderLevelChip').textContent = `${cfg.name} · ${cfg.ageBadge}`;
-
-      const badgeNum = document.getElementById('part5BadgeNumber');
-      if (badgeNum) {
-        badgeNum.className = `px-2.5 h-8 rounded-full bg-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-2xs ${
-          isBeeyond ? 'text-sage-600' : isBeelittle ? 'text-pink-600' : 'text-bee-orange'
-        }`;
-      }
-
-      const assessedDot = document.getElementById('assessedDot');
-      assessedDot.className = `w-5 h-5 rounded-full bg-stone-900 ring-4 inline-block shrink-0 transition-all ${
-        isBeeyond ? 'ring-sage-300' : isBeelittle ? 'ring-pink-300' : 'ring-honey-300'
-      }`;
-
-      // Toggle SVG Cover Illustration
-      const illusBl = document.getElementById('coverIllustrationBeelittle');
-      const illusBg = document.getElementById('coverIllustrationBeeginner');
-      const illusBy = document.getElementById('coverIllustrationBeeyond');
-
-      [illusBl, illusBg, illusBy].forEach((el) => {
-        if (!el) return;
-        el.classList.add('hidden');
-        el.classList.remove('sm:block');
-      });
-
-      const activeIllus = isBeeyond ? illusBy : isBeelittle ? illusBl : illusBg;
-      if (activeIllus) {
-        activeIllus.classList.remove('hidden');
-        activeIllus.classList.add('sm:block');
-      }
-
-      // Populate Age Select Options for active level
-      const ageSelect = document.getElementById('studentAge');
-      ageSelect.innerHTML = cfg.ageOptions
-        .map((opt) => `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`)
-        .join('');
-
-      // Hydrate form inputs from active level draft
+    /* Convert Google Drive / YouTube / MP4 links into an embeddable preview descriptor */
+<!-- ... existing code ... -->
+      // Hydrate form inputs from active level & active assessment draft
       document.getElementById('studentName').value = draft.studentName || '';
       ageSelect.value = draft.studentAge || cfg.defaultAge;
       document.getElementById('studentClass').value = draft.studentClass || '';
       document.getElementById('assessmentDate').value =
         draft.assessmentDate || new Date().toISOString().split('T')[0];
+      const labelEl = document.getElementById('assessmentLabel');
+      if (labelEl) labelEl.value = draft.assessmentLabel || '';
       document.getElementById('assessedBy').value = draft.assessedBy || '';
       document.getElementById('inlineAssessedBy').value = draft.assessedBy || '';
       document.getElementById('videoUrl').value = draft.videoUrl || '';
+      const paperUrlEl = document.getElementById('paperUrlInput');
+      if (paperUrlEl) paperUrlEl.value = draft.paperUrl || '';
+      const audioUrlEl = document.getElementById('audioUrlInput');
+      if (audioUrlEl) audioUrlEl.value = draft.audioUrl || '';
       document.getElementById('teachersComments').value = draft.teachersComments || '';
 
       // Update headings, rubric guide, and quick comment chips
@@ -2398,119 +1015,25 @@
       document.getElementById('scaleAgeTip').textContent = cfg.scaleTip;
       renderRubricGuide(cfg);
       renderQuickComments(cfg);
-      // Re-render roster, table, collapsible parts, video preview, totals, and badges
+      // Re-render roster, roadmap, table, collapsible parts, test materials, video preview, totals, and badges
       renderStudentRoster();
+      renderStudentRoadmap();
       updateSummaryBadge();
       renderRubricTable();
       renderQuestionDetails();
+      updateTestMaterialsUI();
       updateVideoPreviewUI();
       updateScoreTotals();
       syncToggleAllButtonLabel();
     }
-
-    function renderRubricGuide(cfg) {
-      document.getElementById('rubricGuideHeading').textContent = cfg.guideHeading;
-      document.getElementById('rubricGuideIntro').textContent = cfg.guideIntro;
-      const grid = document.getElementById('rubricGuideGrid');
-      const boxBg =
-        cfg.key === 'beeyond'
-          ? 'bg-sage-50 border-sage-200'
-          : cfg.key === 'beelittle'
-          ? 'bg-pink-50 border-pink-200'
-          : 'bg-honey-50 border-honey-200';
-      grid.innerHTML = cfg.rubricItems
-        .map(
-          (item) => `
-          <div class="p-3.5 rounded-2xl border ${boxBg}">
-            <div class="font-display font-bold text-bee-brown mb-1">${escapeHtml(item.title)}</div>
-            <ul class="space-y-1 text-stone-700">
-              <li><strong class="text-emerald-700">3 · Excellent:</strong> ${escapeHtml(item.s3)}</li>
-              <li><strong class="text-amber-700">2 · Good:</strong> ${escapeHtml(item.s2)}</li>
-              <li><strong class="text-rose-700">1 · Need improvement:</strong> ${escapeHtml(item.s1)}</li>
-            </ul>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    function renderQuickComments(cfg) {
-      const container = document.getElementById('quickCommentsContainer');
-      const chipStyle =
-        cfg.key === 'beeyond'
-          ? 'bg-sage-100 hover:bg-sage-200 text-bee-brown border-sage-300'
-          : cfg.key === 'beelittle'
-          ? 'bg-pink-100 hover:bg-pink-200 text-bee-brown border-pink-300'
-          : 'bg-honey-100 hover:bg-honey-200 text-bee-brown border-honey-300';
-
-      container.innerHTML = cfg.quickComments
-        .map(
-          (chip) => `
-          <button
-            type="button"
-            onclick="appendComment('${chip.text.replace(/'/g, "\\'")}')"
-            class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${chipStyle}"
-          >
-            ${escapeHtml(chip.label)}
-          </button>
-        `
-        )
-        .join('');
-    }
-
-    function syncAssessedBy(val) {
-      const draft = getActiveDraft();
-      draft.assessedBy = val;
-      const coverInput = document.getElementById('assessedBy');
-      const inlineInput = document.getElementById('inlineAssessedBy');
-      if (coverInput && coverInput.value !== val) coverInput.value = val;
-      if (inlineInput && inlineInput.value !== val) inlineInput.value = val;
-      updateSummaryBadge();
-      saveState();
-    }
-
-    function updateSummaryBadge() {
-      const name = (document.getElementById('studentName')?.value || '').trim();
-      const teacher = (
-        document.getElementById('assessedBy')?.value ||
-        document.getElementById('inlineAssessedBy')?.value ||
-        ''
-      ).trim();
-      const badge = document.getElementById('coverBadgeSummary');
-      if (!badge) return;
-      if (!name && !teacher) {
-        badge.textContent = 'Chưa nhập tên bé / No name yet';
-      } else {
-        badge.textContent = `${name || 'Bé / Child'}${teacher ? ` · GV/Teacher: ${teacher}` : ''}`;
-      }
-    }
-
-    /* Collapse / Expand Controls */
-    function applySectionCollapseUI(sectionKey) {
-      const isCollapsed = !!appState.sectionsCollapsed[sectionKey];
-      const panel = document.getElementById(`${sectionKey}Panel`);
-      const chevron = document.getElementById(`${sectionKey}Chevron`);
-      if (panel) {
-        panel.classList.toggle('is-collapsed', isCollapsed);
-      }
-      if (chevron) {
-        chevron.style.transform = isCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
-      }
-      syncToggleAllButtonLabel();
-    }
-
-    function toggleSection(sectionKey) {
-      appState.sectionsCollapsed[sectionKey] = !appState.sectionsCollapsed[sectionKey];
-      applySectionCollapseUI(sectionKey);
-      saveState();
-    }
-
+<!-- ... existing code ... -->
     function syncToggleAllButtonLabel() {
       const draft = getActiveDraft();
       const allCollapsed =
         !!appState.sectionsCollapsed.roster &&
         !!appState.sectionsCollapsed.cover &&
         !!appState.sectionsCollapsed.speakingPart &&
+        !!appState.sectionsCollapsed.testMaterials &&
         draft.questions.every((q) => !!q.collapsed);
 
       const labelEl = document.getElementById('toggleAllLabel');
@@ -2537,12 +1060,14 @@
         !!appState.sectionsCollapsed.roster &&
         !!appState.sectionsCollapsed.cover &&
         !!appState.sectionsCollapsed.speakingPart &&
+        !!appState.sectionsCollapsed.testMaterials &&
         draft.questions.every((q) => !!q.collapsed);
 
       const nextState = !allCollapsed;
       appState.sectionsCollapsed.roster = nextState;
       appState.sectionsCollapsed.cover = nextState;
       appState.sectionsCollapsed.speakingPart = nextState;
+      appState.sectionsCollapsed.testMaterials = nextState;
       draft.questions.forEach((q) => {
         q.collapsed = nextState;
       });
@@ -2550,481 +1075,68 @@
       applySectionCollapseUI('roster');
       applySectionCollapseUI('cover');
       applySectionCollapseUI('speakingPart');
+      applySectionCollapseUI('testMaterials');
       renderQuestionDetails();
       syncToggleAllButtonLabel();
       saveState();
     }
-
-    function toggleAllQuestions() {
-      const draft = getActiveDraft();
-      const allQCollapsed = draft.questions.length > 0 && draft.questions.every((q) => !!q.collapsed);
-      draft.questions.forEach((q) => {
-        q.collapsed = !allQCollapsed;
-      });
-      renderQuestionDetails();
-      syncToggleAllButtonLabel();
-      saveState();
-    }
-
-    function toggleSingleQuestionCollapse(qId) {
-      const draft = getActiveDraft();
-      const target = draft.questions.find((q) => q.id === qId);
-      if (!target) return;
-      target.collapsed = !target.collapsed;
-      renderQuestionDetails();
-      syncToggleAllButtonLabel();
-      saveState();
-    }
-
-    function toggleRubricGuide() {
-      const guide = document.getElementById('rubricGuideCard');
-      if (!guide) return;
-      guide.classList.toggle('hidden');
-    }
-
-    /* Score Selection (1, 2, or 3) */
-    function selectScore(qId, criteriaKey, value) {
-      if (appState.isParentMode) return;
-      const draft = getActiveDraft();
-      const q = draft.questions.find((item) => item.id === qId);
-      if (!q) return;
-      q.scores[criteriaKey] = q.scores[criteriaKey] === value ? null : value;
-      renderRubricTable();
-      updateScoreTotals();
-      saveState();
-    }
-
-    function updateQuestionMeta(qId, field, value) {
-      if (appState.isParentMode) return;
-      const draft = getActiveDraft();
-      const q = draft.questions.find((item) => item.id === qId);
-      if (!q) return;
-      q[field] = value;
-      saveState();
-    }
-
-    function addQuestion() {
-      if (appState.isParentMode) return;
-      const draft = getActiveDraft();
-      const maxNum = draft.questions.reduce((acc, q) => Math.max(acc, Number(q.number) || 0), 0);
-      const nextNum = maxNum + 1;
-      draft.questions.push({
-        id: `${appState.activeLevel}-part-${nextNum}-${Date.now()}`,
-        number: nextNum,
-        title: `Phần ${nextNum} / Part ${nextNum}: Hoạt động bổ sung / Extra Activity`,
-        preschoolPrompt:
-          'VI: Hoạt động tương tác hoặc câu hỏi bổ sung cho bé. | EN: Extra speaking prompt or play activity.',
-        collapsed: false,
-        scores: { wordUsage: null, sentenceOrganization: null, fluency: null, attitude: null },
-      });
-      renderRubricTable();
-      renderQuestionDetails();
-      updateScoreTotals();
-      saveState();
-      showToast(`+ Phần ${nextNum} / Added Part ${nextNum}`);
-    }
-
-    function removeQuestion(qId) {
-      if (appState.isParentMode) return;
-      const draft = getActiveDraft();
-      if (draft.questions.length <= 1) {
-        showToast('Cần ít nhất 1 phần / Keep at least 1 part.');
-        return;
-      }
-      draft.questions = draft.questions.filter((q) => q.id !== qId);
-      renderRubricTable();
-      renderQuestionDetails();
-      updateScoreTotals();
-      saveState();
-      showToast('Đã xóa phần / Removed part.');
-    }
-
-    /* Render Table Rows for Parts 1, 2, 3 (+ 1/2/3 buttons) */
-    function renderRubricTable() {
-      const tbody = document.getElementById('rubricTableBody');
-      if (!tbody) return;
-      const draft = getActiveDraft();
-      const isBeeyond = appState.activeLevel === 'beeyond';
-      const isBeelittle = appState.activeLevel === 'beelittle';
-      const borderColorClass = isBeeyond
-        ? 'border-sage-300'
-        : isBeelittle
-        ? 'border-pink-300'
-        : 'border-honey-300';
-      const mainBorderClass = isBeeyond
-        ? 'border-sage-400'
-        : isBeelittle
-        ? 'border-pink-400'
-        : 'border-honey-400';
-      const leftColBg = isBeeyond
-        ? 'bg-sage-50/45'
-        : isBeelittle
-        ? 'bg-pink-50/45'
-        : 'bg-honey-50/35';
-
-      tbody.innerHTML = draft.questions
-        .map((q, idx) => {
-          const isLast = idx === draft.questions.length - 1;
-          const borderBottomClass = isLast ? '' : `border-b-2 ${borderColorClass}`;
-
-          const criteriaCells = CRITERIA.map((crit, cIdx) => {
-            const currentVal = q.scores[crit.key];
-            const rightBorder = cIdx < CRITERIA.length - 1 ? `border-r ${borderColorClass}` : '';
-
-            const buttonsHtml = [1, 2, 3]
-              .map((num) => {
-                const active = currentVal === num;
-                let activeClasses = '';
-                if (active && num === 3) {
-                  activeClasses = 'bg-emerald-500 text-white border-emerald-600 shadow-xs scale-105';
-                } else if (active && num === 2) {
-                  activeClasses = 'bg-amber-400 text-stone-900 border-amber-500 shadow-xs scale-105';
-                } else if (active && num === 1) {
-                  activeClasses = 'bg-rose-500 text-white border-rose-600 shadow-xs scale-105';
-                } else {
-                  activeClasses = isBeeyond
-                    ? 'bg-sage-50/70 hover:bg-sage-100 text-stone-700 border-sage-200'
-                    : isBeelittle
-                    ? 'bg-pink-50/70 hover:bg-pink-100 text-stone-700 border-pink-200'
-                    : 'bg-honey-50/70 hover:bg-honey-100 text-stone-700 border-honey-200';
-                }
-
-                return `
-                  <button
-                    type="button"
-                    onclick="selectScore('${q.id}', '${crit.key}', ${num})"
-                    aria-label="Part ${q.number} - ${crit.en} - ${num}"
-                    class="score-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl border-2 font-display font-bold text-sm sm:text-base flex items-center justify-center cursor-pointer ${activeClasses}"
-                  >
-                    ${num}
-                  </button>
-                `;
-              })
-              .join('');
-
-            return `
-              <td class="px-2 py-3.5 ${rightBorder} align-middle bg-white">
-                <div class="flex flex-col items-center gap-1.5">
-                  <div class="flex items-center justify-center gap-1.5">
-                    ${buttonsHtml}
-                  </div>
-                  <span class="text-[11px] font-bold text-stone-500">
-                    ${currentVal ? `${currentVal}/3` : '—'}
-                  </span>
-                </div>
-              </td>
-            `;
-          }).join('');
-
-          return `
-            <tr class="${borderBottomClass}">
-              <td class="px-3 py-3.5 border-r-2 ${mainBorderClass} align-middle ${leftColBg}">
-                <div class="flex flex-col items-center justify-center gap-1">
-                  <span class="themed-circle-num w-10 h-10 sm:w-11 sm:h-11 rounded-full text-white font-display font-bold text-lg sm:text-xl flex items-center justify-center shadow-2xs border-2">
-                    ${q.number}
-                  </span>
-                  <span class="text-[11px] font-bold text-bee-brown line-clamp-2 max-w-[165px] leading-snug">
-                    ${escapeHtml(q.title || '')}
-                  </span>
-                </div>
-              </td>
-              ${criteriaCells}
-            </tr>
-          `;
-        })
-        .join('');
-    }
-
-    /* Render Collapsible Individual Part Prompt Cards */
-    function renderQuestionDetails() {
-      const container = document.getElementById('questionDetailsContainer');
-      if (!container) return;
-      const draft = getActiveDraft();
-      const isBeeyond = appState.activeLevel === 'beeyond';
-      const isBeelittle = appState.activeLevel === 'beelittle';
-      const cardBorder = isBeeyond
-        ? 'border-sage-200 bg-sage-50/40'
-        : isBeelittle
-        ? 'border-pink-200 bg-pink-50/45'
-        : 'border-honey-200 bg-honey-50/50';
-      const headBg = isBeeyond
-        ? 'bg-sage-100/75'
-        : isBeelittle
-        ? 'bg-pink-100/75'
-        : 'bg-honey-100/70';
-
-      container.innerHTML = draft.questions
-        .map((q) => {
-          const isCollapsed = !!q.collapsed;
-          const qSubtotal = CRITERIA.reduce((sum, c) => sum + (Number(q.scores[c.key]) || 0), 0);
-          const qMax = CRITERIA.length * 3;
-
-          return `
-            <div class="border-2 ${cardBorder} rounded-2xl overflow-hidden">
-              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 ${headBg}">
-                <button
-                  type="button"
-                  onclick="toggleSingleQuestionCollapse('${q.id}')"
-                  class="flex items-center gap-2.5 text-left flex-1 font-display font-bold text-sm sm:text-base text-bee-brown"
-                >
-                  <span class="themed-circle-num w-6 h-6 rounded-full text-white text-xs flex items-center justify-center shrink-0">
-                    ${q.number}
-                  </span>
-                  <span>${escapeHtml(q.title || `Phần ${q.number} / Part ${q.number}`)}</span>
-                  <span class="ml-auto mr-2 text-xs font-sans font-bold px-2.5 py-0.5 rounded-full bg-white text-bee-orange border border-stone-200">
-                    ${qSubtotal} / ${qMax}
-                  </span>
-                  <span class="text-bee-brown font-bold">${isCollapsed ? '▸' : '▾'}</span>
-                </button>
-
-                ${
-                  !appState.isParentMode && draft.questions.length > 1
-                    ? `<button
-                        type="button"
-                        onclick="removeQuestion('${q.id}')"
-                        title="Xóa / Remove"
-                        class="teacher-only no-print px-2 py-1 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-100 transition"
-                      >
-                        ✕
-                      </button>`
-                    : ''
-                }
-              </div>
-
-              <div class="collapse-panel ${isCollapsed ? 'is-collapsed' : ''}">
-                <div class="collapse-inner">
-                  <div class="p-3.5 space-y-2.5 bg-white">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                      <div>
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Số phần / Part #</label>
-                        <input
-                          type="number"
-                          min="1"
-                          value="${q.number}"
-                          oninput="updateQuestionMeta('${q.id}', 'number', Number(this.value) || 1); renderRubricTable();"
-                          class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-800"
-                        />
-                      </div>
-                      <div class="sm:col-span-2">
-                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Tên phần song ngữ / Bilingual Title</label>
-                        <input
-                          type="text"
-                          value="${escapeHtml(q.title || '')}"
-                          oninput="updateQuestionMeta('${q.id}', 'title', this.value); renderRubricTable();"
-                          class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-800"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label class="block text-[11px] font-bold text-stone-600 mb-1">
-                        Gợi ý tương tác (VI &amp; EN) / Prompt (VI &amp; EN)
-                      </label>
-                      <input
-                        type="text"
-                        value="${escapeHtml(q.preschoolPrompt || '')}"
-                        oninput="updateQuestionMeta('${q.id}', 'preschoolPrompt', this.value)"
-                        class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-700 bg-stone-50/60"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    function updateScoreTotals() {
-      const draft = getActiveDraft();
-      let total = 0;
-      let count = 0;
-      const maxPossible = draft.questions.length * CRITERIA.length * 3;
-
-      draft.questions.forEach((q) => {
-        CRITERIA.forEach((c) => {
-          const val = q.scores[c.key];
-          if (typeof val === 'number' && val >= 1 && val <= 3) {
-            total += val;
-            count += 1;
-          }
-        });
-      });
-
-      const avg = count > 0 ? (total / count).toFixed(1) : '0.0';
-      const totalEl = document.getElementById('totalScoreDisplay');
-      const avgEl = document.getElementById('avgScoreDisplay');
-      const ratingPill = document.getElementById('levelRatingPill');
-
-      if (totalEl) totalEl.textContent = `${total} / ${maxPossible}`;
-      if (avgEl) avgEl.textContent = `TB / Avg: ${avg}`;
-
-      if (ratingPill) {
-        if (count === 0) {
-          ratingPill.classList.add('hidden');
-        } else {
-          ratingPill.classList.remove('hidden');
-          const numAvg = Number(avg);
-          if (numAvg >= 2.6) {
-            ratingPill.textContent = '🌟 Excellent / Xuất sắc';
-          } else if (numAvg >= 1.8) {
-            ratingPill.textContent = '👍 Good / Tốt';
-          } else {
-            ratingPill.textContent = '🌱 Need improvement / Cần rèn thêm';
-          }
-        }
-      }
-    }
-
-    function appendComment(snippet) {
-      const textarea = document.getElementById('teachersComments');
-      if (!textarea) return;
-      const current = textarea.value.trim();
-      textarea.value = current ? `${current}\n• ${snippet}` : `• ${snippet}`;
-      saveState();
-      showToast('Đã thêm nhận xét / Added comment.');
-    }
-
-    function autoGenerateComment() {
-      const draft = getActiveDraft();
-      const cfg = getActiveConfig();
-      const name = (draft.studentName || 'Bé / Child').trim();
-      let total = 0;
-      let count = 0;
-      draft.questions.forEach((q) => {
-        CRITERIA.forEach((c) => {
-          const val = q.scores[c.key];
-          if (typeof val === 'number') {
-            total += val;
-            count += 1;
-          }
-        });
-      });
-
-      if (count === 0) {
-        showToast('Hãy chọn điểm 1–2–3 trước / Select 1–2–3 scores first.');
-        return;
-      }
-
-      const avg = total / count;
-      let generated = '';
-      if (avg >= 2.6) {
-        generated = `VI: ${name} thể hiện rất tốt ở cấp độ ${cfg.name}, tự tin và tương tác tích cực. | EN: ${name} did an excellent job in ${cfg.name} with confident speaking!`;
-      } else if (avg >= 1.8) {
-        generated = `VI: ${name} hợp tác tốt trong phần Speaking ${cfg.name}; tiếp tục luyện nói thêm tại nhà nhé! | EN: ${name} participated well in ${cfg.name}; keep practicing at home!`;
-      } else {
-        generated = `VI: ${name} còn hơi rụt rè ở cấp độ ${cfg.name}; cô và ba mẹ cùng khích lệ bé thêm nhé! | EN: ${name} was a bit shy in ${cfg.name}; gentle encouragement will help!`;
-      }
-
-      document.getElementById('teachersComments').value = generated;
-      saveState();
-      showToast('Đã tạo nhận xét song ngữ / Bilingual comment ready!');
-    }
-
-    function copyPlainText(text, toastMsg) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast(toastMsg);
-      } catch (err) {
-        showToast('Không thể sao chép / Copy failed.');
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    function copyParentReport() {
-      saveState();
-      const cfg = getActiveConfig();
-      const draft = getActiveDraft();
-      let total = 0;
-      const maxPossible = draft.questions.length * CRITERIA.length * 3;
-
-      const partLines = draft.questions.map((q) => {
-        const sub = CRITERIA.reduce((s, c) => s + (Number(q.scores[c.key]) || 0), 0);
-        total += sub;
-        return `- ${q.title}: ${sub}/${CRITERIA.length * 3} [Word: ${q.scores.wordUsage || '-'}, Sentence: ${q.scores.sentenceOrganization || '-'}, Fluency: ${q.scores.fluency || '-'}, Attitude: ${q.scores.attitude || '-'}]`;
-      });
-
+<!-- ... existing code ... -->
       const lines = [
         `🐝 PROJECT B · BIBOKIDS SPEAKING (${cfg.name.toUpperCase()} · ${cfg.ageBadge})`,
         `• Bé / Child: ${draft.studentName || '—'} | Tuổi / Age: ${draft.studentAge} | Lớp / Class: ${draft.studentClass || '—'}`,
-        `• Ngày / Date: ${draft.assessmentDate || '—'} | GV / Teacher: ${draft.assessedBy || '—'}`,
+        `• Ngày / Date: ${draft.assessmentDate || '—'}${draft.assessmentLabel ? ` (${draft.assessmentLabel})` : ''} | GV / Teacher: ${draft.assessedBy || '—'}`,
         `• Tổng điểm / Total: ${total}/${maxPossible}`,
         ...partLines,
         `• Nhận xét / Comments: ${draft.teachersComments || '—'}`,
       ];
 
+      if (draft.paperUrl || draft.paperName) {
+        lines.push(`• Bài kiểm tra giấy / Paper Test: ${draft.paperUrl || draft.paperName}`);
+      }
+      if (draft.audioUrl || draft.audioName) {
+        lines.push(`• Ghi âm bài nói / Speaking Audio: ${draft.audioUrl || draft.audioName}`);
+      }
       if (draft.videoUrl) {
         lines.push(`• Video Speaking / Video Link: ${draft.videoUrl}`);
       }
 
       copyPlainText(lines.join('\n'), '📋 Đã sao chép báo cáo / Report copied!');
     }
-
-    /* Reset Modal Handlers */
-    function openResetModal() {
-      const cfg = getActiveConfig();
-      document.getElementById('resetModalTitle').textContent = `Làm mới / Reset ${cfg.name}?`;
-      const modal = document.getElementById('resetModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResetModal() {
-      const modal = document.getElementById('resetModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
+<!-- ... existing code ... -->
     function confirmResetAssessment() {
       if (appState.isParentMode) return;
       const lvl = appState.activeLevel;
-      const bucket = getLevelBucket(lvl);
-      const current = getActiveDraft();
-      const resetStu = createStudentRecord(lvl, 1);
-      resetStu.id = current.id;
-      const idx = bucket.students.findIndex((s) => s.id === current.id);
-      if (idx !== -1) {
-        bucket.students[idx] = resetStu;
+      const draft = getActiveDraft();
+      const stu = draft._student;
+      const freshAsm = createAssessmentRecord(lvl, {
+        date: draft.assessmentDate || new Date().toISOString().split('T')[0],
+      });
+      freshAsm.id = draft._assessment.id;
+      const asmIdx = stu.assessments.findIndex((a) => a.id === draft._assessment.id);
+      if (asmIdx !== -1) {
+        stu.assessments[asmIdx] = freshAsm;
       }
       appState.videoPreviewOpen = false;
       applyLevelUI();
       saveState();
       closeResetModal();
-      showToast(`Đã làm mới phiếu / Reset ${LEVEL_CONFIGS[lvl].name}.`);
+      showToast(`Đã làm mới đợt đánh giá / Reset assessment (${LEVEL_CONFIGS[lvl].name}).`);
     }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    /* Expose handlers for inline HTML attributes */
-    Object.assign(window, {
-      switchLevel,
-      toggleSection,
-      toggleAllSections,
-      toggleAllQuestions,
-      toggleSingleQuestionCollapse,
-      toggleRubricGuide,
-      toggleParentPreviewMode,
-      copyParentShareLink,
-      copyParentReport,
-      openResetModal,
-      closeResetModal,
-      confirmResetAssessment,
-      addNewStudent,
-      duplicateCurrentStudent,
+<!-- ... existing code ... -->
       selectStudentFromRoster,
       deleteStudentFromRoster,
       renderStudentRoster,
+      handleAssessmentDateChange,
+      handleAssessmentLabelChange,
+      addNewAssessmentEntry,
+      selectAssessmentMilestone,
+      deleteAssessmentMilestone,
+      handlePaperFileUpload,
+      handlePaperUrlChange,
+      clearPaperAttachment,
+      handleAudioFileUpload,
+      handleAudioUrlChange,
+      clearAudioAttachment,
       updateSummaryBadge,
       syncAssessedBy,
       saveState,
@@ -3048,6 +1160,7 @@
       applySectionCollapseUI('roster');
       applySectionCollapseUI('cover');
       applySectionCollapseUI('speakingPart');
+      applySectionCollapseUI('testMaterials');
       applyLevelUI();
       initCloudSync();
     });
