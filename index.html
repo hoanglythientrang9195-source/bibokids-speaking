@@ -74,24 +74,22 @@
       overflow: hidden;
     }
 
-    /* Level Theme Variables: Default Bee-ginner (Honey Yellow 3-4y) */
+    /* Level Theme Variables: Default Bee-ginner (Warm Honey Yellow 3-4y) */
     body {
-      --bg-page: #FFFDF7;
+      --bg-page: #FFF9E6;
       --bg-card: #FFFFFF;
       --bg-header-strip: #FDE9B2;
-      --bg-badge-pill: #F7D473;
+      --bg-badge-pill: #F7B519;
       --bg-table-head: #FDEAA8;
       --bg-table-subhead: #FEF3C7;
       --bg-soft-tint: #FFF9E6;
-      --border-main: #F7C948;
+      --border-main: #F7B519;
       --border-grid: #F9D776;
       --accent-text: #D98A00;
       --accent-strong: #B96E00;
-      --circle-bg: #F8C63D;
-      --btn-active-bg: #F59E0B;
-      --btn-active-ring: #FDE68A;
+      --circle-bg: #F7B519;
       --cover-bg: #FFF9DF;
-      --cover-stripe: #F8CA57;
+      --cover-stripe: #F7B519;
       --cover-sub: #D97706;
       background-color: var(--bg-page);
       transition: background-color 0.28s ease;
@@ -99,44 +97,40 @@
 
     /* Bee-little Theme (Pastel Pink 1-2y) */
     body.theme-beelittle {
-      --bg-page: #FFF9FB;
+      --bg-page: #FFF0F5;
       --bg-card: #FFFFFF;
-      --bg-header-strip: #FFE3EE;
-      --bg-badge-pill: #FBB6D0;
-      --bg-table-head: #FFD8E7;
-      --bg-table-subhead: #FFEAF2;
-      --bg-soft-tint: #FFF3F8;
-      --border-main: #F490B5;
+      --bg-header-strip: #FFE0EC;
+      --bg-badge-pill: #EC4899;
+      --bg-table-head: #FFD6E6;
+      --bg-table-subhead: #FFE9F2;
+      --bg-soft-tint: #FFF0F5;
+      --border-main: #EC4899;
       --border-grid: #F9B8D0;
-      --accent-text: #C93B72;
-      --accent-strong: #A12656;
-      --circle-bg: #EE6C9E;
-      --btn-active-bg: #DB4C82;
-      --btn-active-ring: #FBCFE0;
-      --cover-bg: #FFF2F7;
-      --cover-stripe: #F490B5;
-      --cover-sub: #C93B72;
+      --accent-text: #DB2777;
+      --accent-strong: #BE185D;
+      --circle-bg: #EC4899;
+      --cover-bg: #FFF0F5;
+      --cover-stripe: #EC4899;
+      --cover-sub: #DB2777;
     }
 
-    /* Bee-yond Theme (Fresh Green 5y) */
+    /* Bee-yond Theme (Fresh Leaf Green 5y) */
     body.theme-beeyond {
-      --bg-page: #F9FCF4;
+      --bg-page: #F1F8E9;
       --bg-card: #FFFFFF;
-      --bg-header-strip: #EAF3DA;
-      --bg-badge-pill: #CFE0AE;
-      --bg-table-head: #E4F0CE;
-      --bg-table-subhead: #EFF7E2;
-      --bg-soft-tint: #F5FAEC;
-      --border-main: #B2CE7E;
-      --border-grid: #C9DF9F;
-      --accent-text: #7A9E3E;
-      --accent-strong: #5D7E28;
-      --circle-bg: #A7C76E;
-      --btn-active-bg: #799E3D;
-      --btn-active-ring: #D9E9BC;
-      --cover-bg: #F3F9E9;
-      --cover-stripe: #B6D184;
-      --cover-sub: #658831;
+      --bg-header-strip: #E3F1D4;
+      --bg-badge-pill: #7CB342;
+      --bg-table-head: #DCEDC8;
+      --bg-table-subhead: #EBF5DF;
+      --bg-soft-tint: #F1F8E9;
+      --border-main: #7CB342;
+      --border-grid: #B7D694;
+      --accent-text: #558B2F;
+      --accent-strong: #33691E;
+      --circle-bg: #7CB342;
+      --cover-bg: #F1F8E9;
+      --cover-stripe: #7CB342;
+      --cover-sub: #558B2F;
     }
 
     /* Theme-aware utility classes */
@@ -155,11 +149,11 @@
     }
     .themed-table-head {
       background-color: var(--bg-table-head);
-      color: var(--accent-text);
+      color: var(--accent-strong);
     }
     .themed-table-subhead {
       background-color: var(--bg-table-subhead);
-      color: var(--accent-text);
+      color: var(--accent-strong);
     }
     .themed-grid-border {
       border-color: var(--border-grid);
@@ -203,7 +197,7 @@
          0px    3px   4px rgba(0, 0, 0, 0.16);
     }
 
-    /* Wavy / scalloped comment card frame matching reference image */
+    /* Wavy / scalloped comment card frame */
     .comment-cloud-box {
       border: 3px solid var(--border-main);
       border-radius: 34px 42px 36px 40px / 30px 34px 32px 36px;
@@ -304,7 +298,7 @@
             onclick="switchLevel('beelittle')"
             class="px-2.5 sm:px-3.5 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-600 hover:text-stone-900"
           >
-            <span class="w-2.5 h-2.5 rounded-full bg-pink-400 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-500 inline-block"></span>
             <span>Bee-little</span>
             <span id="tab-beelittle-age" class="text-[11px] font-sans font-bold opacity-85">(1–2y)</span>
           </button>
@@ -428,7 +422,7 @@
           class="px-3 py-1.5 rounded-xl bg-bee-brown hover:bg-stone-800 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1"
         >
           <span>🖨️</span>
-          <span id="printBtnLabel">Print</span>
+          <span id="printBtnLabel">Print Sheet</span>
         </button>
       </div>
     </div>
@@ -486,7 +480,7 @@
       <div id="rosterPanel" class="collapse-panel">
         <div class="collapse-inner">
           <div class="p-4 sm:p-5 bg-white border-t themed-grid-border space-y-4">
-            <!-- Roster Toolbar: Search, Class Filter, Add Student -->
+            <!-- Roster Toolbar: Search, Level/Class Filter, Add Student -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="flex flex-1 flex-wrap items-center gap-2">
                 <div class="relative flex-1 min-w-[200px]">
@@ -499,6 +493,19 @@
                   />
                 </div>
 
+                <!-- Level Quick Filter -->
+                <select
+                  id="rosterLevelFilter"
+                  onchange="handleRosterLevelFilterChange(this.value)"
+                  aria-label="Filter by level"
+                  class="parent-allowed px-3 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-xs sm:text-sm font-semibold text-stone-700 bg-stone-50/70"
+                >
+                  <option value="beelittle">Level: Bee-little (1–2y)</option>
+                  <option value="beeginner" selected>Level: Bee-ginner (3–4y)</option>
+                  <option value="beeyond">Level: Bee-yond (5y)</option>
+                </select>
+
+                <!-- Sub-Class Filter -->
                 <select
                   id="rosterClassFilter"
                   onchange="renderStudentRoster()"
@@ -548,7 +555,7 @@
                       Student Assessments (Book &amp; Unit Timeline)
                     </h3>
                     <p id="studentTestsPanelSubtitle" class="text-xs text-stone-600">
-                      Select a test below to view or grade · Ordered chronologically by date
+                      Click a test card below to view or grade · Ordered chronologically by date
                     </p>
                   </div>
                 </div>
@@ -639,13 +646,31 @@
 
           <div class="themed-cover-surface px-4 sm:px-8 pt-6 pb-7 relative overflow-hidden transition-colors duration-300">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <!-- Left: Project B Cover Card with "Student Performance Assessment" Title -->
+              <!-- Left: Project B Honey-Drop Logo + "Student Performance Assessment" Title -->
               <div class="lg:col-span-6 text-center space-y-3 py-2">
-                <div class="inline-flex items-center justify-center gap-1.5">
+                <div class="inline-flex items-center justify-center gap-2">
                   <span class="font-display font-bold text-3xl sm:text-4xl text-bee-brown tracking-tight">Project</span>
-                  <!-- Honey Hexagon B -->
-                  <span class="relative inline-flex items-center justify-center w-11 h-11 bg-bee-orange text-white font-display font-bold text-2xl rounded-2xl shadow-sm rotate-3">
-                    B
+                  <!-- Honey-Drop Logo with B -->
+                  <span class="relative inline-flex items-center justify-center w-12 h-12" aria-label="Project B Honey Drop Logo">
+                    <svg class="w-12 h-12 drop-shadow-xs" viewBox="0 0 64 64" fill="none">
+                      <path
+                        d="M32 4C32 4 52 25.5 52 40C52 51.0457 43.0457 60 32 60C20.9543 60 12 51.0457 12 40C12 25.5 32 4 32 4Z"
+                        fill="url(#honeyDropGrad)"
+                        stroke="#B45309"
+                        stroke-width="2.2"
+                      />
+                      <ellipse cx="24" cy="34" rx="3.2" ry="7" transform="rotate(-18 24 34)" fill="#FEF3C7" fill-opacity="0.65" />
+                      <defs>
+                        <linearGradient id="honeyDropGrad" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FCD34D" />
+                          <stop offset="55%" stop-color="#F59E0B" />
+                          <stop offset="100%" stop-color="#D97706" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <span class="absolute inset-0 flex items-center justify-center pt-2.5 font-display font-bold text-2xl text-white drop-shadow-2xs">
+                      B
+                    </span>
                   </span>
                   <span class="px-2.5 py-1 rounded-full bg-white text-bee-brown font-display font-bold text-xs border border-stone-200 shadow-2xs">
                     BIBOKIDS
@@ -674,7 +699,7 @@
                     id="coverAgeTag"
                     class="text-xs font-bold px-3 py-0.5 rounded-full bg-white/85 text-stone-700 border border-stone-200"
                   >
-                    Preschool Age 3–4 Years
+                    Preschool Class · Age 3–4 Years
                   </span>
                 </div>
 
@@ -821,7 +846,7 @@
 
     <!-- 2. COLLAPSIBLE SPEAKING ASSESSMENT SHEET (BIBOKIDS) -->
     <section id="speakingPartSection" class="themed-card rounded-3xl shadow-sm border-2 overflow-hidden transition-colors duration-300">
-      <!-- Top Speaking Banner matching reference image with BIBOKIDS badge -->
+      <!-- Top Speaking Banner with Bee-with-Microphone icon and BIBOKIDS badge -->
       <div
         role="button"
         tabindex="0"
@@ -923,9 +948,28 @@
               </div>
             </div>
 
-            <!-- Preschool Age-Appropriate Criteria Helper (Dynamic for 1-2y / 3-4y / 5y) -->
-            <div id="rubricGuideGrid" class="themed-soft-box rounded-2xl p-3.5 border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-              <!-- Populated dynamically for Bee-little / Bee-ginner / Bee-yond -->
+            <!-- Collapsible Age-Appropriate Rubric Guide -->
+            <div class="themed-soft-box rounded-2xl border overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                onclick="toggleSection('rubricGuide')"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection('rubricGuide');}"
+                class="px-3.5 py-2 flex items-center justify-between cursor-pointer select-none"
+              >
+                <span id="rubricGuideTitle" class="font-display font-bold text-xs sm:text-sm themed-accent-text flex items-center gap-1.5">
+                  <span>📖</span>
+                  <span>Age-Appropriate Rubric Guide (Bee-ginner · 3–4y)</span>
+                </span>
+                <span id="rubricGuideChevron" class="no-print text-xs font-bold text-bee-brown transition-transform duration-300">▾</span>
+              </div>
+              <div id="rubricGuidePanel" class="collapse-panel">
+                <div class="collapse-inner">
+                  <div id="rubricGuideGrid" class="px-3.5 pb-3.5 pt-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                    <!-- Populated dynamically for Bee-little / Bee-ginner / Bee-yond -->
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- MAIN RUBRIC GRID TABLE (4 Criteria + 3 Parts: 1 - 2 - 3) -->
@@ -971,7 +1015,7 @@
               </table>
             </div>
 
-            <!-- Scale Legend matching reference image: *Excellent - 3, Good - 2, Need improvement - 1 -->
+            <!-- Scale Legend: *Excellent - 3, Good - 2, Need improvement - 1 -->
             <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <p class="font-display font-bold text-sm sm:text-base text-stone-900">
                 *Excellent – <span class="text-emerald-700">3</span>, Good – <span class="text-amber-700">2</span>, Need improvement – <span class="text-rose-700">1</span>
@@ -981,84 +1025,99 @@
               </p>
             </div>
 
-            <!-- VIDEO SPEAKING LINK & EMBED PREVIEW BOX -->
-            <div class="themed-soft-box border-2 rounded-3xl p-4 sm:p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="videoUrl" class="font-display font-bold text-base sm:text-lg text-bee-brown flex items-center gap-2">
-                  <span>🎥</span>
-                  <span id="videoBoxTitle">Speaking Video Link</span>
-                </label>
-                <span
-                  id="videoStatusBadge"
-                  class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-stone-500 border border-stone-200"
-                >
-                  No video attached
-                </span>
-              </div>
-
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input
-                  id="videoUrl"
-                  type="url"
-                  placeholder="Paste Google Drive, YouTube, or MP4 video link..."
-                  oninput="handleVideoUrlChange(this.value)"
-                  class="flex-1 px-3.5 py-2.5 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-white"
-                />
-
-                <div class="no-print flex flex-wrap items-center gap-1.5">
-                  <button
-                    id="toggleVideoPreviewBtn"
-                    type="button"
-                    onclick="toggleVideoPreview()"
-                    disabled
-                    class="px-3.5 py-2 rounded-2xl bg-bee-orange disabled:bg-stone-200 disabled:text-stone-400 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5"
+            <!-- COLLAPSIBLE SPEAKING VIDEO LINK & EMBED PREVIEW BOX -->
+            <div class="themed-soft-box border-2 rounded-3xl overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                onclick="toggleSection('videoBox')"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection('videoBox');}"
+                class="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-base sm:text-lg text-bee-brown flex items-center gap-2">
+                    <span>🎥</span>
+                    <span id="videoBoxTitle">Speaking Video Link</span>
+                  </span>
+                  <span
+                    id="videoStatusBadge"
+                    class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-stone-500 border border-stone-200"
                   >
-                    <span>▶️</span>
-                    <span id="toggleVideoPreviewLabel">Watch Inline</span>
-                  </button>
-
-                  <button
-                    id="openVideoTabBtn"
-                    type="button"
-                    onclick="openVideoInNewTab()"
-                    disabled
-                    class="px-3 py-2 rounded-2xl bg-white disabled:opacity-50 hover:bg-stone-100 text-stone-700 border border-stone-200 font-semibold text-xs sm:text-sm transition"
-                    title="Open video in new tab"
-                  >
-                    <span id="openVideoTabLabel">Open ↗</span>
-                  </button>
-
-                  <button
-                    id="copyVideoBtn"
-                    type="button"
-                    onclick="copyVideoLinkOnly()"
-                    disabled
-                    class="px-3 py-2 rounded-2xl bg-white disabled:opacity-50 hover:bg-stone-100 text-bee-brown border border-stone-200 font-semibold text-xs sm:text-sm transition"
-                  >
-                    Copy link
-                  </button>
-
-                  <button
-                    id="clearVideoBtn"
-                    type="button"
-                    onclick="clearVideoLink()"
-                    disabled
-                    class="teacher-only px-2.5 py-2 rounded-2xl bg-rose-50 disabled:opacity-40 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold text-xs sm:text-sm transition"
-                    title="Clear video link"
-                  >
-                    ✕
-                  </button>
+                    No video attached
+                  </span>
                 </div>
+                <span id="videoBoxChevron" class="no-print text-bee-brown font-bold transition-transform duration-300">▾</span>
               </div>
 
-              <p id="videoHelperTip" class="text-[11px] sm:text-xs text-stone-600">
-                Tip: Upload the child's speaking clip to <strong>Google Drive</strong> or <strong>YouTube (Unlisted)</strong> and paste the link here—zero storage bloat and automatically included in <strong>Copy Report</strong>.
-              </p>
+              <div id="videoBoxPanel" class="collapse-panel">
+                <div class="collapse-inner">
+                  <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-3 border-t themed-grid-border">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <input
+                        id="videoUrl"
+                        type="url"
+                        placeholder="Paste Google Drive, YouTube, or MP4 video link..."
+                        oninput="handleVideoUrlChange(this.value)"
+                        class="flex-1 px-3.5 py-2.5 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800 bg-white"
+                      />
 
-              <!-- Collapsible Embedded Video Player -->
-              <div id="videoPreviewContainer" class="hidden pt-1">
-                <div class="rounded-2xl overflow-hidden border-2 border-stone-200 bg-stone-900 aspect-video max-h-[380px] mx-auto">
-                  <div id="videoPlayerHost" class="w-full h-full flex items-center justify-center text-white text-sm"></div>
+                      <div class="no-print flex flex-wrap items-center gap-1.5">
+                        <button
+                          id="toggleVideoPreviewBtn"
+                          type="button"
+                          onclick="toggleVideoPreview()"
+                          disabled
+                          class="px-3.5 py-2 rounded-2xl bg-bee-orange disabled:bg-stone-200 disabled:text-stone-400 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5"
+                        >
+                          <span>▶️</span>
+                          <span id="toggleVideoPreviewLabel">Watch Inline</span>
+                        </button>
+
+                        <button
+                          id="openVideoTabBtn"
+                          type="button"
+                          onclick="openVideoInNewTab()"
+                          disabled
+                          class="px-3 py-2 rounded-2xl bg-white disabled:opacity-50 hover:bg-stone-100 text-stone-700 border border-stone-200 font-semibold text-xs sm:text-sm transition"
+                          title="Open video in new tab"
+                        >
+                          <span id="openVideoTabLabel">Open ↗</span>
+                        </button>
+
+                        <button
+                          id="copyVideoBtn"
+                          type="button"
+                          onclick="copyVideoLinkOnly()"
+                          disabled
+                          class="px-3 py-2 rounded-2xl bg-white disabled:opacity-50 hover:bg-stone-100 text-bee-brown border border-stone-200 font-semibold text-xs sm:text-sm transition"
+                        >
+                          <span id="copyVideoLinkLabel">Copy link</span>
+                        </button>
+
+                        <button
+                          id="clearVideoBtn"
+                          type="button"
+                          onclick="clearVideoLink()"
+                          disabled
+                          class="teacher-only px-2.5 py-2 rounded-2xl bg-rose-50 disabled:opacity-40 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold text-xs sm:text-sm transition"
+                          title="Clear video link"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+
+                    <p id="videoHelperTip" class="text-[11px] sm:text-xs text-stone-600">
+                      Tip: Upload the child's speaking clip to <strong>Google Drive</strong> or <strong>YouTube (Unlisted)</strong> and paste the link here—zero storage bloat and automatically included in <strong>Copy Report</strong>.
+                    </p>
+
+                    <!-- Collapsible Embedded Video Player -->
+                    <div id="videoPreviewContainer" class="hidden pt-1">
+                      <div class="rounded-2xl overflow-hidden border-2 border-stone-200 bg-stone-900 aspect-video max-h-[380px] mx-auto">
+                        <div id="videoPlayerHost" class="w-full h-full flex items-center justify-center text-white text-sm"></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1092,34 +1151,49 @@
               </div>
             </div>
 
-            <!-- TEACHER'S COMMENTS BOX (Matching scalloped rounded box in image) -->
-            <div class="comment-cloud-box bg-white p-4 sm:p-6 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label id="teachersCommentsLabel" for="teachersComments" class="font-display font-bold text-base sm:text-lg text-stone-900">
+            <!-- COLLAPSIBLE TEACHER'S COMMENTS BOX -->
+            <div class="comment-cloud-box bg-white overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                onclick="toggleSection('commentsBox')"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSection('commentsBox');}"
+                class="px-4 sm:px-6 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none"
+              >
+                <label id="teachersCommentsLabel" for="teachersComments" class="font-display font-bold text-base sm:text-lg text-stone-900 cursor-pointer">
                   Teacher’s Comments:
                 </label>
 
-                <button
-                  type="button"
-                  onclick="autoGenerateComment()"
-                  class="teacher-only no-print px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-bee-brown font-bold text-xs transition border border-amber-300"
-                >
-                  <span id="autoCommentBtnLabel">✨ Auto-Generate Comment</span>
-                </button>
+                <div class="no-print flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); autoGenerateComment();"
+                    class="teacher-only px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-bee-brown font-bold text-xs transition border border-amber-300"
+                  >
+                    <span id="autoCommentBtnLabel">✨ Auto-Suggest by Score</span>
+                  </button>
+                  <span id="commentsBoxChevron" class="text-bee-brown font-bold transition-transform duration-300">▾</span>
+                </div>
               </div>
 
-              <!-- Quick Preschool Comment Chips -->
-              <div id="quickCommentChips" class="teacher-only no-print flex flex-wrap gap-1.5">
-                <!-- Populated dynamically per age level -->
-              </div>
+              <div id="commentsBoxPanel" class="collapse-panel">
+                <div class="collapse-inner">
+                  <div class="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 space-y-3">
+                    <!-- Quick Preschool Comment Chips -->
+                    <div id="quickCommentChips" class="teacher-only no-print flex flex-wrap gap-1.5">
+                      <!-- Populated dynamically per age level -->
+                    </div>
 
-              <textarea
-                id="teachersComments"
-                rows="4"
-                placeholder="Write encouraging feedback for the student and parents..."
-                oninput="markUnsavedChanges()"
-                class="w-full rounded-2xl border border-stone-200 focus:border-bee-orange focus:outline-none p-3 text-sm sm:text-base text-stone-800 leading-relaxed resize-y bg-stone-50/40"
-              ></textarea>
+                    <textarea
+                      id="teachersComments"
+                      rows="4"
+                      placeholder="Write encouraging feedback for the student and parents..."
+                      oninput="markUnsavedChanges()"
+                      class="w-full rounded-2xl border border-stone-200 focus:border-bee-orange focus:outline-none p-3 text-sm sm:text-base text-stone-800 leading-relaxed resize-y bg-stone-50/40"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Bottom Save Student + Reset Actions -->
@@ -1202,7 +1276,7 @@
 
     const STORAGE_KEY_PREFIX = 'bibokids_speaking_roster_v5_';
 
-    /* Full UI Translation Dictionary (Default: English 'en', Toggle: Vietnamese 'vi') */
+    /* Clean Single-Language Dictionary (Default: English 'en', Toggle: Vietnamese 'vi') */
     const UI_STRINGS = {
       en: {
         parentBannerBadge: '👀 PARENT VIEW-ONLY MODE',
@@ -1224,11 +1298,14 @@
         shareParentLink: 'Share Parent Link',
         parentPreview: 'Parent Preview',
         copyReport: 'Copy Report',
-        print: 'Print',
+        print: 'Print Sheet',
         rosterTitle: 'Class Student Roster & Tests',
         rosterSubtitle: 'Click a student to view their Book & Unit assessments · Share read-only link with parents',
         rosterIdPrefix: 'Roster ID:',
         searchPlaceholder: '🔍 Search student name or class...',
+        levelFilterLittle: 'Level: Bee-little (1–2y)',
+        levelFilterBeginner: 'Level: Bee-ginner (3–4y)',
+        levelFilterBeyond: 'Level: Bee-yond (5y)',
         allClassesOption: 'All Classes',
         classOptionPrefix: 'Class:',
         addStudent: 'Add Student',
@@ -1257,6 +1334,7 @@
         inlineAssessedBy: 'Assessed by:',
         totalScore: 'Total Score:',
         notGraded: 'Not Graded',
+        rubricGuidePrefix: 'Age-Appropriate Rubric Guide',
         colPart: 'Part',
         colGrade: 'Grade',
         colWordUsage: 'Word Usage',
@@ -1272,6 +1350,7 @@
         watchInline: 'Watch Inline',
         hideVideo: 'Hide Video',
         openTab: 'Open ↗',
+        copyLink: 'Copy link',
         videoHelperTip: "Tip: Upload the child's speaking clip to <strong>Google Drive</strong> or <strong>YouTube (Unlisted)</strong> and paste the link here—zero storage bloat and automatically included in <strong>Copy Report</strong>.",
         collapseParts: 'Collapse Parts',
         expandParts: 'Expand Parts',
@@ -1280,7 +1359,7 @@
         teacherPromptLabel: 'Teacher Prompt',
         targetResponseLabel: 'Target Response',
         teachersCommentsLabel: 'Teacher’s Comments:',
-        autoGenerateComment: '✨ Auto-Generate Comment',
+        autoGenerateComment: '✨ Auto-Suggest by Score',
         commentsPlaceholder: 'Write encouraging feedback for the student and parents...',
         resetLink: 'Reset Current Test Scores',
         resetCancel: 'Cancel',
@@ -1301,8 +1380,8 @@
         saveStudent: 'Lưu học sinh',
         saveChanges: 'Lưu thay đổi',
         savedConfirmed: 'Đã lưu!',
-        saveStudentFull: 'Save · Lưu đánh giá học sinh',
-        unsavedStatus: '● Có thay đổi chưa lưu — bấm Save',
+        saveStudentFull: 'Lưu đánh giá học sinh',
+        unsavedStatus: '● Có thay đổi chưa lưu — bấm Lưu',
         savedStatus: '✓ Đã lưu toàn bộ dữ liệu',
         collapseAll: 'Thu gọn tất cả',
         expandAll: 'Mở rộng tất cả',
@@ -1314,6 +1393,9 @@
         rosterSubtitle: 'Bấm vào từng học sinh để xem các bài kiểm tra Book & Unit · Chia sẻ link chỉ xem cho phụ huynh',
         rosterIdPrefix: 'Mã lớp:',
         searchPlaceholder: '🔍 Tìm tên bé hoặc tên lớp...',
+        levelFilterLittle: 'Cấp độ: Bee-little (1–2 tuổi)',
+        levelFilterBeginner: 'Cấp độ: Bee-ginner (3–4 tuổi)',
+        levelFilterBeyond: 'Cấp độ: Bee-yond (5 tuổi)',
         allClassesOption: 'Tất cả lớp',
         classOptionPrefix: 'Lớp:',
         addStudent: 'Thêm học sinh',
@@ -1334,20 +1416,21 @@
         labelStudentClass: 'Lớp',
         placeholderStudentClass: 'VD: Bee-ginner A1',
         labelAssessmentDate: 'Ngày kiểm tra',
-        labelAssessedBy: 'Giáo viên đánh giá (Assessed by)',
+        labelAssessedBy: 'Giáo viên đánh giá',
         placeholderAssessedBy: 'Nhập tên giáo viên...',
         labelAssessmentBookUnit: 'Tên bài kiểm tra (Book & Unit)',
         placeholderAssessmentBookUnit: 'VD: Book 2 Unit 1, Book 3 Unit 3...',
         quickBookUnitDefault: 'Chọn nhanh Book/Unit...',
-        inlineAssessedBy: 'Assessed by:',
+        inlineAssessedBy: 'Người đánh giá:',
         totalScore: 'Tổng điểm:',
         notGraded: 'Chưa chấm điểm',
-        colPart: 'Phần / Part',
-        colGrade: 'Điểm / Grade',
-        colWordUsage: 'Word Usage<br /><span class="font-sans font-semibold text-[11px] text-stone-600">(Dùng từ)</span>',
-        colSentenceOrg: 'Sentence<br />Organization<br /><span class="font-sans font-semibold text-[11px] text-stone-600">(Cấu trúc câu)</span>',
-        colFluency: 'Fluency<br /><span class="font-sans font-semibold text-[11px] text-stone-600">(Độ trôi chảy)</span>',
-        colAttitude: 'Attitude<br /><span class="font-sans font-semibold text-[11px] text-stone-600">(Thái độ)</span>',
+        rubricGuidePrefix: 'Hướng dẫn tiêu chí theo độ tuổi',
+        colPart: 'Phần',
+        colGrade: 'Điểm số',
+        colWordUsage: 'Dùng từ<br /><span class="font-sans font-semibold text-[11px] opacity-80">(Word Usage)</span>',
+        colSentenceOrg: 'Cấu trúc câu<br /><span class="font-sans font-semibold text-[11px] opacity-80">(Sentence Org.)</span>',
+        colFluency: 'Độ trôi chảy<br /><span class="font-sans font-semibold text-[11px] opacity-80">(Fluency)</span>',
+        colAttitude: 'Thái độ<br /><span class="font-sans font-semibold text-[11px] opacity-80">(Attitude)</span>',
         partRowLabel: 'Phần',
         videoBoxTitle: 'Link video Speaking',
         noVideoAttached: 'Chưa gắn video',
@@ -1357,6 +1440,7 @@
         watchInline: 'Xem trực tiếp',
         hideVideo: 'Ẩn video',
         openTab: 'Mở link ↗',
+        copyLink: 'Sao chép link',
         videoHelperTip: 'Gợi ý: Tải video Speaking của bé lên <strong>Google Drive</strong> hoặc <strong>YouTube (Unlisted)</strong> rồi dán link vào đây — không tốn dung lượng web và tự động đính kèm khi bấm <strong>Copy báo cáo</strong>.',
         collapseParts: 'Thu gọn 3 phần',
         expandParts: 'Mở rộng 3 phần',
@@ -1364,7 +1448,7 @@
         partTopicLabel: 'Chủ đề phần đánh giá',
         teacherPromptLabel: 'Gợi ý câu hỏi của giáo viên',
         targetResponseLabel: 'Mục tiêu phản xạ của bé',
-        teachersCommentsLabel: 'Teacher’s Comments (Nhận xét giáo viên):',
+        teachersCommentsLabel: 'Nhận xét của giáo viên:',
         autoGenerateComment: '✨ Gợi ý nhận xét theo điểm',
         commentsPlaceholder: 'Viết nhận xét khích lệ dành cho bé và phụ huynh...',
         resetLink: 'Làm mới điểm bài kiểm tra hiện tại',
@@ -1388,7 +1472,7 @@
       { key: 'attitude', label: 'Attitude' },
     ];
 
-    /* Level Configurations with Bilingual EN / VI Content */
+    /* Level Configurations with Single-Language EN / VI Content */
     const LEVEL_CONFIGS = {
       beelittle: {
         key: 'beelittle',
@@ -1414,10 +1498,10 @@
             { title: 'Attitude', desc: 'Feels safe, happy, and enjoys clapping and interacting with the teacher and classmates.' },
           ],
           vi: [
-            { title: 'Word Usage (Dùng từ)', desc: 'Nhận biết từ qua tranh/đồ vật; bập bẹ hoặc phát âm từ đơn quen thuộc (ball, cat, mama, bye-bye).' },
-            { title: 'Sentence Org. (Cấu trúc câu)', desc: 'Bắt chước cụm 1–2 từ ngắn (Hi teacher, Bye-bye, My ball) hoặc dùng cử chỉ kèm từ đơn.' },
-            { title: 'Fluency (Độ trôi chảy)', desc: 'Phản xạ tự nhiên qua ánh mắt, nụ cười, chỉ tay hoặc phát âm vui vẻ theo nhịp giáo viên.' },
-            { title: 'Attitude (Thái độ)', desc: 'Cảm thấy an toàn, vui vẻ, thích thú vỗ tay và tương tác cùng cô và các bạn.' },
+            { title: 'Dùng từ', desc: 'Nhận biết từ qua tranh/đồ vật; bập bẹ hoặc phát âm từ đơn quen thuộc (ball, cat, mama, bye-bye).' },
+            { title: 'Cấu trúc câu', desc: 'Bắt chước cụm 1–2 từ ngắn (Hi teacher, Bye-bye, My ball) hoặc dùng cử chỉ kèm từ đơn.' },
+            { title: 'Độ trôi chảy', desc: 'Phản xạ tự nhiên qua ánh mắt, nụ cười, chỉ tay hoặc phát âm vui vẻ theo nhịp giáo viên.' },
+            { title: 'Thái độ', desc: 'Cảm thấy an toàn, vui vẻ, thích thú vỗ tay và tương tác cùng cô và các bạn.' },
           ],
         },
         defaultQuestions: [
@@ -1485,10 +1569,10 @@
             { title: 'Attitude', desc: 'Cheerful, cooperative, maintains eye contact, and confidently joins gestures with the teacher.' },
           ],
           vi: [
-            { title: 'Word Usage (Dùng từ)', desc: 'Nhận biết và gọi đúng từ vựng quen thuộc qua tranh/đồ vật (màu sắc, con vật, trái cây, đồ chơi).' },
-            { title: 'Sentence Org. (Cấu trúc câu)', desc: 'Nói được từ đơn rõ ràng hoặc mẫu câu ngắn 2–4 từ (It’s a cat / I like apples / My name is...).' },
-            { title: 'Fluency (Độ trôi chảy)', desc: 'Phản xạ tự nhiên theo nhịp hỏi của giáo viên, không cần hoàn hảo ngữ pháp.' },
-            { title: 'Attitude (Thái độ)', desc: 'Vui vẻ, hợp tác, giao tiếp mắt, tự tin giơ tay hoặc làm động tác minh họa cùng cô.' },
+            { title: 'Dùng từ', desc: 'Nhận biết và gọi đúng từ vựng quen thuộc qua tranh/đồ vật (màu sắc, con vật, trái cây, đồ chơi).' },
+            { title: 'Cấu trúc câu', desc: 'Nói được từ đơn rõ ràng hoặc mẫu câu ngắn 2–4 từ (It’s a cat / I like apples / My name is...).' },
+            { title: 'Độ trôi chảy', desc: 'Phản xạ tự nhiên theo nhịp hỏi của giáo viên, không cần hoàn hảo ngữ pháp.' },
+            { title: 'Thái độ', desc: 'Vui vẻ, hợp tác, giao tiếp mắt, tự tin giơ tay hoặc làm động tác minh họa cùng cô.' },
           ],
         },
         defaultQuestions: [
@@ -1556,10 +1640,10 @@
             { title: 'Attitude', desc: 'Proactive, confident during mini presentations, maintains strong eye contact, and enjoys Q&A.' },
           ],
           vi: [
-            { title: 'Word Usage (Dùng từ)', desc: 'Sử dụng đa dạng từ vựng theo chủ đề dự án (động vật, thiên nhiên, gia đình, hoạt động hằng ngày) và phát âm rõ âm cuối.' },
-            { title: 'Sentence Org. (Cấu trúc câu)', desc: 'Nói được câu hoàn chỉnh 4–6 từ (I can see a big bee / My favorite color is green / It’s on the flower).' },
-            { title: 'Fluency (Độ trôi chảy)', desc: 'Trả lời liền mạch, ngữ điệu tự nhiên, biết nối ý đơn giản mà ít cần giáo viên nhắc từng từ.' },
-            { title: 'Attitude (Thái độ)', desc: 'Chủ động, tự tin thuyết trình trước lớp, giao tiếp mắt tốt và hào hứng tương tác hỏi – đáp.' },
+            { title: 'Dùng từ', desc: 'Sử dụng đa dạng từ vựng theo chủ đề dự án (động vật, thiên nhiên, gia đình, hoạt động hằng ngày) và phát âm rõ âm cuối.' },
+            { title: 'Cấu trúc câu', desc: 'Nói được câu hoàn chỉnh 4–6 từ (I can see a big bee / My favorite color is green / It’s on the flower).' },
+            { title: 'Độ trôi chảy', desc: 'Trả lời liền mạch, ngữ điệu tự nhiên, biết nối ý đơn giản mà ít cần giáo viên nhắc từng từ.' },
+            { title: 'Thái độ', desc: 'Chủ động, tự tin thuyết trình trước lớp, giao tiếp mắt tốt và hào hứng tương tác hỏi – đáp.' },
           ],
         },
         defaultQuestions: [
@@ -1636,7 +1720,7 @@
       };
     }
 
-    function createStudentRecord(levelKey, index = 1) {
+    function createStudentRecord(levelKey) {
       const cfg = LEVEL_CONFIGS[levelKey];
       const firstAssessment = createAssessmentRecord(levelKey, { label: 'Book 2 Unit 1' });
       return {
@@ -1693,9 +1777,9 @@
     }
 
     function createDefaultRosterPayload() {
-      const bl = createStudentRecord('beelittle', 1);
-      const bg = createStudentRecord('beeginner', 1);
-      const by = createStudentRecord('beeyond', 1);
+      const bl = createStudentRecord('beelittle');
+      const bg = createStudentRecord('beeginner');
+      const by = createStudentRecord('beeyond');
       return {
         updatedAt: Date.now(),
         levels: {
@@ -1716,10 +1800,16 @@
     }
 
     const initialRosterId = resolveInitialRosterId();
-    if (!initialRosterParam && window.history && window.history.replaceState) {
-      const u = new URL(window.location.href);
-      u.searchParams.set('roster', initialRosterId);
-      window.history.replaceState({}, '', u.toString());
+    if (!initialRosterParam && window.history && typeof window.history.replaceState === 'function') {
+      try {
+        if (!window.location.href.startsWith('blob:')) {
+          const u = new URL(window.location.href);
+          u.searchParams.set('roster', initialRosterId);
+          window.history.replaceState({}, '', u.toString());
+        }
+      } catch (historyErr) {
+        // Safely ignore History API restrictions in sandboxed/blob preview frames
+      }
     }
 
     let appState = {
@@ -1733,6 +1823,9 @@
         roster: false,
         cover: false,
         speakingPart: false,
+        rubricGuide: false,
+        videoBox: false,
+        commentsBox: false,
       },
       roster: createDefaultRosterPayload(),
     };
@@ -1757,12 +1850,12 @@
 
     function getLevelBucket(levelKey = appState.activeLevel) {
       if (!appState.roster.levels[levelKey]) {
-        const s = createStudentRecord(levelKey, 1);
+        const s = createStudentRecord(levelKey);
         appState.roster.levels[levelKey] = { activeStudentId: s.id, students: [s] };
       }
       const bucket = appState.roster.levels[levelKey];
       if (!Array.isArray(bucket.students) || bucket.students.length === 0) {
-        const s = createStudentRecord(levelKey, 1);
+        const s = createStudentRecord(levelKey);
         bucket.students = [s];
         bucket.activeStudentId = s.id;
       }
@@ -1822,7 +1915,7 @@
       return LEVEL_CONFIGS[appState.activeLevel];
     }
 
-    /* Language Switching (EN default | Tiếng Việt toggle) */
+    /* Language Switching (EN default | Tiếng Việt toggle — zero duplicate bilingual text) */
     function switchLanguage(lang) {
       if (lang !== 'en' && lang !== 'vi') return;
       appState.lang = lang;
@@ -1870,6 +1963,13 @@
       document.getElementById('rosterSubtitleText').textContent = t('rosterSubtitle');
       document.getElementById('rosterCodePill').textContent = `${t('rosterIdPrefix')} ${appState.rosterId}`;
       document.getElementById('rosterSearchInput').placeholder = t('searchPlaceholder');
+      const levelFilterEl = document.getElementById('rosterLevelFilter');
+      if (levelFilterEl) {
+        levelFilterEl.options[0].textContent = t('levelFilterLittle');
+        levelFilterEl.options[1].textContent = t('levelFilterBeginner');
+        levelFilterEl.options[2].textContent = t('levelFilterBeyond');
+        levelFilterEl.value = appState.activeLevel;
+      }
       document.getElementById('addStudentBtnLabel').textContent = t('addStudent');
       document.getElementById('duplicateStudentBtnLabel').textContent = t('duplicate');
       document.getElementById('studentTestsPanelSubtitle').textContent = t('studentTestsSubtitle');
@@ -1907,6 +2007,7 @@
       document.getElementById('videoBoxTitle').textContent = t('videoBoxTitle');
       document.getElementById('videoUrl').placeholder = t('videoPlaceholder');
       document.getElementById('openVideoTabLabel').textContent = t('openTab');
+      document.getElementById('copyVideoLinkLabel').textContent = t('copyLink');
       document.getElementById('videoHelperTip').innerHTML = t('videoHelperTip');
       document.getElementById('addPartBtnLabel').textContent = t('addPart');
       document.getElementById('teachersCommentsLabel').textContent = t('teachersCommentsLabel');
@@ -1917,6 +2018,12 @@
       document.getElementById('resetConfirmBtn').textContent = t('resetConfirm');
 
       updateSaveButtonUI();
+    }
+
+    function handleRosterLevelFilterChange(levelKey) {
+      if (LEVEL_CONFIGS[levelKey] && levelKey !== appState.activeLevel) {
+        switchLevel(levelKey);
+      }
     }
 
     /* Per-Student Explicit Save Button & Unsaved State Tracking */
@@ -1972,7 +2079,7 @@
             'px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-display font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5';
         }
         if (topLabel) topLabel.textContent = t('saveStudent');
-        if (cardLabel) cardLabel.textContent = 'Save';
+        if (cardLabel) cardLabel.textContent = appState.lang === 'vi' ? 'Lưu' : 'Save';
         if (bottomLabel) bottomLabel.textContent = t('saveStudentFull');
         if (statusText) {
           statusText.textContent = t('savedStatus');
@@ -2229,7 +2336,7 @@
             students: incoming.students.map((s) =>
               normalizeStudentAssessments(
                 {
-                  ...createStudentRecord(lvl, 1),
+                  ...createStudentRecord(lvl),
                   ...s,
                 },
                 lvl
@@ -2567,7 +2674,7 @@
 
       const activeRingClass =
         appState.activeLevel === 'beeyond'
-          ? 'border-sage-500 bg-sage-50/90 ring-2 ring-sage-300'
+          ? 'border-lime-600 bg-sage-50/90 ring-2 ring-lime-300'
           : appState.activeLevel === 'beelittle'
           ? 'border-pink-500 bg-pink-50/90 ring-2 ring-pink-300'
           : 'border-bee-orange bg-honey-50/95 ring-2 ring-honey-300';
@@ -2650,7 +2757,7 @@
       saveState();
       const bucket = getLevelBucket(appState.activeLevel);
       const currentDraft = getActiveDraft();
-      const newStu = createStudentRecord(appState.activeLevel, bucket.students.length + 1);
+      const newStu = createStudentRecord(appState.activeLevel);
       newStu.studentClass = currentDraft.studentClass || '';
       const firstAsm = newStu.assessments[0];
       firstAsm.assessedBy = currentDraft.assessedBy || '';
@@ -2673,7 +2780,7 @@
       saveState();
       const bucket = getLevelBucket(appState.activeLevel);
       const currentDraft = getActiveDraft();
-      const cloneStu = createStudentRecord(appState.activeLevel, bucket.students.length + 1);
+      const cloneStu = createStudentRecord(appState.activeLevel);
       cloneStu.studentClass = currentDraft.studentClass || '';
       cloneStu.studentAge = currentDraft.studentAge || getActiveConfig().defaultAge;
       const firstAsm = cloneStu.assessments[0];
@@ -2791,7 +2898,7 @@
 
       const activeRingClass =
         appState.activeLevel === 'beeyond'
-          ? 'border-sage-500 bg-sage-50/90 ring-2 ring-sage-300'
+          ? 'border-lime-600 bg-sage-50/90 ring-2 ring-lime-300'
           : appState.activeLevel === 'beelittle'
           ? 'border-pink-500 bg-pink-50/90 ring-2 ring-pink-300'
           : 'border-bee-orange bg-honey-50/95 ring-2 ring-honey-300';
@@ -3060,10 +3167,13 @@
         document.body.classList.add(cfg.themeClass);
       }
 
-      // Update Top Level Switcher Tabs
+      // Update Top Level Switcher Tabs & Roster Level Filter
       const tabLittle = document.getElementById('tab-beelittle');
       const tabBeginner = document.getElementById('tab-beeginner');
       const tabBeyond = document.getElementById('tab-beeyond');
+      const levelFilterEl = document.getElementById('rosterLevelFilter');
+      if (levelFilterEl) levelFilterEl.value = appState.activeLevel;
+
       const inactiveTabClass =
         'px-2.5 sm:px-3.5 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-600 hover:text-stone-900';
 
@@ -3076,7 +3186,7 @@
 
       if (appState.activeLevel === 'beelittle') {
         tabLittle.className =
-          'px-2.5 sm:px-3.5 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-pink-400 text-white shadow-2xs';
+          'px-2.5 sm:px-3.5 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-pink-500 text-white shadow-2xs';
         tabLittle.setAttribute('aria-selected', 'true');
       } else if (appState.activeLevel === 'beeginner') {
         tabBeginner.className =
@@ -3113,6 +3223,10 @@
       document.getElementById('teachersComments').value = draft.teachersComments || '';
 
       // Update headings, rubric guide, and quick comment chips
+      const guideTitle = document.getElementById('rubricGuideTitle');
+      if (guideTitle) {
+        guideTitle.innerHTML = `<span>📖</span><span>${t('rubricGuidePrefix')} (${cfg.name} · ${cfg.ageBadge[lang]})</span>`;
+      }
       document.getElementById('partDetailsSectionHeading').textContent = cfg.partDetailsHeading[lang];
       document.getElementById('scaleAgeTip').textContent = cfg.scaleTip[lang];
       renderRubricGuide(cfg);
@@ -3221,13 +3335,14 @@
       appState.sectionsCollapsed.roster = nextState;
       appState.sectionsCollapsed.cover = nextState;
       appState.sectionsCollapsed.speakingPart = nextState;
+      appState.sectionsCollapsed.rubricGuide = nextState;
+      appState.sectionsCollapsed.videoBox = nextState;
+      appState.sectionsCollapsed.commentsBox = nextState;
       draft.questions.forEach((q) => {
         q.collapsed = nextState;
       });
 
-      applySectionCollapseUI('roster');
-      applySectionCollapseUI('cover');
-      applySectionCollapseUI('speakingPart');
+      ['roster', 'cover', 'speakingPart', 'rubricGuide', 'videoBox', 'commentsBox'].forEach(applySectionCollapseUI);
       renderQuestionDetails();
       syncToggleAllButtonLabel();
       saveState(true);
@@ -3763,6 +3878,7 @@
     Object.assign(window, {
       switchLanguage,
       switchLevel,
+      handleRosterLevelFilterChange,
       explicitSaveCurrentStudent,
       markUnsavedChanges,
       toggleAllSections,
@@ -3806,9 +3922,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadLocalState();
       applyParentModeUI();
-      applySectionCollapseUI('roster');
-      applySectionCollapseUI('cover');
-      applySectionCollapseUI('speakingPart');
+      ['roster', 'cover', 'speakingPart', 'rubricGuide', 'videoBox', 'commentsBox'].forEach(applySectionCollapseUI);
       applyLanguageUI();
       applyLevelUI();
       initCloudSync();
