@@ -1,5 +1,204 @@
-<!-- ... existing code ... -->
-    /* Read-Only Parent Mode locks */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project B - BIBOKIDS Student Performance Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Nunito', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            bee: {
+              cream: '#FDF8E6',
+              softYellow: '#FDEFC3',
+              gold: '#F6CC44',
+              amber: '#F3B422',
+              orange: '#EA8614',
+              brown: '#6F401C',
+              greenBg: '#F4F9EB',
+              greenHeader: '#ECF5D7',
+              greenBorder: '#BBD674',
+              greenPill: '#B4D066',
+              greenDark: '#6A8E23',
+              pinkBg: '#FFF4F7',
+              pinkHeader: '#FCE4EC',
+              pinkBorder: '#F48FB1',
+              pinkPill: '#EC407A',
+              pinkDark: '#AD1457',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --page-bg: #FDF8E6;
+      --header-band: #FBECC2;
+      --accent-pill: #F6CC44;
+      --accent-border: #F4C430;
+      --table-header-bg: #FDEFC3;
+      --table-sub-bg: #FEF5D8;
+      --primary-text: #F0B823;
+      --badge-bg: #EA8614;
+      --comment-border: #F7D469;
+    }
+
+    body.theme-beelittle {
+      --page-bg: #FFF4F7;
+      --header-band: #FCE4EC;
+      --accent-pill: #F48FB1;
+      --accent-border: #F06292;
+      --table-header-bg: #FCE4EC;
+      --table-sub-bg: #FFF0F5;
+      --primary-text: #D81B60;
+      --badge-bg: #EC407A;
+      --comment-border: #F48FB1;
+    }
+
+    body.theme-beeyond {
+      --page-bg: #F4F9EB;
+      --header-band: #ECF5D7;
+      --accent-pill: #B4D066;
+      --accent-border: #BBD674;
+      --table-header-bg: #E7F2CC;
+      --table-sub-bg: #EFF7DC;
+      --primary-text: #94B846;
+      --badge-bg: #86AC36;
+      --comment-border: #BBD674;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      transition: background-color 0.35s ease;
+    }
+
+    .theme-header-band {
+      background-color: var(--header-band);
+      transition: background-color 0.35s ease;
+    }
+
+    .theme-accent-pill {
+      background-color: var(--accent-pill);
+      transition: background-color 0.35s ease;
+    }
+
+    .theme-border {
+      border-color: var(--accent-border);
+      transition: border-color 0.35s ease;
+    }
+
+    .theme-table-head {
+      background-color: var(--table-header-bg);
+      color: var(--primary-text);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .theme-table-sub {
+      background-color: var(--table-sub-bg);
+      color: var(--primary-text);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .theme-primary-text {
+      color: var(--primary-text);
+      transition: color 0.35s ease;
+    }
+
+    .theme-badge-text {
+      color: var(--badge-bg);
+      transition: color 0.35s ease;
+    }
+
+    .speaking-outline-title {
+      color: #ffffff;
+      -webkit-text-stroke: 2px #1c1917;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 rgba(28, 25, 23, 0.18);
+    }
+
+    .collapse-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.28s ease-out, opacity 0.22s ease;
+      opacity: 1;
+    }
+
+    .collapse-body.is-collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    .collapse-inner {
+      overflow: hidden;
+    }
+
+    .chevron-icon {
+      transition: transform 0.25s ease;
+    }
+
+    .is-collapsed-trigger .chevron-icon {
+      transform: rotate(-90deg);
+    }
+
+    .score-pill {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .score-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .score-pill:active {
+      transform: scale(0.95);
+    }
+
+    .comment-cloud {
+      border: 3px solid var(--comment-border);
+      border-radius: 34px 38px 32px 36px / 30px 34px 36px 32px;
+      box-shadow: 0 6px 20px rgba(180, 145, 55, 0.08);
+      transition: border-color 0.35s ease;
+    }
+
+    .top-chevron-strip {
+      background-image: repeating-linear-gradient(
+        -55deg,
+        rgba(245, 179, 36, 0.25) 0px,
+        rgba(245, 179, 36, 0.25) 14px,
+        rgba(255, 255, 255, 0.75) 14px,
+        rgba(255, 255, 255, 0.75) 18px
+      );
+    }
+
+    body.theme-beelittle .top-chevron-strip {
+      background-image: repeating-linear-gradient(
+        -55deg,
+        rgba(240, 98, 146, 0.24) 0px,
+        rgba(240, 98, 146, 0.24) 14px,
+        rgba(255, 255, 255, 0.8) 14px,
+        rgba(255, 255, 255, 0.8) 18px
+      );
+    }
+
+    body.theme-beeyond .top-chevron-strip {
+      background-image: repeating-linear-gradient(
+        -55deg,
+        rgba(165, 198, 86, 0.28) 0px,
+        rgba(165, 198, 86, 0.28) 14px,
+        rgba(255, 255, 255, 0.75) 14px,
+        rgba(255, 255, 255, 0.75) 18px
+      );
+    }
+
     body.parent-readonly .teacher-only {
       display: none !important;
     }
@@ -21,8 +220,22 @@
     }
 
     @media print {
-<!-- ... existing code ... -->
-  <!-- Parent View-Only Banner (shown by default for Parents without login) -->
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .collapse-body {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-stone-800 antialiased selection:bg-amber-200">
+
+  <!-- Parent View-Only Banner (Default mode for Parents without login) -->
   <div id="parentModeBanner" class="no-print bg-emerald-700 text-white border-b-2 border-emerald-800">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-2">
@@ -56,12 +269,75 @@
   </div>
 
   <!-- Top Sticky Level Switcher, Language Switcher & Quick Controls -->
-<!-- ... existing code ... -->
+  <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-amber-200/80 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Level Selector + Language Switcher -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center p-1 rounded-2xl bg-stone-100 border border-stone-200/80 shadow-inner">
+          <button
+            id="btnLevelBeelittle"
+            type="button"
+            onclick="switchLevel('beelittle')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-500 inline-block"></span>
+            <span>Bee-little</span>
+            <span id="tabAgeBeelittle" class="hidden md:inline text-[11px] font-sans font-semibold opacity-80">(1–2y)</span>
+          </button>
+          <button
+            id="btnLevelBeeginner"
+            type="button"
+            onclick="switchLevel('beeginner')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+            <span>Bee-ginner</span>
+            <span id="tabAgeBeeginner" class="hidden md:inline text-[11px] font-sans font-semibold opacity-80">(3–4y)</span>
+          </button>
+          <button
+            id="btnLevelBeeyond"
+            type="button"
+            onclick="switchLevel('beeyond')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-lime-500 inline-block"></span>
+            <span>Bee-yond</span>
+            <span id="tabAgeBeeyond" class="hidden md:inline text-[11px] font-sans font-semibold opacity-80">(5y)</span>
+          </button>
+        </div>
+
+        <!-- Language Switcher (English Default + Vietnamese Toggle) -->
+        <div class="inline-flex items-center p-1 rounded-2xl bg-stone-100 border border-stone-200/80 shadow-inner" role="group" aria-label="Language Switcher">
+          <button
+            id="btnLangEn"
+            type="button"
+            onclick="switchLanguage('en')"
+            class="px-2.5 py-1 rounded-xl font-display font-bold text-xs transition-all"
+          >
+            EN
+          </button>
+          <button
+            id="btnLangVi"
+            type="button"
+            onclick="switchLanguage('vi')"
+            class="px-2.5 py-1 rounded-xl font-display font-bold text-xs transition-all"
+          >
+            Tiếng Việt
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span
+          id="cloudSyncBadge"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-stone-100 border border-stone-200 text-stone-600 text-[11px] font-bold"
+        >
           <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="cloudSyncText">Syncing...</span>
         </span>
 
-        <!-- Admin Login Button (shown when viewing as Parent / logged out) -->
+        <!-- Admin Login Button (Shown when viewing as Parent / logged out) -->
         <button
           id="topAdminLoginBtn"
           type="button"
@@ -72,7 +348,7 @@
           <span id="topAdminLoginLabel">Admin Login</span>
         </button>
 
-        <!-- Admin Account Badge + Logout (shown only when Admin is authenticated) -->
+        <!-- Admin Account Badge + Logout (Shown only when Admin is signed in) -->
         <div class="teacher-only inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
           <span>🛡️</span>
           <span id="adminUserBadge">Admin</span>
@@ -94,7 +370,7 @@
           </button>
         </div>
 
-        <!-- Explicit Save Student Button (Top Bar Quick Access) -->
+        <!-- Explicit Save Student Button -->
         <button
           id="topSaveStudentBtn"
           type="button"
@@ -104,7 +380,887 @@
           <span>💾</span>
           <span id="topSaveStudentLabel">Save Student</span>
         </button>
-<!-- ... existing code ... -->
+
+        <button
+          id="parentPreviewBtn"
+          type="button"
+          onclick="toggleParentPreviewMode()"
+          class="teacher-only px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold text-xs sm:text-sm transition"
+        >
+          👀 <span id="parentPreviewLabel">Parent Preview</span>
+        </button>
+
+        <button
+          id="shareParentBtn"
+          type="button"
+          onclick="copyParentLink()"
+          class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1"
+        >
+          <span>🔗</span>
+          <span id="shareParentLabel">Share Parent Link</span>
+        </button>
+
+        <button
+          id="copyReportBtn"
+          type="button"
+          onclick="copyParentReport()"
+          class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-stone-900 font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1"
+        >
+          <span>📋</span>
+          <span id="copyReportLabel">Copy Report</span>
+        </button>
+
+        <button
+          id="printBtn"
+          type="button"
+          onclick="window.print()"
+          class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs sm:text-sm transition"
+        >
+          <span>🖨️</span>
+          <span id="printLabel">Print</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+
+    <!-- =========================================================
+         SECTION 0: CLASS STUDENT ROSTER (COLLAPSIBLE)
+         ========================================================= -->
+    <section class="rounded-3xl overflow-hidden shadow-md border-2 theme-border bg-white">
+      <button
+        id="rosterCollapseBtn"
+        type="button"
+        onclick="toggleSection('roster')"
+        class="w-full px-4 sm:px-6 py-3.5 theme-header-band flex flex-wrap items-center justify-between gap-2 text-left cursor-pointer border-b theme-border"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-2xl bg-white/90 border theme-border flex items-center justify-center text-base shadow-2xs">
+            👧👦
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="rosterTitleText" class="font-display font-bold text-base sm:text-lg text-bee-brown">
+                Class Student Roster
+              </h2>
+              <span id="rosterCountBadge" class="px-2.5 py-0.5 rounded-full bg-white border theme-border text-xs font-extrabold theme-badge-text">
+                1 student
+              </span>
+            </div>
+            <p id="rosterSubText" class="text-xs text-stone-600">
+              Select a student to view their Book &amp; Unit tests
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="activeStudentPill" class="px-3 py-1 rounded-full bg-white text-bee-brown font-display font-bold text-xs shadow-2xs border theme-border">
+            Student #1
+          </span>
+          <svg class="chevron-icon w-5 h-5 text-bee-brown" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </button>
+
+      <div id="rosterCollapseBody" class="collapse-body">
+        <div class="collapse-inner">
+          <div class="p-4 sm:p-5 space-y-3.5 bg-gradient-to-b from-white to-amber-50/30">
+            <!-- Toolbar: Add Student (Admin Only), Search, Class Group Filter -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="addStudentBtn"
+                  type="button"
+                  onclick="addNewStudent()"
+                  class="teacher-only px-3.5 py-2 rounded-2xl bg-bee-orange hover:bg-amber-600 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5"
+                >
+                  <span>➕</span>
+                  <span id="addStudentLabel">+ Add Student</span>
+                </button>
+                <button
+                  id="duplicateStudentBtn"
+                  type="button"
+                  onclick="duplicateCurrentStudent()"
+                  class="teacher-only px-3 py-2 rounded-2xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 font-semibold text-xs transition"
+                >
+                  📄 <span id="duplicateStudentLabel">Duplicate</span>
+                </button>
+                <button
+                  id="deleteStudentBtn"
+                  type="button"
+                  onclick="deleteCurrentStudent()"
+                  class="teacher-only px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-semibold text-xs transition"
+                >
+                  🗑️ <span id="deleteStudentLabel">Delete</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <input
+                  id="studentSearchInput"
+                  type="text"
+                  oninput="renderStudentRoster()"
+                  placeholder="Search student name..."
+                  class="parent-allowed flex-1 sm:w-48 px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm focus:border-bee-orange focus:outline-none"
+                />
+                <select
+                  id="classGroupFilter"
+                  onchange="renderStudentRoster()"
+                  class="parent-allowed px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-semibold text-stone-700 focus:border-bee-orange focus:outline-none"
+                >
+                  <option value="ALL">All Classes</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Horizontal / Grid Student Cards -->
+            <div id="studentRosterList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: COLLAPSIBLE BOOK COVER & STUDENT DETAILS
+         ========================================================= -->
+    <section class="rounded-3xl overflow-hidden shadow-md border-2 theme-border bg-white">
+      <button
+        id="coverCollapseBtn"
+        type="button"
+        onclick="toggleSection('cover')"
+        class="w-full px-4 sm:px-6 py-3.5 theme-header-band flex items-center justify-between gap-3 text-left cursor-pointer border-b theme-border"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-2xl bg-white/90 border theme-border flex items-center justify-center text-base shadow-2xs">
+            🐝
+          </span>
+          <div>
+            <span class="font-display font-bold text-base sm:text-lg text-bee-brown block leading-tight">
+              Project B · <span id="coverTriggerTitle">Student Performance Assessment</span>
+            </span>
+            <span id="coverTriggerSubtitle" class="text-xs text-stone-600 font-medium">
+              Book Cover, Student Info &amp; Book / Unit Tests (Click to collapse/expand)
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="coverLevelBadge" class="px-3 py-1 rounded-full bg-white font-display font-bold text-xs sm:text-sm theme-badge-text shadow-2xs">
+            Bee-ginner
+          </span>
+          <svg class="chevron-icon w-5 h-5 text-bee-brown" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </button>
+
+      <div id="coverCollapseBody" class="collapse-body">
+        <div class="collapse-inner">
+          <div class="top-chevron-strip h-3 w-full"></div>
+
+          <div class="px-5 sm:px-10 pt-6 pb-4 text-center relative overflow-hidden" style="background-color: var(--page-bg);">
+            <!-- Project B Logo -->
+            <div class="inline-flex items-center justify-center gap-1.5 select-none">
+              <span class="font-display font-bold text-4xl sm:text-5xl tracking-tight text-bee-brown drop-shadow-2xs">
+                Project
+              </span>
+              <span class="relative inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14">
+                <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-xs">
+                  <path
+                    d="M32 6 C42 6 54 16 54 31 C54 46 44 56 32 56 C20 56 10 46 10 31 C10 16 22 6 32 6 Z"
+                    fill="#EA8614"
+                    stroke="#FFFFFF"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M17 17 Q24 10 32 10 Q40 10 47 17 Q42 22 37 19 Q32 23 27 19 Q22 22 17 17 Z"
+                    fill="#F8C846"
+                  />
+                  <text
+                    x="32"
+                    y="41"
+                    text-anchor="middle"
+                    fill="#FFFFFF"
+                    font-family="Fredoka, sans-serif"
+                    font-weight="700"
+                    font-size="25"
+                  >
+                    B
+                  </text>
+                </svg>
+              </span>
+            </div>
+
+            <p class="mt-2 text-xs sm:text-sm font-bold text-stone-800 max-w-xs mx-auto leading-snug">
+              Immersive project-based English<br />that awakens the bilingual brain
+            </p>
+
+            <!-- Cover Title -->
+            <div class="mt-5 sm:mt-6">
+              <h1 id="coverMainTitle" class="font-display font-bold text-2xl sm:text-4xl text-stone-900 leading-tight">
+                Student Performance<br />Assessment
+              </h1>
+            </div>
+
+            <!-- Level Pill Box -->
+            <div class="mt-4 sm:mt-5 flex justify-center">
+              <div class="bg-white px-8 sm:px-14 py-2.5 sm:py-3 rounded-2xl shadow-xs border border-stone-100">
+                <span id="coverLevelName" class="font-display font-bold text-2xl sm:text-3xl theme-badge-text">
+                  Bee-ginner
+                </span>
+                <span id="coverAgeTag" class="block text-xs font-bold text-stone-500 mt-0.5">
+                  Preschool Ages 3–4
+                </span>
+              </div>
+            </div>
+
+            <!-- Cover Illustrations -->
+            <div id="coverIllustrationBeelittle" class="hidden mt-5 max-w-xl mx-auto">
+              <svg viewBox="0 0 600 175" class="w-full h-auto">
+                <path d="M0 165 Q95 142 195 162 Q310 138 430 160 Q520 144 600 160 L600 175 L0 175 Z" fill="#F8BBD0" />
+                <g transform="translate(82, 118)">
+                  <line x1="0" y1="0" x2="0" y2="48" stroke="#689F38" stroke-width="4" />
+                  <circle cx="0" cy="-12" r="9" fill="#FF80AB" />
+                  <circle cx="-11" cy="-3" r="9" fill="#F48FB1" />
+                  <circle cx="11" cy="-3" r="9" fill="#F48FB1" />
+                  <circle cx="-7" cy="9" r="9" fill="#F8BBD0" />
+                  <circle cx="7" cy="9" r="9" fill="#F8BBD0" />
+                  <circle cx="0" cy="0" r="6" fill="#FFD54F" />
+                </g>
+                <g transform="translate(300, 112)">
+                  <line x1="0" y1="0" x2="0" y2="55" stroke="#558B2F" stroke-width="5" />
+                  <ellipse cx="-14" cy="30" rx="13" ry="6" transform="rotate(-25 -14 30)" fill="#8BC34A" />
+                  <ellipse cx="14" cy="24" rx="13" ry="6" transform="rotate(25 14 24)" fill="#8BC34A" />
+                  <circle cx="0" cy="-14" r="12" fill="#EC407A" />
+                  <circle cx="-13" cy="-3" r="12" fill="#F06292" />
+                  <circle cx="13" cy="-3" r="12" fill="#F06292" />
+                  <circle cx="-8" cy="11" r="12" fill="#F48FB1" />
+                  <circle cx="8" cy="11" r="12" fill="#F48FB1" />
+                  <circle cx="0" cy="0" r="8" fill="#FFE082" />
+                </g>
+                <g transform="translate(515, 116)">
+                  <line x1="0" y1="0" x2="0" y2="50" stroke="#689F38" stroke-width="4" />
+                  <circle cx="0" cy="-11" r="9" fill="#FF80AB" />
+                  <circle cx="-10" cy="-2" r="9" fill="#F48FB1" />
+                  <circle cx="10" cy="-2" r="9" fill="#F48FB1" />
+                  <circle cx="0" cy="0" r="6" fill="#FFD54F" />
+                </g>
+                <g transform="translate(185, 58)">
+                  <ellipse cx="-12" cy="-14" rx="14" ry="9" transform="rotate(-25 -12 -14)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="8" cy="-16" rx="14" ry="9" transform="rotate(18 8 -16)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="0" cy="6" rx="26" ry="20" fill="#FFB300" />
+                  <path d="M-23 3 Q0 11 23 3" stroke="#6F401C" stroke-width="4.5" fill="none" />
+                  <path d="M-19 13 Q0 20 19 13" stroke="#6F401C" stroke-width="4.5" fill="none" />
+                  <circle cx="18" cy="2" r="15" fill="#FFE082" />
+                  <path d="M12 -14 L18 -9 L12 -5 Z" fill="#EC407A" />
+                  <path d="M24 -14 L18 -9 L24 -5 Z" fill="#EC407A" />
+                  <circle cx="15" cy="1" r="2" fill="#3E2723" />
+                  <circle cx="24" cy="1" r="2" fill="#3E2723" />
+                  <path d="M17 6 Q20 9 23 6" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round" />
+                </g>
+                <g transform="translate(415, 62)">
+                  <ellipse cx="-8" cy="-15" rx="14" ry="9" transform="rotate(-18 -8 -15)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="12" cy="-13" rx="14" ry="9" transform="rotate(24 12 -13)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="0" cy="6" rx="25" ry="19" fill="#FFA000" />
+                  <path d="M-22 3 Q0 11 22 3" stroke="#6F401C" stroke-width="4.5" fill="none" />
+                  <circle cx="-17" cy="2" r="14.5" fill="#FFE082" />
+                  <circle cx="-22" cy="1" r="2" fill="#3E2723" />
+                  <circle cx="-13" cy="1" r="2" fill="#3E2723" />
+                  <path d="M-20 6 Q-17 9 -14 6" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <path d="M-26 16 L-12 16 L-14 27 L-24 27 Z" fill="#F06292" />
+                </g>
+              </svg>
+            </div>
+
+            <div id="coverIllustrationBeeginner" class="mt-5 max-w-xl mx-auto">
+              <svg viewBox="0 0 600 175" class="w-full h-auto">
+                <path d="M0 165 Q80 140 160 162 Q250 135 340 160 Q450 138 600 162 L600 175 L0 175 Z" fill="#A6C868" />
+                <g transform="translate(55, 118)">
+                  <line x1="0" y1="0" x2="0" y2="50" stroke="#5F7E34" stroke-width="4" />
+                  <circle cx="0" cy="-12" r="9" fill="#F3D6DF" />
+                  <circle cx="-11" cy="-4" r="9" fill="#F3D6DF" />
+                  <circle cx="11" cy="-4" r="9" fill="#F3D6DF" />
+                  <circle cx="-7" cy="9" r="9" fill="#F3D6DF" />
+                  <circle cx="7" cy="9" r="9" fill="#F3D6DF" />
+                  <circle cx="0" cy="0" r="6" fill="#E8A23A" />
+                </g>
+                <g transform="translate(260, 108)">
+                  <line x1="0" y1="0" x2="0" y2="60" stroke="#53732E" stroke-width="5" />
+                  <ellipse cx="-14" cy="34" rx="14" ry="6" transform="rotate(-25 -14 34)" fill="#7A9E44" />
+                  <ellipse cx="14" cy="28" rx="14" ry="6" transform="rotate(25 14 28)" fill="#7A9E44" />
+                  <circle cx="0" cy="-12" r="16" fill="#D97B84" />
+                  <circle cx="-12" cy="-3" r="14" fill="#E5989B" />
+                  <circle cx="12" cy="-3" r="14" fill="#E5989B" />
+                  <circle cx="0" cy="4" r="13" fill="#F2B5B8" />
+                </g>
+                <g transform="translate(335, 128)">
+                  <line x1="0" y1="0" x2="0" y2="42" stroke="#53732E" stroke-width="4" />
+                  <path d="M-11 -6 Q0 -18 11 -6 L8 8 Q0 13 -8 8 Z" fill="#7B8EE0" />
+                </g>
+                <g transform="translate(415, 114)">
+                  <line x1="0" y1="0" x2="0" y2="54" stroke="#53732E" stroke-width="4" />
+                  <circle cx="-10" cy="-2" r="12" fill="#FFFFFF" />
+                  <circle cx="10" cy="-2" r="12" fill="#FFFFFF" />
+                  <circle cx="0" cy="-10" r="11" fill="#C93B3B" />
+                </g>
+                <g transform="translate(155, 55)">
+                  <ellipse cx="-14" cy="-15" rx="16" ry="10" transform="rotate(-25 -14 -15)" fill="#FFFFFF" opacity="0.9" />
+                  <ellipse cx="6" cy="-18" rx="16" ry="10" transform="rotate(15 6 -18)" fill="#FFFFFF" opacity="0.9" />
+                  <ellipse cx="0" cy="6" rx="28" ry="21" fill="#F39C12" />
+                  <path d="M-25 4 Q0 12 25 4" stroke="#6F401C" stroke-width="5" fill="none" />
+                  <path d="M-21 14 Q0 22 21 14" stroke="#6F401C" stroke-width="5" fill="none" />
+                  <circle cx="20" cy="2" r="16" fill="#FAD275" />
+                  <circle cx="17" cy="1" r="2" fill="#3E2723" />
+                  <circle cx="26" cy="1" r="2" fill="#3E2723" />
+                  <path d="M19 6 Q22 9 25 6" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <rect x="12" y="25" width="22" height="20" rx="4" fill="#6F401C" />
+                  <path d="M12 29 Q23 35 34 29" stroke="#F6CC44" stroke-width="4" fill="none" />
+                </g>
+                <g transform="translate(495, 68)">
+                  <ellipse cx="-8" cy="-16" rx="15" ry="9" transform="rotate(-15 -8 -16)" fill="#FFFFFF" opacity="0.9" />
+                  <ellipse cx="14" cy="-14" rx="15" ry="9" transform="rotate(25 14 -14)" fill="#FFFFFF" opacity="0.9" />
+                  <ellipse cx="0" cy="6" rx="26" ry="20" fill="#F39C12" />
+                  <path d="M-23 4 Q0 12 23 4" stroke="#6F401C" stroke-width="5" fill="none" />
+                  <circle cx="-19" cy="2" r="15" fill="#FAD275" />
+                  <circle cx="-24" cy="1" r="2" fill="#3E2723" />
+                  <circle cx="-15" cy="1" r="2" fill="#3E2723" />
+                  <path d="M-22 6 Q-19 9 -16 6" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <rect x="-32" y="24" width="18" height="17" rx="4" fill="#F6CC44" stroke="#6F401C" stroke-width="2" />
+                </g>
+              </svg>
+            </div>
+
+            <div id="coverIllustrationBeeyond" class="hidden mt-5 max-w-xl mx-auto">
+              <svg viewBox="0 0 600 175" class="w-full h-auto">
+                <path d="M0 162 Q110 132 220 156 Q340 128 470 155 Q540 140 600 154 L600 175 L0 175 Z" fill="#8DB343" />
+                <g transform="translate(225, 82)">
+                  <rect x="0" y="14" width="96" height="72" rx="4" fill="#D5A068" />
+                  <rect x="8" y="26" width="80" height="4" fill="#B57E48" />
+                  <rect x="8" y="46" width="80" height="4" fill="#B57E48" />
+                  <rect x="-6" y="4" width="104" height="12" rx="3" transform="rotate(-7 45 10)" fill="#C68D53" />
+                </g>
+                <g transform="translate(335, 102)">
+                  <rect x="0" y="10" width="76" height="56" rx="4" fill="#D5A068" />
+                  <rect x="-4" y="2" width="84" height="10" rx="3" fill="#C2884E" />
+                  <rect x="8" y="24" width="60" height="4" fill="#B57E48" />
+                </g>
+                <g transform="translate(115, 76)">
+                  <ellipse cx="-14" cy="-18" rx="18" ry="11" transform="rotate(-25 -14 -18)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="10" cy="-20" rx="18" ry="11" transform="rotate(15 10 -20)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="0" cy="8" rx="34" ry="26" fill="#F39C12" />
+                  <path d="M-31 4 Q0 14 31 4" stroke="#6F401C" stroke-width="6" fill="none" />
+                  <path d="M-27 17 Q0 27 27 17" stroke="#6F401C" stroke-width="6" fill="none" />
+                  <circle cx="24" cy="2" r="19" fill="#FAD275" />
+                  <circle cx="20" cy="0" r="2.3" fill="#3E2723" />
+                  <circle cx="30" cy="0" r="2.3" fill="#3E2723" />
+                  <path d="M21 7 Q25 12 29 7" stroke="#3E2723" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                  <path d="M26 28 L48 28 L45 52 L29 52 Z" fill="#6F401C" />
+                  <path d="M26 32 Q37 40 48 32" stroke="#F6CC44" stroke-width="5" fill="none" />
+                </g>
+                <g transform="translate(505, 68)">
+                  <ellipse cx="-10" cy="-16" rx="16" ry="10" transform="rotate(-15 -10 -16)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="14" cy="-14" rx="16" ry="10" transform="rotate(25 14 -14)" fill="#FFFFFF" opacity="0.92" />
+                  <ellipse cx="0" cy="6" rx="27" ry="21" fill="#F39C12" />
+                  <path d="M-24 4 Q0 12 24 4" stroke="#6F401C" stroke-width="5" fill="none" />
+                  <circle cx="-19" cy="2" r="16" fill="#FAD275" />
+                  <path d="M-25 -15 L-19 -10 L-25 -6 Z" fill="#F48FB1" />
+                  <path d="M-13 -15 L-19 -10 L-13 -6 Z" fill="#F48FB1" />
+                  <path d="M-23 5 Q-19 9 -15 5" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <rect x="-32" y="26" width="24" height="22" rx="4" fill="#6F401C" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Student Profile & Per-Student Book / Unit Test Timeline -->
+          <div class="bg-white px-4 sm:px-8 py-4 border-t theme-border space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-stone-900 ring-2 ring-amber-300"></span>
+                <span id="studentDetailsTitle" class="font-display font-bold text-sm sm:text-base text-bee-brown">
+                  Student Info &amp; Book / Unit Test Timeline
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="unsavedIndicatorBadge" class="teacher-only hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">
+                  Unsaved edits
+                </span>
+                <button
+                  id="cardSaveStudentBtn"
+                  type="button"
+                  onclick="explicitSaveCurrentStudent()"
+                  class="teacher-only px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-display font-bold text-xs shadow-2xs transition flex items-center gap-1"
+                >
+                  <span>💾</span>
+                  <span id="cardSaveStudentLabel">Save</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Student Bio Fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label id="studentNameLabel" class="block text-xs font-bold text-stone-600 mb-1">Student Name:</label>
+                <input
+                  id="studentNameInput"
+                  type="text"
+                  placeholder="Enter student name..."
+                  oninput="handleStudentMetaChange('studentName', this.value)"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-200 focus:border-amber-400 focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/60"
+                />
+              </div>
+              <div>
+                <label id="ageGroupLabel" class="block text-xs font-bold text-stone-600 mb-1">Age Group:</label>
+                <select
+                  id="studentAgeInput"
+                  onchange="handleStudentMetaChange('studentAge', this.value)"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-200 focus:border-amber-400 focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/60"
+                >
+                  <option value="1–2y (Bee-little)">1–2 years (Bee-little)</option>
+                  <option value="3–4y (Bee-ginner)">3–4 years (Bee-ginner)</option>
+                  <option value="5y (Bee-yond)">5 years (Bee-yond)</option>
+                </select>
+              </div>
+              <div>
+                <label id="classNameLabel" class="block text-xs font-bold text-stone-600 mb-1">Class:</label>
+                <input
+                  id="classNameInput"
+                  type="text"
+                  placeholder="e.g., Bee-ginner A1"
+                  oninput="handleStudentMetaChange('className', this.value)"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-200 focus:border-amber-400 focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/60"
+                />
+              </div>
+              <div>
+                <label id="testDateLabel" class="block text-xs font-bold text-stone-600 mb-1">Test Date:</label>
+                <input
+                  id="assessmentDateInput"
+                  type="date"
+                  onchange="handleTestMetaChange('date', this.value)"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-200 focus:border-amber-400 focus:outline-none text-sm font-semibold text-stone-800 bg-stone-50/60"
+                />
+              </div>
+            </div>
+
+            <!-- Per-Student Book & Unit Test Timeline -->
+            <div class="rounded-2xl border theme-border bg-stone-50/60 p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">📚</span>
+                  <span id="timelineHeadingText" class="font-display font-bold text-sm sm:text-base text-bee-brown">
+                    Book &amp; Unit Assessment History
+                  </span>
+                  <span id="testCountBadge" class="px-2 py-0.5 rounded-full bg-white border theme-border text-xs font-bold text-stone-700">
+                    1 test
+                  </span>
+                </div>
+
+                <div class="teacher-only flex flex-wrap items-center gap-1.5">
+                  <select
+                    id="newTestBookSelect"
+                    aria-label="Book"
+                    class="px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-bold text-stone-700 focus:border-bee-orange focus:outline-none"
+                  >
+                    <option value="Book 1">Book 1</option>
+                    <option value="Book 2" selected>Book 2</option>
+                    <option value="Book 3">Book 3</option>
+                    <option value="Book 4">Book 4</option>
+                  </select>
+                  <select
+                    id="newTestUnitSelect"
+                    aria-label="Unit"
+                    class="px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-bold text-stone-700 focus:border-bee-orange focus:outline-none"
+                  >
+                    <option value="Unit 1">Unit 1</option>
+                    <option value="Unit 2">Unit 2</option>
+                    <option value="Unit 3" selected>Unit 3</option>
+                    <option value="Unit 4">Unit 4</option>
+                    <option value="Unit 5">Unit 5</option>
+                    <option value="Unit 6">Unit 6</option>
+                    <option value="Review">Review</option>
+                  </select>
+                  <button
+                    id="addTestBtn"
+                    type="button"
+                    onclick="addBookUnitTest()"
+                    class="px-3 py-1.5 rounded-xl bg-bee-orange hover:bg-amber-600 text-white font-display font-bold text-xs shadow-2xs transition flex items-center gap-1"
+                  >
+                    <span>➕</span>
+                    <span id="addTestBtnLabel">+ Add Test (Book / Unit)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Horizontal / Grid Book & Unit Test Cards for Active Student -->
+              <div id="bookUnitTimelineList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+              <!-- Editable Book & Unit Selector for Active Test -->
+              <div class="pt-2 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-stone-600">Current Test:</span>
+                  <select
+                    id="activeTestBookInput"
+                    onchange="handleTestMetaChange('book', this.value)"
+                    class="px-2.5 py-1 rounded-lg border border-stone-200 bg-white font-bold text-stone-800"
+                  >
+                    <option value="Book 1">Book 1</option>
+                    <option value="Book 2">Book 2</option>
+                    <option value="Book 3">Book 3</option>
+                    <option value="Book 4">Book 4</option>
+                  </select>
+                  <select
+                    id="activeTestUnitInput"
+                    onchange="handleTestMetaChange('unit', this.value)"
+                    class="px-2.5 py-1 rounded-lg border border-stone-200 bg-white font-bold text-stone-800"
+                  >
+                    <option value="Unit 1">Unit 1</option>
+                    <option value="Unit 2">Unit 2</option>
+                    <option value="Unit 3">Unit 3</option>
+                    <option value="Unit 4">Unit 4</option>
+                    <option value="Unit 5">Unit 5</option>
+                    <option value="Unit 6">Unit 6</option>
+                    <option value="Review">Review</option>
+                  </select>
+                </div>
+
+                <button
+                  id="deleteActiveTestBtn"
+                  type="button"
+                  onclick="deleteCurrentBookUnitTest()"
+                  class="teacher-only px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-[11px] transition"
+                >
+                  🗑️ Delete this test
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: SPEAKING RUBRIC & SCORE SHEET (COLLAPSIBLE)
+         ========================================================= -->
+    <section class="rounded-3xl overflow-hidden shadow-md border-2 theme-border bg-white">
+      <!-- Top Speaking Header Band -->
+      <div class="theme-header-band relative flex items-center justify-between pl-4 sm:pl-6 pr-0 py-3 border-b theme-border">
+        <button
+          id="speakingCollapseBtn"
+          type="button"
+          onclick="toggleSection('speaking')"
+          class="flex items-center gap-3 text-left cursor-pointer focus:outline-none"
+        >
+          <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0">
+            <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-xs">
+              <ellipse cx="22" cy="40" rx="14" ry="9" transform="rotate(-20 22 40)" fill="#FFFFFF" opacity="0.92" />
+              <ellipse cx="58" cy="40" rx="14" ry="9" transform="rotate(20 58 40)" fill="#FFFFFF" opacity="0.92" />
+              <ellipse cx="40" cy="52" rx="18" ry="18" fill="#F59E0B" />
+              <path d="M24 49 Q40 55 56 49" stroke="#6F401C" stroke-width="4" fill="none" />
+              <path d="M26 59 Q40 65 54 59" stroke="#6F401C" stroke-width="4" fill="none" />
+              <circle cx="40" cy="28" r="19" fill="#F59E0B" />
+              <circle cx="40" cy="29" r="14" fill="#FDE68A" />
+              <path d="M32 10 Q28 4 24 6" stroke="#EA8614" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M48 10 Q52 4 56 6" stroke="#EA8614" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M32 25 Q35 22 38 25" stroke="#3E2723" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <path d="M42 25 Q45 22 48 25" stroke="#3E2723" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <path d="M36 31 Q40 35 44 31" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round" />
+              <rect x="37" y="46" width="6" height="16" rx="2" fill="#374151" />
+              <circle cx="40" cy="43" r="6.5" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="speaking-outline-title font-display font-bold text-3xl sm:text-4xl tracking-wide leading-none">
+                Speaking
+              </span>
+              <span id="speakingActiveTestChip" class="px-2.5 py-0.5 rounded-full bg-white border theme-border text-xs font-display font-bold text-bee-brown shadow-2xs">
+                Book 2 · Unit 1
+              </span>
+              <svg class="chevron-icon w-5 h-5 text-bee-brown ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+            <span id="speakingSubHeaderText" class="text-xs font-bold text-stone-600 block mt-1">
+              Preschool English Speaking Assessment
+            </span>
+          </div>
+        </button>
+
+        <!-- BIBOKIDS Curved Corner Badge -->
+        <div class="theme-accent-pill rounded-bl-[32px] pl-5 sm:pl-7 pr-4 sm:pr-6 py-2.5 sm:py-3 flex items-center gap-2 shadow-2xs">
+          <span class="font-display font-extrabold text-base sm:text-xl text-white tracking-wider drop-shadow-2xs">
+            BIBOKIDS
+          </span>
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white flex items-center justify-center font-display font-bold text-sm sm:text-base theme-primary-text shadow-2xs">
+            ★
+          </span>
+        </div>
+      </div>
+
+      <!-- Collapsible Speaking Body -->
+      <div id="speakingCollapseBody" class="collapse-body">
+        <div class="collapse-inner">
+          <div class="p-4 sm:p-7 space-y-5" style="background-color: var(--page-bg);">
+            <!-- Assessed by Line + Score Summary -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 flex-1">
+                <span class="w-4 h-4 rounded-full bg-stone-900 ring-4 ring-amber-300/80 shrink-0"></span>
+                <label id="assessedByLabel" for="assessedByInput" class="font-display font-bold text-base sm:text-lg text-stone-900 shrink-0">
+                  Assessed by:
+                </label>
+                <input
+                  id="assessedByInput"
+                  type="text"
+                  placeholder="Enter teacher name..."
+                  oninput="handleTestMetaChange('assessedBy', this.value)"
+                  class="w-full max-w-xs bg-transparent border-b-2 border-stone-900 px-2 py-0.5 font-semibold text-sm sm:text-base text-stone-900 focus:outline-none focus:border-amber-600"
+                />
+              </div>
+
+              <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-2xl border theme-border shadow-2xs self-start sm:self-auto">
+                <span class="text-xs font-bold text-stone-500">Total:</span>
+                <span id="totalScoreDisplay" class="font-display font-bold text-base sm:text-lg theme-badge-text">
+                  0 / 36
+                </span>
+                <span id="totalRatingBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-stone-100 text-stone-600">
+                  Not graded
+                </span>
+              </div>
+            </div>
+
+            <!-- 4-Criteria Rubric Table (Parts 1 - 2 - 3) -->
+            <div class="rounded-2xl overflow-hidden border-[2.5px] theme-border bg-white shadow-sm">
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse min-w-[620px]">
+                  <thead>
+                    <tr>
+                      <th
+                        id="colPartHeader"
+                        rowspan="2"
+                        class="w-40 sm:w-48 p-3 text-center font-display font-bold text-base sm:text-lg theme-table-head border-r border-b theme-border"
+                      >
+                        Part
+                      </th>
+                      <th
+                        id="colGradeHeader"
+                        colspan="4"
+                        class="p-2.5 text-center font-display font-bold text-base sm:text-lg theme-table-head border-b theme-border"
+                      >
+                        Grade
+                      </th>
+                    </tr>
+                    <tr>
+                      <th id="colWordUsageHeader" class="p-2.5 text-center font-display font-bold text-xs sm:text-sm theme-table-sub border-r border-b theme-border leading-tight">
+                        Word<br />Usage
+                      </th>
+                      <th id="colSentenceOrgHeader" class="p-2.5 text-center font-display font-bold text-xs sm:text-sm theme-table-sub border-r border-b theme-border leading-tight">
+                        Sentence<br />Organization
+                      </th>
+                      <th id="colFluencyHeader" class="p-2.5 text-center font-display font-bold text-xs sm:text-sm theme-table-sub border-r border-b theme-border leading-tight">
+                        Fluency
+                      </th>
+                      <th id="colAttitudeHeader" class="p-2.5 text-center font-display font-bold text-xs sm:text-sm theme-table-sub border-b theme-border leading-tight">
+                        Attitude
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="rubricTableBody" class="divide-y divide-stone-200/80"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Legend + Criteria Guide Toggle -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+              <button
+                type="button"
+                onclick="toggleSection('guide')"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-900 transition self-start"
+              >
+                <span>💡</span>
+                <span id="rubricGuideTitleText" class="underline decoration-dotted">1–2–3 Scoring Criteria Guide</span>
+              </button>
+              <p id="rubricLegendText" class="font-display font-bold text-xs sm:text-sm text-stone-900 sm:text-right">
+                *Excellent – 3, Good – 2, Need improvement – 1
+              </p>
+            </div>
+
+            <!-- Collapsible Age-Specific Rubric Guide -->
+            <div id="guideCollapseBody" class="collapse-body is-collapsed">
+              <div class="collapse-inner">
+                <div id="ageRubricGuideBox" class="bg-white/95 rounded-2xl p-4 border theme-border text-xs sm:text-sm space-y-2 shadow-2xs"></div>
+              </div>
+            </div>
+
+            <!-- Speaking Video Link Section (Inline Preview + Parent Share) -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 theme-border shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-2xl theme-header-band border theme-border flex items-center justify-center text-base">
+                    🎬
+                  </span>
+                  <div>
+                    <h3 id="videoBoxTitleText" class="font-display font-bold text-sm sm:text-base text-stone-900 leading-tight">
+                      Speaking Test Video Link
+                    </h3>
+                    <p id="videoBoxHintText" class="text-[11px] text-stone-500">
+                      Paste YouTube, Google Drive, or MP4 link for parents
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    id="toggleVideoEmbedBtn"
+                    type="button"
+                    onclick="toggleVideoEmbed()"
+                    class="hidden px-3 py-1.5 rounded-xl theme-accent-pill text-white font-display font-bold text-xs shadow-2xs transition"
+                  >
+                    ▶ Watch Inline
+                  </button>
+                  <a
+                    id="openVideoExternalBtn"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs transition"
+                  >
+                    ↗ Open Link
+                  </a>
+                  <button
+                    id="copyVideoOnlyBtn"
+                    type="button"
+                    onclick="copyVideoLinkOnly()"
+                    class="hidden px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-xs transition"
+                  >
+                    Copy Link
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="videoLinkInput"
+                  type="url"
+                  placeholder="https://drive.google.com/file/d/... or https://youtu.be/..."
+                  oninput="handleVideoLinkChange(this.value)"
+                  class="flex-1 px-3.5 py-2.5 rounded-2xl border-2 border-stone-200 focus:border-amber-400 focus:outline-none text-xs sm:text-sm font-medium text-stone-800 bg-stone-50/70"
+                />
+                <button
+                  id="clearVideoBtn"
+                  type="button"
+                  onclick="clearVideoLink()"
+                  class="teacher-only hidden px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition shrink-0"
+                >
+                  Clear Link
+                </button>
+              </div>
+
+              <p id="videoStatusHint" class="text-[11px] font-medium text-stone-500"></p>
+
+              <!-- Embedded Video Player Container -->
+              <div id="videoEmbedContainer" class="hidden pt-1">
+                <div class="rounded-2xl overflow-hidden border theme-border bg-stone-900 aspect-video w-full shadow-inner">
+                  <iframe
+                    id="videoEmbedIframe"
+                    class="w-full h-full hidden"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen
+                    title="Student Speaking Video"
+                  ></iframe>
+                  <video
+                    id="videoEmbedNative"
+                    class="w-full h-full hidden"
+                    controls
+                    playsinline
+                  ></video>
+                </div>
+              </div>
+            </div>
+
+            <!-- Teacher's Comments Cloud Card -->
+            <div class="comment-cloud bg-white p-4 sm:p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label id="commentsTitleLabel" for="teacherCommentsInput" class="font-display font-bold text-base sm:text-lg text-stone-900">
+                  Teacher's Comments:
+                </label>
+
+                <button
+                  type="button"
+                  onclick="insertSuggestedComment()"
+                  class="teacher-only px-3 py-1 rounded-xl theme-header-band hover:brightness-95 text-stone-800 font-bold text-xs transition flex items-center gap-1"
+                >
+                  <span>✨</span>
+                  <span id="quickFillCommentLabel">Auto-suggest comment from scores</span>
+                </button>
+              </div>
+
+              <textarea
+                id="teacherCommentsInput"
+                rows="4"
+                placeholder="Write encouraging comments on pronunciation, vocabulary, confidence, and classroom attitude..."
+                oninput="handleTestMetaChange('comments', this.value)"
+                class="w-full rounded-2xl bg-stone-50/70 border border-stone-200/80 p-3.5 text-sm sm:text-base text-stone-800 leading-relaxed focus:outline-none focus:border-amber-400 resize-y"
+              ></textarea>
+
+              <!-- Bottom Action Row (Admin Only) -->
+              <div class="teacher-only flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+                <button
+                  type="button"
+                  onclick="requestResetCurrentTest()"
+                  class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition"
+                >
+                  ↺ <span id="clearAllBtnLabel">Clear Current Test</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="explicitSaveCurrentStudent()"
+                  class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5"
+                >
+                  <span>💾</span>
+                  <span id="footerSaveStudentLabel">Save Student</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Toast Feedback -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 bg-stone-900 text-white px-4 py-2.5 rounded-2xl shadow-lg font-semibold text-xs sm:text-sm flex items-center gap-2"
+  >
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Saved!</span>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border-2 border-amber-200 space-y-4">
+      <h4 id="resetModalTitle" class="font-display font-bold text-lg text-stone-900">
+        Clear scores for this test?
+      </h4>
+      <p id="resetModalDesc" class="text-sm text-stone-600">
+        This will clear the 1–2–3 grades, video link, and teacher comments for the currently selected Book &amp; Unit test.
+      </p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button
+          id="resetCancelBtn"
+          type="button"
+          onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm"
+        >
+          Cancel
+        </button>
         <button
           id="resetConfirmBtn"
           type="button"
@@ -307,12 +1463,9 @@
         searchPlaceholder: 'Search student name...',
         allLevels: 'All Classes',
         studentDetailsTitle: 'Student Info & Book / Unit Test Timeline',
-        studentDetailsHint: 'Select a Book & Unit test below or add a new test',
         timelineHeading: 'Book & Unit Assessment History',
         addTestBtn: '+ Add Test (Book / Unit)',
-        bookLabel: 'Book',
-        unitLabel: 'Unit',
-        testDateLabel: 'Test Date',
+        testDateLabel: 'Test Date:',
         assessedByLabel: 'Assessed by:',
         studentNameLabel: 'Student Name:',
         ageGroupLabel: 'Age Group:',
@@ -368,11 +1521,9 @@
         searchPlaceholder: 'Tìm tên học sinh...',
         allLevels: 'Tất cả lớp',
         studentDetailsTitle: 'Thông tin Bé & Lộ trình Bài kiểm tra Book / Unit',
-        studentDetailsHint: 'Chọn bài kiểm tra Book & Unit bên dưới hoặc thêm bài mới',
-        timelineHeading: 'Danh sách Bài kiểm tra theo Book',
-        addTestBtn: '+ Thêm bài kiểm tra (Book)',
-        bookLabel: 'Sách (Book)',
-        testDateLabel: 'Ngày kiểm tra',
+        timelineHeading: 'Danh sách Bài kiểm tra theo Book & Unit',
+        addTestBtn: '+ Thêm bài kiểm tra (Book / Unit)',
+        testDateLabel: 'Ngày kiểm tra:',
         assessedByLabel: 'Giáo viên đánh giá:',
         studentNameLabel: 'Họ tên bé:',
         ageGroupLabel: 'Độ tuổi:',
@@ -433,7 +1584,634 @@
         return null;
       }
     }
-<!-- ... existing code ... -->
+
+    function getAdminCredentials() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CREDS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.username && parsed.password) return parsed;
+        }
+      } catch (e) {}
+      return { username: 'admin', password: 'bibokids2026' };
+    }
+
+    /* Level Definitions for Preschool Age Groups */
+    const LEVEL_CONFIGS = {
+      beelittle: {
+        name: 'Bee-little',
+        themeClass: 'theme-beelittle',
+        defaultAge: '1–2y (Bee-little)',
+        defaultClass: 'Bee-little',
+        ageTag: {
+          en: 'Early Preschool Ages 1–2',
+          vi: 'Lớp Mầm non 1–2 tuổi',
+        },
+        parts: [
+          {
+            id: 'p1',
+            num: '1',
+            title: { en: 'Greeting & Pointing', vi: 'Chào hỏi & Nhận biết' },
+            hint: { en: 'Wave hello, smile, point to objects', vi: 'Vẫy tay chào, chỉ đồ vật quen thuộc' },
+          },
+          {
+            id: 'p2',
+            num: '2',
+            title: { en: 'Sound & Word Echo', vi: 'Bắt chước âm & từ đơn' },
+            hint: { en: 'Repeat single words & animal sounds', vi: 'Nhắc lại từ đơn, tiếng kêu con vật' },
+          },
+          {
+            id: 'p3',
+            num: '3',
+            title: { en: 'Song & Clapping', vi: 'Hát & Vỗ tay theo nhịp' },
+            hint: { en: 'Clap, dance & respond with joy', vi: 'Vỗ tay, nhún nhảy vui vẻ cùng cô' },
+          },
+        ],
+        guide: {
+          en: [
+            { title: 'Word Usage', desc: '3 = Recognizes & repeats 4+ familiar words/sounds; 2 = Repeats 2–3 words with prompts; 1 = Listens and points with gestures.' },
+            { title: 'Sentence Organization', desc: '3 = Combines 2 words (e.g., "Bye bye", "Red ball"); 2 = Uses single words clearly; 1 = Communicates via sounds/actions.' },
+            { title: 'Fluency', desc: '3 = Responds promptly to name & chants; 2 = Responds after 1–2 gentle prompts; 1 = Needs close teacher encouragement.' },
+            { title: 'Attitude', desc: '3 = Cheerful, waves, claps & engages happily; 2 = Calm, observes & joins slowly; 1 = Shy, needs extra comfort.' },
+          ],
+          vi: [
+            { title: 'Word Usage (Dùng từ)', desc: '3 = Nhận biết & nhắc lại 4+ từ đơn/âm thanh quen thuộc; 2 = Nhắc lại 2–3 từ khi cô gợi ý; 1 = Nghe hiểu và chỉ tay.' },
+            { title: 'Sentence Organization (Ghép từ)', desc: '3 = Ghép được 2 từ đơn giản ("Bye bye", "Red ball"); 2 = Nói từ đơn rõ ràng; 1 = Giao tiếp bằng âm thanh/cử chỉ.' },
+            { title: 'Fluency (Phản xạ)', desc: '3 = Phản xạ nhanh khi gọi tên & nhịp bài hát; 2 = Phản xạ sau 1–2 lần nhắc nhẹ; 1 = Cần cô dắt tay hỗ trợ.' },
+            { title: 'Attitude (Thái độ)', desc: '3 = Vui tươi, vỗ tay, hào hứng tương tác; 2 = Ngoan, quan sát và hòa nhập dần; 1 = Còn bỡ ngỡ, cần vỗ về.' },
+          ],
+        },
+        comments: {
+          en: {
+            high: 'Little one is super cheerful and responsive! Recognizes familiar words quickly and enjoys clapping and singing along with the teacher.',
+            mid: 'Child is gentle and cooperative, able to repeat single English words with teacher prompts. Keep listening to English songs at home!',
+            low: 'Child is getting used to the classroom environment and follows simple gestures. More playful songs and picture flashcards will help build confidence.',
+          },
+          vi: {
+            high: 'Bé rất vui tươi và dạn dĩ! Bé nhận biết từ vựng quen thuộc nhanh, biết vẫy tay chào và vỗ tay hát theo cô rất đáng yêu.',
+            mid: 'Bé ngoan và hợp tác tốt, nhắc lại được các từ đơn tiếng Anh khi cô gợi ý. Ba mẹ cho bé nghe thêm nhạc tiếng Anh vui nhộn ở nhà nhé!',
+            low: 'Bé đang làm quen với môi trường lớp học và hiểu cử chỉ hướng dẫn của cô. Cô sẽ khuyến khích thêm qua trò chơi và bài hát nhịp điệu.',
+          },
+        },
+      },
+      beeginner: {
+        name: 'Bee-ginner',
+        themeClass: '',
+        defaultAge: '3–4y (Bee-ginner)',
+        defaultClass: 'Bee-ginner',
+        ageTag: {
+          en: 'Preschool Ages 3–4',
+          vi: 'Lớp Mầm non 3–4 tuổi',
+        },
+        parts: [
+          {
+            id: 'p1',
+            num: '1',
+            title: { en: 'Topic Vocabulary', vi: 'Từ vựng chủ đề' },
+            hint: { en: 'Colors, animals, toys & greetings', vi: 'Màu sắc, con vật, đồ chơi & chào hỏi' },
+          },
+          {
+            id: 'p2',
+            num: '2',
+            title: { en: '2–3 Word Phrases', vi: 'Mẫu câu 2–3 từ' },
+            hint: { en: '"It’s a cat", "I like apples"', vi: 'Phản xạ mẫu câu ngắn theo tranh' },
+          },
+          {
+            id: 'p3',
+            num: '3',
+            title: { en: 'TPR & Chant Action', vi: 'Hát & Vận động TPR' },
+            hint: { en: 'Follow actions & sing along', vi: 'Làm theo khẩu lệnh & hát theo nhịp' },
+          },
+        ],
+        guide: {
+          en: [
+            { title: 'Word Usage', desc: '3 = Uses topic vocabulary accurately with clear pronunciation; 2 = Recalls core words with visual cues; 1 = Needs teacher modeling.' },
+            { title: 'Sentence Organization', desc: '3 = Speaks in 2–4 word phrases ("It’s a blue car"); 2 = Uses 1–2 word answers; 1 = Repeats words after teacher.' },
+            { title: 'Fluency', desc: '3 = Answers naturally with playful rhythm; 2 = Occasional pauses while thinking; 1 = Hesitant, needs frequent prompts.' },
+            { title: 'Attitude', desc: '3 = Confident, joyful, active in TPR games; 2 = Polite and attentive; 1 = Shy, needs warm encouragement.' },
+          ],
+          vi: [
+            { title: 'Word Usage (Dùng từ)', desc: '3 = Nhớ và phát âm rõ từ vựng chủ đề; 2 = Nhớ từ cơ bản khi xem tranh gợi ý; 1 = Cần cô làm mẫu.' },
+            { title: 'Sentence Organization (Mẫu câu)', desc: '3 = Nói cụm 2–4 từ ("It’s a blue car"); 2 = Trả lời 1–2 từ; 1 = Nhắc lại theo cô.' },
+            { title: 'Fluency (Độ trôi chảy)', desc: '3 = Phản xạ tự nhiên, nhịp nhàng; 2 = Đôi lúc ngập ngừng suy nghĩ; 1 = Còn rụt rè, cần gợi ý.' },
+            { title: 'Attitude (Thái độ)', desc: '3 = Tự tin, hào hứng tham gia trò chơi vận động; 2 = Ngoan, chú ý lắng nghe; 1 = Còn nhút nhát.' },
+          ],
+        },
+        comments: {
+          en: {
+            high: 'Wonderful speaking performance! Confidently names topic vocabulary, uses short English phrases clearly, and joins TPR activities enthusiastically.',
+            mid: 'Good progress! Remembers core vocabulary and responds well with visual cues. Practicing short 2–3 word phrases at home will boost fluency.',
+            low: 'Attentive in class and starting to repeat English words. Gentle encouragement and picture games will help build speaking confidence.',
+          },
+          vi: {
+            high: 'Bé thể hiện phần nói rất tốt! Bé tự tin gọi tên từ vựng chủ đề, nói mẫu câu ngắn rõ ràng và tham gia hoạt động TPR hào hứng.',
+            mid: 'Bé có tiến bộ tốt, nhớ từ vựng cơ bản và phản xạ tốt khi có tranh gợi ý. Luyện thêm mẫu câu 2–3 từ ở nhà sẽ giúp bé trôi chảy hơn.',
+            low: 'Bé chú ý nghe giảng và bắt đầu nhắc lại từ tiếng Anh. Cô sẽ khích lệ thêm qua trò chơi hình ảnh để bé mạnh dạn hơn.',
+          },
+        },
+      },
+      beeyond: {
+        name: 'Bee-yond',
+        themeClass: 'theme-beeyond',
+        defaultAge: '5y (Bee-yond)',
+        defaultClass: 'Bee-yond',
+        ageTag: {
+          en: 'Kindergarten Age 5',
+          vi: 'Lớp Lá 5 tuổi',
+        },
+        parts: [
+          {
+            id: 'p1',
+            num: '1',
+            title: { en: 'Self-Intro & Project Words', vi: 'Giới thiệu & Từ vựng dự án' },
+            hint: { en: 'Name, age, feelings & project terms', vi: 'Tên, tuổi, cảm xúc & từ vựng mở rộng' },
+          },
+          {
+            id: 'p2',
+            num: '2',
+            title: { en: 'Full Sentences & Q&A', vi: 'Đặt câu hoàn chỉnh & Hỏi–Đáp' },
+            hint: { en: 'Answer What/Where/How many Qs', vi: 'Trả lời câu hỏi ngữ cảnh đầy đủ chủ–vị' },
+          },
+          {
+            id: 'p3',
+            num: '3',
+            title: { en: 'Show & Tell Story', vi: 'Mô tả tranh & Kể chuyện ngắn' },
+            hint: { en: 'Describe picture & mini presentation', vi: 'Thuyết trình mini 2–3 câu liên kết' },
+          },
+        ],
+        guide: {
+          en: [
+            { title: 'Word Usage', desc: '3 = Uses rich project vocabulary & accurate phonics; 2 = Uses core vocabulary well; 1 = Needs word hints from teacher.' },
+            { title: 'Sentence Organization', desc: '3 = Forms complete sentences ("I can see three yellow bees"); 2 = Uses simple subject-verb phrases; 1 = Speaks in single words.' },
+            { title: 'Fluency', desc: '3 = Speaks smoothly with clear intonation; 2 = Self-corrects with minor pauses; 1 = Needs step-by-step prompting.' },
+            { title: 'Attitude', desc: '3 = Expressive, maintains eye contact, loves Show & Tell; 2 = Cooperative & focused; 1 = Shy during presentation.' },
+          ],
+          vi: [
+            { title: 'Word Usage (Dùng từ)', desc: '3 = Vận dụng tốt từ vựng dự án & phát âm chuẩn âm cuối; 2 = Dùng đúng từ trọng tâm; 1 = Cần gợi ý từ.' },
+            { title: 'Sentence Organization (Đặt câu)', desc: '3 = Nói câu hoàn chỉnh ("I can see three yellow bees"); 2 = Nói cụm chủ–vị đơn giản; 1 = Nói từ rời.' },
+            { title: 'Fluency (Độ trôi chảy)', desc: '3 = Nói mạch lạc, ngữ điệu tự nhiên; 2 = Ngập ngừng nhẹ khi nối ý; 1 = Cần gợi mở từng bước.' },
+            { title: 'Attitude (Thái độ)', desc: '3 = Tự tin giao tiếp ánh mắt, hào hứng thuyết trình; 2 = Hợp tác, tập trung; 1 = Còn ngại khi đứng nói.' },
+          ],
+        },
+        comments: {
+          en: {
+            high: 'Outstanding 5-year-old speaker! Forms complete English sentences confidently, uses rich project vocabulary, and presents ideas clearly with great eye contact.',
+            mid: 'Strong effort! Answers Q&A prompts well and uses core vocabulary accurately. Encouraging full-sentence answers at home will take fluency even higher.',
+            low: 'Understands teacher questions and tries to express ideas. Practicing simple Show & Tell sentences will build confidence for upcoming projects.',
+          },
+          vi: {
+            high: 'Bé 5 tuổi thể hiện rất xuất sắc! Bé đặt câu tiếng Anh hoàn chỉnh tự tin, vận dụng từ vựng dự án phong phú và thuyết trình mạch lạc.',
+            mid: 'Bé cố gắng rất tốt! Trả lời câu hỏi hỏi–đáp đúng ý và dùng từ vựng chính xác. Khuyến khích bé trả lời trọn câu ở nhà sẽ giúp bé bứt phá hơn.',
+            low: 'Bé hiểu câu hỏi của cô và cố gắng diễn đạt ý. Luyện thêm mẫu câu Show & Tell ngắn sẽ giúp bé tự tin hơn trong các dự án tới.',
+          },
+        },
+      },
+    };
+
+    const CRITERIA_KEYS = ['wordUsage', 'sentenceOrg', 'fluency', 'attitude'];
+
+    /* URL Params & Session Auth State */
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialModeParam = urlParams.get('mode');
+    const initialLevelParam = urlParams.get('level');
+    const initialLangParam = urlParams.get('lang');
+    const initialStudentParam = urlParams.get('student');
+    const initialAdminParam = urlParams.get('admin');
+
+    function getOrCreateRosterId() {
+      const fromUrl = urlParams.get('roster');
+      if (fromUrl) {
+        try {
+          localStorage.setItem('bibokids_active_roster_id', fromUrl);
+        } catch (e) {}
+        return fromUrl;
+      }
+      try {
+        const saved = localStorage.getItem('bibokids_active_roster_id');
+        if (saved) return saved;
+      } catch (e) {}
+      const generated = 'bibo-' + Math.random().toString(36).slice(2, 8);
+      try {
+        localStorage.setItem('bibokids_active_roster_id', generated);
+      } catch (e) {}
+      return generated;
+    }
+
+    function createEmptyScores() {
+      return {
+        p1: { wordUsage: 0, sentenceOrg: 0, fluency: 0, attitude: 0 },
+        p2: { wordUsage: 0, sentenceOrg: 0, fluency: 0, attitude: 0 },
+        p3: { wordUsage: 0, sentenceOrg: 0, fluency: 0, attitude: 0 },
+      };
+    }
+
+    function createBookUnitTestRecord(book = 'Book 2', unit = 'Unit 1', dateOverride = null) {
+      const today = dateOverride || new Date().toISOString().slice(0, 10);
+      return {
+        id: 'test-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 5),
+        book,
+        unit,
+        date: today,
+        assessedBy: '',
+        comments: '',
+        videoLink: '',
+        scores: createEmptyScores(),
+      };
+    }
+
+    function createStudentRecord(levelKey, index = 1, customName = '') {
+      const cfg = LEVEL_CONFIGS[levelKey];
+      const firstTest = createBookUnitTestRecord('Book 2', 'Unit 1');
+      return {
+        id: 'stu-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+        studentName: customName || `Student #${index}`,
+        studentAge: cfg.defaultAge,
+        className: cfg.defaultClass,
+        activeTestId: firstTest.id,
+        tests: [firstTest],
+      };
+    }
+
+    function buildDefaultRoster() {
+      const levels = {};
+      Object.keys(LEVEL_CONFIGS).forEach((lvl) => {
+        const s1 = createStudentRecord(lvl, 1, lvl === 'beeginner' ? 'Mia Nguyen' : '');
+        if (lvl === 'beeginner') {
+          s1.tests[0].scores = {
+            p1: { wordUsage: 3, sentenceOrg: 3, fluency: 3, attitude: 3 },
+            p2: { wordUsage: 3, sentenceOrg: 2, fluency: 3, attitude: 3 },
+            p3: { wordUsage: 3, sentenceOrg: 3, fluency: 3, attitude: 3 },
+          };
+          s1.tests[0].assessedBy = 'Ms. Hannah';
+          s1.tests[0].comments = 'Mia speaks clearly with joyful energy and remembers all Unit 1 animals and colors!';
+          const t2 = createBookUnitTestRecord('Book 2', 'Unit 2');
+          t2.scores = {
+            p1: { wordUsage: 3, sentenceOrg: 3, fluency: 3, attitude: 3 },
+            p2: { wordUsage: 3, sentenceOrg: 3, fluency: 3, attitude: 3 },
+            p3: { wordUsage: 3, sentenceOrg: 3, fluency: 3, attitude: 3 },
+          };
+          t2.assessedBy = 'Ms. Hannah';
+          t2.comments = 'Great improvement in 3-word phrases during Unit 2 role-play!';
+          s1.tests.push(t2);
+          s1.activeTestId = t2.id;
+        }
+        levels[lvl] = {
+          activeStudentId: s1.id,
+          students: [s1],
+        };
+      });
+      return { levels };
+    }
+
+    const appState = {
+      lang: initialLangParam === 'vi' ? 'vi' : 'en',
+      activeLevel: LEVEL_CONFIGS[initialLevelParam] ? initialLevelParam : 'beeginner',
+      rosterId: getOrCreateRosterId(),
+      isAdminAuthenticated: (() => {
+        if (initialModeParam === 'parent') return false;
+        try {
+          return sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'authenticated';
+        } catch (e) {
+          return false;
+        }
+      })(),
+      isParentPreviewOverride: false,
+      get isParentMode() {
+        return !this.isAdminAuthenticated || this.isParentPreviewOverride;
+      },
+      hasUnsavedChanges: false,
+      videoEmbedVisible: false,
+      sectionsCollapsed: {
+        roster: false,
+        cover: false,
+        speaking: false,
+        guide: true,
+      },
+      roster: buildDefaultRoster(),
+    };
+
+    function t(key) {
+      return (UI_STRINGS[appState.lang] && UI_STRINGS[appState.lang][key]) || UI_STRINGS.en[key] || key;
+    }
+
+    function getLevelBucket(levelKey = appState.activeLevel) {
+      if (!appState.roster.levels[levelKey]) {
+        const s1 = createStudentRecord(levelKey, 1);
+        appState.roster.levels[levelKey] = { activeStudentId: s1.id, students: [s1] };
+      }
+      return appState.roster.levels[levelKey];
+    }
+
+    function getCurrentStudent() {
+      const bucket = getLevelBucket();
+      let stu = bucket.students.find((s) => s.id === bucket.activeStudentId);
+      if (!stu && bucket.students.length > 0) {
+        stu = bucket.students[0];
+        bucket.activeStudentId = stu.id;
+      }
+      if (!stu) {
+        stu = createStudentRecord(appState.activeLevel, 1);
+        bucket.students.push(stu);
+        bucket.activeStudentId = stu.id;
+      }
+      if (!Array.isArray(stu.tests) || stu.tests.length === 0) {
+        const defTest = createBookUnitTestRecord('Book 2', 'Unit 1');
+        stu.tests = [defTest];
+        stu.activeTestId = defTest.id;
+      }
+      return stu;
+    }
+
+    function getCurrentTest() {
+      const stu = getCurrentStudent();
+      let test = stu.tests.find((item) => item.id === stu.activeTestId);
+      if (!test) {
+        test = stu.tests[stu.tests.length - 1];
+        stu.activeTestId = test.id;
+      }
+      if (!test.scores) test.scores = createEmptyScores();
+      return test;
+    }
+
+    function computeTestScore(test) {
+      let total = 0;
+      let count = 0;
+      ['p1', 'p2', 'p3'].forEach((pid) => {
+        CRITERIA_KEYS.forEach((ck) => {
+          const val = Number((test.scores && test.scores[pid] && test.scores[pid][ck]) || 0);
+          if (val > 0) {
+            total += val;
+            count++;
+          }
+        });
+      });
+      return { total, count, max: 36 };
+    }
+
+    /* Firebase Firestore Cloud Sync (with Graceful Offline / LocalStorage Fallback) */
+    let db = null;
+    let cloudSyncReady = false;
+    let isApplyingRemoteSnapshot = false;
+    let cloudSaveTimer = null;
+
+    function updateSyncBadge(statusKey, colorClass) {
+      const dot = document.getElementById('cloudSyncDot');
+      const txt = document.getElementById('cloudSyncText');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${colorClass}`;
+      if (txt) txt.textContent = t(statusKey);
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateSyncBadge('localSaved', 'bg-emerald-500');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const fbApp = initializeApp(firebaseConfig);
+        const auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) {
+          updateSyncBadge('localSaved', 'bg-emerald-500');
+          return;
+        }
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bibokids-speaking-app';
+        const rosterDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'bibokids_rosters', appState.rosterId);
+        cloudSyncReady = true;
+
+        onSnapshot(
+          rosterDocRef,
+          (snap) => {
+            if (!snap.exists()) {
+              if (!appState.isParentMode) {
+                pushRosterToCloud();
+              }
+              updateSyncBadge('cloudSynced', 'bg-emerald-500');
+              return;
+            }
+            const data = snap.data();
+            if (data && data.payloadJson) {
+              try {
+                const remoteLevels = JSON.parse(data.payloadJson);
+                isApplyingRemoteSnapshot = true;
+                hydrateRosterLevels(remoteLevels);
+                applyLevelUI();
+                isApplyingRemoteSnapshot = false;
+                updateSyncBadge('cloudSynced', 'bg-emerald-500');
+              } catch (e) {
+                isApplyingRemoteSnapshot = false;
+              }
+            }
+          },
+          (err) => {
+            console.warn('Firestore snapshot warning:', err);
+            updateSyncBadge('localSaved', 'bg-amber-400');
+          }
+        );
+      } catch (err) {
+        console.warn('Running in local storage mode:', err);
+        updateSyncBadge('localSaved', 'bg-emerald-500');
+      }
+    }
+
+    function pushRosterToCloud() {
+      if (!cloudSyncReady || !db || isApplyingRemoteSnapshot) return;
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(async () => {
+        try {
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'bibokids-speaking-app';
+          const rosterDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'bibokids_rosters', appState.rosterId);
+          await setDoc(
+            rosterDocRef,
+            {
+              rosterId: appState.rosterId,
+              updatedAt: new Date().toISOString(),
+              payloadJson: JSON.stringify(appState.roster.levels),
+            },
+            { merge: true }
+          );
+          updateSyncBadge('cloudSynced', 'bg-emerald-500');
+        } catch (err) {
+          updateSyncBadge('localSaved', 'bg-amber-400');
+        }
+      }, 400);
+    }
+
+    function hydrateRosterLevels(levelsObj) {
+      if (!levelsObj || typeof levelsObj !== 'object') return;
+      Object.keys(LEVEL_CONFIGS).forEach((lvl) => {
+        const incoming = levelsObj[lvl];
+        if (incoming && Array.isArray(incoming.students) && incoming.students.length > 0) {
+          appState.roster.levels[lvl] = {
+            activeStudentId: incoming.activeStudentId || incoming.students[0].id,
+            students: incoming.students.map((stu, idx) => {
+              const tests =
+                Array.isArray(stu.tests) && stu.tests.length > 0
+                  ? stu.tests.map((tst) => ({
+                      id: tst.id || 'test-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+                      book: tst.book || 'Book 2',
+                      unit: tst.unit || 'Unit 1',
+                      date: tst.date || new Date().toISOString().slice(0, 10),
+                      assessedBy: tst.assessedBy || '',
+                      comments: tst.comments || '',
+                      videoLink: tst.videoLink || '',
+                      scores: {
+                        p1: { wordUsage: 0, sentenceOrg: 0, fluency: 0, attitude: 0, ...(tst.scores?.p1 || {}) },
+                        p2: { wordUsage: 0, sentenceOrg: 0, fluency: 0, attitude: 0, ...(tst.scores?.p2 || {}) },
+                        p3: { wordUsage: 0, sentenceOrg: 0, fluency: 0, attitude: 0, ...(tst.scores?.p3 || {}) },
+                      },
+                    }))
+                  : [createBookUnitTestRecord('Book 2', 'Unit 1')];
+              return {
+                id: stu.id || 'stu-' + idx,
+                studentName: stu.studentName || `Student #${idx + 1}`,
+                studentAge: stu.studentAge || LEVEL_CONFIGS[lvl].defaultAge,
+                className: stu.className || LEVEL_CONFIGS[lvl].defaultClass,
+                activeTestId: stu.activeTestId || tests[0].id,
+                tests,
+              };
+            }),
+          };
+        }
+      });
+    }
+
+    function syncUrlQueryParams() {
+      try {
+        if (window.location.protocol === 'blob:' || window.location.protocol === 'data:') {
+          return;
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.set('roster', appState.rosterId);
+        url.searchParams.set('level', appState.activeLevel);
+        url.searchParams.set('lang', appState.lang);
+        if (appState.isParentMode) {
+          url.searchParams.set('mode', 'parent');
+        } else {
+          url.searchParams.delete('mode');
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {}
+    }
+
+    /* Save State to LocalStorage & Cloud */
+    function saveState() {
+      try {
+        localStorage.setItem('bibokids_active_roster_id', appState.rosterId);
+        localStorage.setItem(
+          STORAGE_KEY_PREFIX + appState.rosterId,
+          JSON.stringify({
+            lang: appState.lang,
+            activeLevel: appState.activeLevel,
+            sectionsCollapsed: appState.sectionsCollapsed,
+            roster: appState.roster,
+          })
+        );
+      } catch (err) {
+        console.warn('Could not save state locally:', err);
+      }
+      if (!appState.isParentMode) {
+        pushRosterToCloud();
+      }
+    }
+
+    function markUnsavedChanges() {
+      if (appState.isParentMode) return;
+      appState.hasUnsavedChanges = true;
+      updateUnsavedBadgeUI();
+    }
+
+    function updateUnsavedBadgeUI() {
+      const badge = document.getElementById('unsavedIndicatorBadge');
+      if (!badge) return;
+      if (appState.hasUnsavedChanges && !appState.isParentMode) {
+        badge.textContent = t('unsavedChanges');
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /* Explicit Per-Student Save Action */
+    function explicitSaveCurrentStudent() {
+      if (appState.isParentMode) return;
+      const stu = getCurrentStudent();
+      const test = getCurrentTest();
+      saveState();
+      appState.hasUnsavedChanges = false;
+      updateUnsavedBadgeUI();
+      renderStudentRoster();
+      renderBookUnitTimeline();
+      showToast(
+        appState.lang === 'vi'
+          ? `💾 Đã lưu hồ sơ & điểm ${test.book} ${test.unit} của bé ${stu.studentName}!`
+          : `💾 Saved ${stu.studentName} (${test.book} · ${test.unit})!`
+      );
+    }
+
+    /* Load Saved State from URL Hash (#data=...) or LocalStorage */
+    function loadLocalState() {
+      try {
+        const hashLevels = decodeRosterFromHash();
+        if (hashLevels) {
+          hydrateRosterLevels(hashLevels);
+        }
+
+        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + appState.rosterId);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.lang && (parsed.lang === 'en' || parsed.lang === 'vi') && !initialLangParam) {
+          appState.lang = parsed.lang;
+        }
+        if (parsed.activeLevel && LEVEL_CONFIGS[parsed.activeLevel] && !initialLevelParam) {
+          appState.activeLevel = parsed.activeLevel;
+        }
+        if (parsed.sectionsCollapsed) {
+          appState.sectionsCollapsed = {
+            ...appState.sectionsCollapsed,
+            ...parsed.sectionsCollapsed,
+          };
+        }
+        if (!hashLevels && parsed.roster && parsed.roster.levels) {
+          hydrateRosterLevels(parsed.roster.levels);
+        }
+      } catch (err) {
+        console.warn('Could not load saved assessment state:', err);
+      }
+    }
+
+    /* Language Switcher (English Default <-> Vietnamese) */
+    function switchLanguage(newLang) {
+      if (newLang !== 'en' && newLang !== 'vi') return;
+      appState.lang = newLang;
+      syncUrlQueryParams();
+      saveState();
+      applyLanguageUI();
+      applyLevelUI();
+    }
+
+    function applyLanguageUI() {
+      const btnEn = document.getElementById('btnLangEn');
+      const btnVi = document.getElementById('btnLangVi');
+      if (btnEn && btnVi) {
+        if (appState.lang === 'en') {
+          btnEn.className = 'px-2.5 py-1 rounded-xl font-display font-bold text-xs transition-all bg-bee-brown text-white shadow-2xs';
+          btnVi.className = 'px-2.5 py-1 rounded-xl font-display font-bold text-xs transition-all text-stone-600 hover:text-stone-900';
+        } else {
+          btnVi.className = 'px-2.5 py-1 rounded-xl font-display font-bold text-xs transition-all bg-bee-brown text-white shadow-2xs';
+          btnEn.className = 'px-2.5 py-1 rounded-xl font-display font-bold text-xs transition-all text-stone-600 hover:text-stone-900';
+        }
+      }
+
       // Parent Banner & Admin Auth Labels
       const pBadge = document.getElementById('parentBannerBadge');
       const pText = document.getElementById('parentBannerText');
@@ -466,38 +2244,700 @@
       if (submitBtn) submitBtn.textContent = t('adminLoginSubmit');
 
       // Level Tab Age Badges
-<!-- ... existing code ... -->
-    /* Load Saved State from URL Hash (#data=...) or LocalStorage */
-    function loadLocalState() {
-      try {
-        const hashLevels = decodeRosterFromHash();
-        if (hashLevels) {
-          hydrateRosterLevels(hashLevels);
-        }
+      const ageLittle = document.getElementById('tabAgeBeelittle');
+      const ageGinner = document.getElementById('tabAgeBeeginner');
+      const ageYond = document.getElementById('tabAgeBeeyond');
+      if (ageLittle) ageLittle.textContent = appState.lang === 'vi' ? '(1–2 tuổi)' : '(1–2y)';
+      if (ageGinner) ageGinner.textContent = appState.lang === 'vi' ? '(3–4 tuổi)' : '(3–4y)';
+      if (ageYond) ageYond.textContent = appState.lang === 'vi' ? '(5 tuổi)' : '(5y)';
 
-        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + appState.rosterId);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.lang && (parsed.lang === 'en' || parsed.lang === 'vi') && !initialLangParam) {
-          appState.lang = parsed.lang;
-        }
-        if (parsed.activeLevel && LEVEL_CONFIGS[parsed.activeLevel] && !initialLevelParam) {
-          appState.activeLevel = parsed.activeLevel;
-        }
-        if (parsed.sectionsCollapsed) {
-          appState.sectionsCollapsed = {
-            ...appState.sectionsCollapsed,
-            ...parsed.sectionsCollapsed,
-          };
-        }
-        if (!hashLevels && parsed.roster && parsed.roster.levels) {
-          hydrateRosterLevels(parsed.roster.levels);
-        }
-      } catch (err) {
-        console.warn('Could not load saved assessment state:', err);
+      // Top Action Labels
+      const setTxt = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t(key);
+      };
+      setTxt('topSaveStudentLabel', 'saveStudent');
+      setTxt('cardSaveStudentLabel', 'savedSuccess');
+      const cardSaveLbl = document.getElementById('cardSaveStudentLabel');
+      if (cardSaveLbl) cardSaveLbl.textContent = appState.lang === 'vi' ? 'Lưu' : 'Save';
+      setTxt('footerSaveStudentLabel', 'saveStudent');
+      setTxt('parentPreviewLabel', 'parentPreview');
+      setTxt('shareParentLabel', 'shareParent');
+      setTxt('copyReportLabel', 'copyReport');
+      setTxt('printLabel', 'printBtn');
+
+      // Roster & Student Section Labels
+      setTxt('rosterTitleText', 'rosterTitle');
+      setTxt('rosterSubText', 'rosterSub');
+      setTxt('addStudentLabel', 'addStudent');
+      setTxt('duplicateStudentLabel', 'duplicateStudent');
+      setTxt('deleteStudentLabel', 'deleteStudent');
+      const searchIn = document.getElementById('studentSearchInput');
+      if (searchIn) searchIn.placeholder = t('searchPlaceholder');
+
+      setTxt('studentDetailsTitle', 'studentDetailsTitle');
+      setTxt('timelineHeadingText', 'timelineHeading');
+      setTxt('addTestBtnLabel', 'addTestBtn');
+      setTxt('studentNameLabel', 'studentNameLabel');
+      setTxt('ageGroupLabel', 'ageGroupLabel');
+      setTxt('classNameLabel', 'classNameLabel');
+      setTxt('testDateLabel', 'testDateLabel');
+
+      // Speaking Header & Rubric Labels
+      setTxt('speakingSubHeaderText', 'speakingSubtitle');
+      setTxt('assessedByLabel', 'assessedByLabel');
+      setTxt('colPartHeader', 'colPart');
+      setTxt('colGradeHeader', 'colGrade');
+      setTxt('rubricGuideTitleText', 'rubricGuideTitle');
+      setTxt('rubricLegendText', 'rubricLegend');
+      setTxt('videoBoxTitleText', 'videoBoxTitle');
+      setTxt('videoBoxHintText', 'videoBoxHint');
+      setTxt('commentsTitleLabel', 'commentsTitle');
+      setTxt('quickFillCommentLabel', 'quickFillComment');
+      setTxt('clearAllBtnLabel', 'clearAllBtn');
+      updateUnsavedBadgeUI();
+    }
+
+    /* Switch Active Level (Bee-little / Bee-ginner / Bee-yond) */
+    function switchLevel(levelKey) {
+      if (!LEVEL_CONFIGS[levelKey]) return;
+      appState.activeLevel = levelKey;
+      appState.videoEmbedVisible = false;
+      syncUrlQueryParams();
+      saveState();
+      applyLevelUI();
+    }
+
+    function applyLevelUI() {
+      const cfg = LEVEL_CONFIGS[appState.activeLevel];
+      const stu = getCurrentStudent();
+      const test = getCurrentTest();
+
+      document.body.classList.remove('theme-beelittle', 'theme-beeyond');
+      if (cfg.themeClass) {
+        document.body.classList.add(cfg.themeClass);
+      }
+
+      const btnLittle = document.getElementById('btnLevelBeelittle');
+      const btnGinner = document.getElementById('btnLevelBeeginner');
+      const btnYond = document.getElementById('btnLevelBeeyond');
+      const inactiveCls = 'px-2.5 sm:px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1 text-stone-600 hover:text-stone-900';
+
+      btnLittle.className =
+        appState.activeLevel === 'beelittle'
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1 bg-pink-500 text-white shadow-xs'
+          : inactiveCls;
+      btnGinner.className =
+        appState.activeLevel === 'beeginner'
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1 bg-amber-400 text-stone-900 shadow-xs'
+          : inactiveCls;
+      btnYond.className =
+        appState.activeLevel === 'beeyond'
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1 bg-lime-500 text-white shadow-xs'
+          : inactiveCls;
+
+      // Update Cover Labels & Illustrations
+      document.getElementById('coverLevelBadge').textContent = cfg.name;
+      document.getElementById('coverLevelName').textContent = cfg.name;
+      document.getElementById('coverAgeTag').textContent = cfg.ageTag[appState.lang];
+
+      document.getElementById('coverIllustrationBeelittle').classList.toggle('hidden', appState.activeLevel !== 'beelittle');
+      document.getElementById('coverIllustrationBeeginner').classList.toggle('hidden', appState.activeLevel !== 'beeginner');
+      document.getElementById('coverIllustrationBeeyond').classList.toggle('hidden', appState.activeLevel !== 'beeyond');
+
+      // Populate Student & Active Test Fields
+      document.getElementById('studentNameInput').value = stu.studentName || '';
+      document.getElementById('studentAgeInput').value = stu.studentAge || cfg.defaultAge;
+      document.getElementById('classNameInput').value = stu.className || cfg.defaultClass;
+      document.getElementById('assessmentDateInput').value = test.date || '';
+      document.getElementById('assessedByInput').value = test.assessedBy || '';
+      document.getElementById('teacherCommentsInput').value = test.comments || '';
+      document.getElementById('videoLinkInput').value = test.videoLink || '';
+
+      document.getElementById('activeTestBookInput').value = test.book || 'Book 2';
+      document.getElementById('activeTestUnitInput').value = test.unit || 'Unit 1';
+      document.getElementById('speakingActiveTestChip').textContent = `${test.book || 'Book 2'} · ${test.unit || 'Unit 1'}`;
+
+      const delTestBtn = document.getElementById('deleteActiveTestBtn');
+      if (delTestBtn) {
+        delTestBtn.classList.toggle('hidden', stu.tests.length <= 1);
+      }
+
+      refreshClassFilterOptions();
+      renderStudentRoster();
+      renderBookUnitTimeline();
+      renderRubricRows();
+      renderAgeGuide();
+      updateTotalScore();
+      updateVideoUI(test.videoLink || '');
+      applyCollapsedStates();
+    }
+
+    /* Student Roster CRUD */
+    function refreshClassFilterOptions() {
+      const filterEl = document.getElementById('classGroupFilter');
+      if (!filterEl) return;
+      const bucket = getLevelBucket();
+      const prev = filterEl.value || 'ALL';
+      const classes = Array.from(new Set(bucket.students.map((s) => (s.className || '').trim()).filter(Boolean)));
+      filterEl.innerHTML =
+        `<option value="ALL">${t('allLevels')}</option>` +
+        classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      filterEl.value = classes.includes(prev) ? prev : 'ALL';
+    }
+
+    function renderStudentRoster() {
+      const bucket = getLevelBucket();
+      const listEl = document.getElementById('studentRosterList');
+      const countBadge = document.getElementById('rosterCountBadge');
+      const activePill = document.getElementById('activeStudentPill');
+      if (!listEl) return;
+
+      const searchTerm = (document.getElementById('studentSearchInput')?.value || '').trim().toLowerCase();
+      const classFilter = document.getElementById('classGroupFilter')?.value || 'ALL';
+
+      const filtered = bucket.students.filter((stu) => {
+        const matchesName = !searchTerm || (stu.studentName || '').toLowerCase().includes(searchTerm);
+        const matchesClass = classFilter === 'ALL' || (stu.className || '').trim() === classFilter;
+        return matchesName && matchesClass;
+      });
+
+      const activeStu = getCurrentStudent();
+      if (countBadge) {
+        countBadge.textContent =
+          appState.lang === 'vi' ? `${bucket.students.length} học sinh` : `${bucket.students.length} student${bucket.students.length > 1 ? 's' : ''}`;
+      }
+      if (activePill) {
+        activePill.textContent = `${activeStu.studentName} (${activeStu.tests.length})`;
+      }
+
+      const delBtn = document.getElementById('deleteStudentBtn');
+      if (delBtn) {
+        delBtn.disabled = bucket.students.length <= 1;
+        delBtn.classList.toggle('opacity-40', bucket.students.length <= 1);
+      }
+
+      listEl.innerHTML = filtered
+        .map((stu, idx) => {
+          const isSelected = stu.id === bucket.activeStudentId;
+          const activeTest = stu.tests.find((tItem) => tItem.id === stu.activeTestId) || stu.tests[stu.tests.length - 1];
+          const { total, max } = computeTestScore(activeTest);
+          const testBadges = stu.tests
+            .slice(-3)
+            .map((tItem) => `${tItem.book} ${tItem.unit}`)
+            .join(' · ');
+
+          return `
+            <button
+              type="button"
+              onclick="selectStudent('${stu.id}')"
+              class="p-3 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2 ${
+                isSelected
+                  ? 'theme-border theme-header-band shadow-xs'
+                  : 'border-stone-200/90 bg-white hover:border-amber-300'
+              }"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full bg-white border theme-border text-[11px] font-display font-bold flex items-center justify-center shrink-0">
+                    ${idx + 1}
+                  </span>
+                  <span class="font-display font-bold text-sm text-stone-900 truncate">
+                    ${escapeHtml(stu.studentName || 'Unnamed')}
+                  </span>
+                </div>
+                <span class="text-[11px] font-semibold text-stone-500 block truncate mt-0.5">
+                  ${escapeHtml(stu.className || '')} · ${escapeHtml(testBadges)}
+                </span>
+              </div>
+              <div class="shrink-0 text-right">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-display font-bold ${
+                  total > 0 ? 'bg-white theme-badge-text border theme-border' : 'bg-stone-100 text-stone-500'
+                }">
+                  ${total}/${max}
+                </span>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectStudent(studentId) {
+      const bucket = getLevelBucket();
+      if (!bucket.students.some((s) => s.id === studentId)) return;
+      bucket.activeStudentId = studentId;
+      appState.videoEmbedVisible = false;
+      appState.hasUnsavedChanges = false;
+      updateUnsavedBadgeUI();
+      saveState();
+      applyLevelUI();
+    }
+
+    function addNewStudent() {
+      if (appState.isParentMode) return;
+      const bucket = getLevelBucket();
+      const nextIndex = bucket.students.length + 1;
+      const newStu = createStudentRecord(appState.activeLevel, nextIndex);
+      bucket.students.push(newStu);
+      bucket.activeStudentId = newStu.id;
+      appState.videoEmbedVisible = false;
+      saveState();
+      applyLevelUI();
+      showToast(appState.lang === 'vi' ? `➕ Đã thêm ${newStu.studentName}` : `➕ Added ${newStu.studentName}`);
+    }
+
+    function duplicateCurrentStudent() {
+      if (appState.isParentMode) return;
+      const bucket = getLevelBucket();
+      const curr = getCurrentStudent();
+      const copy = JSON.parse(JSON.stringify(curr));
+      copy.id = 'stu-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+      copy.studentName = `${curr.studentName} (Copy)`;
+      bucket.students.push(copy);
+      bucket.activeStudentId = copy.id;
+      saveState();
+      applyLevelUI();
+      showToast(appState.lang === 'vi' ? '📄 Đã nhân bản hồ sơ học sinh' : '📄 Student profile duplicated');
+    }
+
+    function deleteCurrentStudent() {
+      if (appState.isParentMode) return;
+      const bucket = getLevelBucket();
+      if (bucket.students.length <= 1) return;
+      const curr = getCurrentStudent();
+      bucket.students = bucket.students.filter((s) => s.id !== curr.id);
+      bucket.activeStudentId = bucket.students[0].id;
+      saveState();
+      applyLevelUI();
+      showToast(appState.lang === 'vi' ? '🗑️ Đã xóa học sinh khỏi lớp' : '🗑️ Student removed from roster');
+    }
+
+    function handleStudentMetaChange(field, value) {
+      if (appState.isParentMode) return;
+      const stu = getCurrentStudent();
+      stu[field] = value;
+      markUnsavedChanges();
+      refreshClassFilterOptions();
+      renderStudentRoster();
+      saveState();
+    }
+
+    /* Per-Student Book & Unit Test Timeline */
+    function renderBookUnitTimeline() {
+      const stu = getCurrentStudent();
+      const listEl = document.getElementById('bookUnitTimelineList');
+      const countEl = document.getElementById('testCountBadge');
+      if (!listEl) return;
+
+      if (countEl) {
+        countEl.textContent =
+          appState.lang === 'vi' ? `${stu.tests.length} bài kiểm tra` : `${stu.tests.length} test${stu.tests.length > 1 ? 's' : ''}`;
+      }
+
+      listEl.innerHTML = stu.tests
+        .map((tst, idx) => {
+          const isActive = tst.id === stu.activeTestId;
+          const { total, max } = computeTestScore(tst);
+          const hasVideo = Boolean((tst.videoLink || '').trim());
+
+          return `
+            <button
+              type="button"
+              onclick="selectBookUnitTest('${tst.id}')"
+              class="p-3 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2 ${
+                isActive
+                  ? 'theme-border bg-white shadow-xs ring-2 ring-amber-200/70'
+                  : 'border-stone-200 bg-white/80 hover:border-amber-300'
+              }"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-lg theme-accent-pill text-white font-display font-bold text-xs">
+                    ${escapeHtml(tst.book)} · ${escapeHtml(tst.unit)}
+                  </span>
+                  ${hasVideo ? '<span title="Video attached" class="text-xs">🎬</span>' : ''}
+                </div>
+                <span class="text-[11px] font-semibold text-stone-500 block mt-1">
+                  #${idx + 1} · ${escapeHtml(tst.date || 'No date')}
+                </span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-display font-bold text-sm ${total > 0 ? 'theme-badge-text' : 'text-stone-400'}">
+                  ${total}/${max}
+                </span>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectBookUnitTest(testId) {
+      const stu = getCurrentStudent();
+      if (!stu.tests.some((tItem) => tItem.id === testId)) return;
+      stu.activeTestId = testId;
+      appState.videoEmbedVisible = false;
+      saveState();
+      applyLevelUI();
+    }
+
+    function addBookUnitTest() {
+      if (appState.isParentMode) return;
+      const stu = getCurrentStudent();
+      const bookVal = document.getElementById('newTestBookSelect')?.value || 'Book 2';
+      const unitVal = document.getElementById('newTestUnitSelect')?.value || 'Unit 3';
+      const newTest = createBookUnitTestRecord(bookVal, unitVal);
+      const prevTest = getCurrentTest();
+      if (prevTest && prevTest.assessedBy) {
+        newTest.assessedBy = prevTest.assessedBy;
+      }
+      stu.tests.push(newTest);
+      stu.activeTestId = newTest.id;
+      appState.videoEmbedVisible = false;
+      saveState();
+      applyLevelUI();
+      showToast(
+        appState.lang === 'vi'
+          ? `📚 Đã thêm bài kiểm tra ${bookVal} · ${unitVal}`
+          : `📚 Added test ${bookVal} · ${unitVal}`
+      );
+    }
+
+    function deleteCurrentBookUnitTest() {
+      if (appState.isParentMode) return;
+      const stu = getCurrentStudent();
+      if (stu.tests.length <= 1) return;
+      const currTest = getCurrentTest();
+      stu.tests = stu.tests.filter((tItem) => tItem.id !== currTest.id);
+      stu.activeTestId = stu.tests[stu.tests.length - 1].id;
+      saveState();
+      applyLevelUI();
+      showToast(appState.lang === 'vi' ? '🗑️ Đã xóa bài kiểm tra' : '🗑️ Test removed');
+    }
+
+    function handleTestMetaChange(field, value) {
+      if (appState.isParentMode) return;
+      const test = getCurrentTest();
+      test[field] = value;
+      markUnsavedChanges();
+      if (field === 'book' || field === 'unit' || field === 'date') {
+        document.getElementById('speakingActiveTestChip').textContent = `${test.book || 'Book 2'} · ${test.unit || 'Unit 1'}`;
+        renderBookUnitTimeline();
+        renderStudentRoster();
+      }
+      saveState();
+    }
+
+    /* Render 1-2-3 Rubric Rows */
+    function renderRubricRows() {
+      const cfg = LEVEL_CONFIGS[appState.activeLevel];
+      const test = getCurrentTest();
+      const tbody = document.getElementById('rubricTableBody');
+      if (!tbody) return;
+
+      tbody.innerHTML = cfg.parts
+        .map((part) => {
+          const partScores = (test.scores && test.scores[part.id]) || {};
+          const cellsHtml = CRITERIA_KEYS.map((cKey) => {
+            const currentVal = Number(partScores[cKey] || 0);
+            const pills = [1, 2, 3]
+              .map((num) => {
+                const isSelected = currentVal === num;
+                let selectedStyle = 'bg-stone-100 text-stone-500 hover:bg-stone-200 border border-stone-200/80';
+                if (isSelected) {
+                  if (num === 3) {
+                    selectedStyle = 'bg-emerald-500 text-white border border-emerald-600 shadow-xs ring-2 ring-emerald-200';
+                  } else if (num === 2) {
+                    selectedStyle = 'bg-amber-400 text-stone-900 border border-amber-500 shadow-xs ring-2 ring-amber-200';
+                  } else {
+                    selectedStyle = 'bg-rose-400 text-white border border-rose-500 shadow-xs ring-2 ring-rose-200';
+                  }
+                }
+                return `
+                  <button
+                    type="button"
+                    aria-label="Score ${num}"
+                    onclick="setScore('${part.id}', '${cKey}', ${num})"
+                    class="score-pill w-8 h-8 sm:w-9 sm:h-9 rounded-full font-display font-bold text-xs sm:text-sm flex items-center justify-center ${selectedStyle}"
+                  >
+                    ${num}
+                  </button>
+                `;
+              })
+              .join('');
+
+            return `
+              <td class="p-2 sm:p-3 border-r last:border-r-0 theme-border text-center align-middle">
+                <div class="inline-flex items-center justify-center gap-1 sm:gap-1.5">
+                  ${pills}
+                </div>
+              </td>
+            `;
+          }).join('');
+
+          return `
+            <tr class="hover:bg-stone-50/70 transition-colors">
+              <td class="p-2.5 sm:p-3.5 border-r theme-border align-middle bg-white">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full theme-accent-pill text-white font-display font-bold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs">
+                    ${part.num}
+                  </span>
+                  <div class="min-w-0">
+                    <span class="font-display font-bold text-xs sm:text-sm text-stone-900 block leading-tight">
+                      ${escapeHtml(part.title[appState.lang])}
+                    </span>
+                    <span class="text-[11px] text-stone-500 block leading-tight mt-0.5">
+                      ${escapeHtml(part.hint[appState.lang])}
+                    </span>
+                  </div>
+                </div>
+              </td>
+              ${cellsHtml}
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function setScore(partId, criterionKey, val) {
+      if (appState.isParentMode) return;
+      const test = getCurrentTest();
+      if (!test.scores[partId]) test.scores[partId] = {};
+      test.scores[partId][criterionKey] = test.scores[partId][criterionKey] === val ? 0 : val;
+      markUnsavedChanges();
+      renderRubricRows();
+      updateTotalScore();
+      renderBookUnitTimeline();
+      renderStudentRoster();
+      saveState();
+    }
+
+    function updateTotalScore() {
+      const test = getCurrentTest();
+      const { total, count, max } = computeTestScore(test);
+      const displayEl = document.getElementById('totalScoreDisplay');
+      const badgeEl = document.getElementById('totalRatingBadge');
+      if (displayEl) displayEl.textContent = `${total} / ${max}`;
+      if (!badgeEl) return;
+
+      if (count === 0) {
+        badgeEl.textContent = appState.lang === 'vi' ? 'Chưa chấm' : 'Not graded';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-stone-100 text-stone-600';
+        return;
+      }
+
+      const avg = total / count;
+      if (avg >= 2.6) {
+        badgeEl.textContent = appState.lang === 'vi' ? 'Xuất sắc (3)' : 'Excellent (3)';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+      } else if (avg >= 1.8) {
+        badgeEl.textContent = appState.lang === 'vi' ? 'Tốt (2)' : 'Good (2)';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+      } else {
+        badgeEl.textContent = appState.lang === 'vi' ? 'Cần cố gắng (1)' : 'Need improvement (1)';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
       }
     }
-<!-- ... existing code ... -->
+
+    function renderAgeGuide() {
+      const cfg = LEVEL_CONFIGS[appState.activeLevel];
+      const box = document.getElementById('ageRubricGuideBox');
+      if (!box) return;
+      const items = cfg.guide[appState.lang] || cfg.guide.en;
+      box.innerHTML = items
+        .map(
+          (item) => `
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 border-b last:border-b-0 border-stone-100 pb-1.5 last:pb-0">
+            <span class="font-display font-bold theme-badge-text shrink-0 sm:w-44">• ${escapeHtml(item.title)}:</span>
+            <span class="text-stone-700">${escapeHtml(item.desc)}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function insertSuggestedComment() {
+      if (appState.isParentMode) return;
+      const cfg = LEVEL_CONFIGS[appState.activeLevel];
+      const test = getCurrentTest();
+      const { total, count } = computeTestScore(test);
+      const bank = cfg.comments[appState.lang] || cfg.comments.en;
+
+      let chosen = bank.mid;
+      if (count > 0) {
+        const avg = total / count;
+        if (avg >= 2.6) chosen = bank.high;
+        else if (avg < 1.8) chosen = bank.low;
+      }
+
+      test.comments = chosen;
+      document.getElementById('teacherCommentsInput').value = chosen;
+      markUnsavedChanges();
+      saveState();
+      showToast(appState.lang === 'vi' ? '✨ Đã chèn gợi ý nhận xét!' : '✨ Suggested comment inserted!');
+    }
+
+    /* Speaking Video Link Parsing & Inline Player */
+    function parseVideoSource(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return { type: 'none' };
+
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return {
+          type: 'iframe',
+          provider: 'YouTube',
+          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`,
+        };
+      }
+
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (driveMatch) {
+        return {
+          type: 'iframe',
+          provider: 'Google Drive',
+          embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
+        };
+      }
+
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+        return {
+          type: 'video',
+          provider: 'Direct Video',
+          embedUrl: url,
+        };
+      }
+
+      return {
+        type: 'external',
+        provider: 'External Link',
+        embedUrl: url,
+      };
+    }
+
+    function handleVideoLinkChange(value) {
+      if (appState.isParentMode) return;
+      const test = getCurrentTest();
+      test.videoLink = value.trim();
+      markUnsavedChanges();
+      updateVideoUI(test.videoLink);
+      renderBookUnitTimeline();
+      saveState();
+    }
+
+    function updateVideoUI(rawUrl) {
+      const parsed = parseVideoSource(rawUrl);
+      const toggleBtn = document.getElementById('toggleVideoEmbedBtn');
+      const openBtn = document.getElementById('openVideoExternalBtn');
+      const copyBtn = document.getElementById('copyVideoOnlyBtn');
+      const clearBtn = document.getElementById('clearVideoBtn');
+      const hintEl = document.getElementById('videoStatusHint');
+      const embedBox = document.getElementById('videoEmbedContainer');
+      const iframeEl = document.getElementById('videoEmbedIframe');
+      const videoEl = document.getElementById('videoEmbedNative');
+
+      if (parsed.type === 'none') {
+        toggleBtn.classList.add('hidden');
+        openBtn.classList.add('hidden');
+        copyBtn.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        embedBox.classList.add('hidden');
+        iframeEl.src = '';
+        videoEl.src = '';
+        hintEl.textContent = '';
+        return;
+      }
+
+      openBtn.href = rawUrl;
+      openBtn.textContent = `↗ ${t('openNewTab')}`;
+      copyBtn.textContent = t('copyLink');
+      openBtn.classList.remove('hidden');
+      copyBtn.classList.remove('hidden');
+      if (!appState.isParentMode) {
+        clearBtn.classList.remove('hidden');
+      }
+
+      const canEmbed = parsed.type === 'iframe' || parsed.type === 'video';
+      toggleBtn.classList.toggle('hidden', !canEmbed);
+      toggleBtn.textContent = appState.videoEmbedVisible ? `▲ ${t('hideVideo')}` : `▶ ${t('watchInline')}`;
+
+      hintEl.textContent =
+        appState.lang === 'vi'
+          ? `✅ Đã gắn link (${parsed.provider}) — Phụ huynh có thể bấm xem trực tiếp.`
+          : `✅ Video attached (${parsed.provider}) — Parents can watch directly from the shared link.`;
+
+      if (canEmbed && appState.videoEmbedVisible) {
+        embedBox.classList.remove('hidden');
+        if (parsed.type === 'iframe') {
+          videoEl.classList.add('hidden');
+          videoEl.src = '';
+          iframeEl.classList.remove('hidden');
+          if (iframeEl.src !== parsed.embedUrl) iframeEl.src = parsed.embedUrl;
+        } else {
+          iframeEl.classList.add('hidden');
+          iframeEl.src = '';
+          videoEl.classList.remove('hidden');
+          if (videoEl.src !== parsed.embedUrl) videoEl.src = parsed.embedUrl;
+        }
+      } else {
+        embedBox.classList.add('hidden');
+        iframeEl.src = '';
+        videoEl.src = '';
+      }
+    }
+
+    function toggleVideoEmbed() {
+      const test = getCurrentTest();
+      if (!test.videoLink) return;
+      appState.videoEmbedVisible = !appState.videoEmbedVisible;
+      updateVideoUI(test.videoLink);
+    }
+
+    function clearVideoLink() {
+      if (appState.isParentMode) return;
+      const test = getCurrentTest();
+      test.videoLink = '';
+      appState.videoEmbedVisible = false;
+      document.getElementById('videoLinkInput').value = '';
+      markUnsavedChanges();
+      updateVideoUI('');
+      renderBookUnitTimeline();
+      saveState();
+    }
+
+    function copyVideoLinkOnly() {
+      const test = getCurrentTest();
+      if (!test.videoLink) return;
+      copyPlainText(
+        test.videoLink,
+        appState.lang === 'vi' ? '🎬 Đã sao chép link video!' : '🎬 Video link copied!'
+      );
+    }
+
+    /* Collapsible Sections */
+    function toggleSection(sectionKey) {
+      appState.sectionsCollapsed[sectionKey] = !appState.sectionsCollapsed[sectionKey];
+      applyCollapsedStates();
+      saveState();
+    }
+
+    function applyCollapsedStates() {
+      const map = [
+        { key: 'roster', bodyId: 'rosterCollapseBody', btnId: 'rosterCollapseBtn' },
+        { key: 'cover', bodyId: 'coverCollapseBody', btnId: 'coverCollapseBtn' },
+        { key: 'speaking', bodyId: 'speakingCollapseBody', btnId: 'speakingCollapseBtn' },
+        { key: 'guide', bodyId: 'guideCollapseBody', btnId: null },
+      ];
+      map.forEach(({ key, bodyId, btnId }) => {
+        const body = document.getElementById(bodyId);
+        const btn = btnId ? document.getElementById(btnId) : null;
+        const collapsed = Boolean(appState.sectionsCollapsed[key]);
+        if (body) body.classList.toggle('is-collapsed', collapsed);
+        if (btn) btn.classList.toggle('is-collapsed-trigger', collapsed);
+      });
+    }
+
     /* Parent Read-Only Mode & Admin Login Controls */
     function applyParentModeUI() {
       const banner = document.getElementById('parentModeBanner');
@@ -681,12 +3121,115 @@
           : '🔗 Parent view-only link copied (opens directly with no login required)!'
       );
     }
-<!-- ... existing code ... -->
-    /* Expose handlers for inline HTML event attributes */
+
+    function copyParentReport() {
+      const cfg = LEVEL_CONFIGS[appState.activeLevel];
+      const stu = getCurrentStudent();
+      const test = getCurrentTest();
+      const { total, max } = computeTestScore(test);
+
+      const lines = [
+        `🐝 PROJECT B · BIBOKIDS — STUDENT PERFORMANCE ASSESSMENT`,
+        `• Level: ${cfg.name} (${cfg.ageTag[appState.lang]})`,
+        `• Student: ${stu.studentName} | Class: ${stu.className}`,
+        `• Assessment: ${test.book} · ${test.unit} (${test.date || 'N/A'})`,
+        `• Assessed by: ${test.assessedBy || 'Teacher'}`,
+        `• Total Speaking Score: ${total}/${max}`,
+        ``,
+        ...cfg.parts.map((p) => {
+          const s = test.scores[p.id] || {};
+          return `Part ${p.num} (${p.title[appState.lang]}): Word ${s.wordUsage || '-'} | Sentence ${s.sentenceOrg || '-'} | Fluency ${s.fluency || '-'} | Attitude ${s.attitude || '-'}`;
+        }),
+        ``,
+        `💬 Teacher's Comments: ${test.comments || '(None)'}`,
+      ];
+
+      if (test.videoLink) {
+        lines.push(`🎬 Speaking Video: ${test.videoLink}`);
+      }
+
+      copyPlainText(
+        lines.join('\n'),
+        appState.lang === 'vi' ? '📋 Đã sao chép báo cáo gửi phụ huynh!' : '📋 Student performance report copied!'
+      );
+    }
+
+    /* Reset Modal */
+    function requestResetCurrentTest() {
+      if (appState.isParentMode) return;
+      const modal = document.getElementById('resetModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmResetAssessment() {
+      if (appState.isParentMode) return;
+      const test = getCurrentTest();
+      test.scores = createEmptyScores();
+      test.comments = '';
+      test.videoLink = '';
+      appState.videoEmbedVisible = false;
+      closeResetModal();
+      saveState();
+      applyLevelUI();
+      showToast(appState.lang === 'vi' ? '↺ Đã xóa điểm bài kiểm tra hiện tại' : '↺ Current test cleared');
+    }
+
+    /* Utilities */
+    function copyPlainText(text, successMsg) {
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = msg;
+      banner.classList.remove('opacity-0');
+      banner.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100');
+        banner.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* Expose handlers for inline HTML attributes */
     Object.assign(window, {
       switchLanguage,
       switchLevel,
-      handleRosterLevelFilterChange,
       openAdminLoginModal,
       closeAdminLoginModal,
       submitAdminLogin,
@@ -696,5 +3239,46 @@
       saveAdminCredentials,
       explicitSaveCurrentStudent,
       markUnsavedChanges,
-      toggleAllSections,
-<!-- ... existing code ... -->
+      toggleSection,
+      toggleParentPreviewMode,
+      copyParentLink,
+      copyParentReport,
+      renderStudentRoster,
+      selectStudent,
+      addNewStudent,
+      duplicateCurrentStudent,
+      deleteCurrentStudent,
+      handleStudentMetaChange,
+      selectBookUnitTest,
+      addBookUnitTest,
+      deleteCurrentBookUnitTest,
+      handleTestMetaChange,
+      setScore,
+      insertSuggestedComment,
+      handleVideoLinkChange,
+      toggleVideoEmbed,
+      clearVideoLink,
+      copyVideoLinkOnly,
+      requestResetCurrentTest,
+      closeResetModal,
+      confirmResetAssessment,
+    });
+
+    /* Bootstrap Application */
+    loadLocalState();
+    if (initialStudentParam) {
+      const b = getLevelBucket(appState.activeLevel);
+      if (b.students.some((s) => s.id === initialStudentParam)) {
+        b.activeStudentId = initialStudentParam;
+      }
+    }
+    applyLanguageUI();
+    applyParentModeUI();
+    applyLevelUI();
+    initCloudSync();
+    if (initialAdminParam === '1' && !appState.isAdminAuthenticated) {
+      openAdminLoginModal();
+    }
+  </script>
+</body>
+</html>
