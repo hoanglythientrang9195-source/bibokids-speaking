@@ -220,32 +220,57 @@
     }
 
     @media print {
-      .no-print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print,
+      header,
+      #parentModeBanner,
+      #toastBanner,
+      #resetModal,
+      #adminLoginModal,
+      #adminSettingsModal {
         display: none !important;
       }
+      html,
       body {
         background: #ffffff !important;
+        height: auto !important;
+        overflow: visible !important;
       }
       main {
         max-width: 100% !important;
+        width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
       }
       .print-hide-section {
         display: none !important;
       }
-      .collapse-body {
-        grid-template-rows: 1fr !important;
+      .collapse-body,
+      .collapse-body.is-collapsed {
+        display: block !important;
+        grid-template-rows: none !important;
         opacity: 1 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .collapse-inner {
+        display: block !important;
+        overflow: visible !important;
+        height: auto !important;
       }
       #speakingAssessmentSection {
+        display: block !important;
         border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
+        overflow: visible !important;
       }
       #speakingCollapseBody > .collapse-inner > div {
         background: #ffffff !important;
-        padding: 0 !important;
+        padding: 4px 0 !important;
       }
       #teacherCommentsInput {
         display: none !important;
@@ -259,7 +284,7 @@
         line-height: 1.65 !important;
         color: #1c1917 !important;
         padding: 12px 14px !important;
-        border: 1.5px solid #e7e5e4 !important;
+        border: 1.5px solid #d6d3d1 !important;
         border-radius: 16px !important;
         background: #ffffff !important;
       }
@@ -446,8 +471,8 @@
         <button
           id="printBtn"
           type="button"
-          onclick="window.print()"
-          class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs sm:text-sm transition"
+          onclick="triggerPrintSheet()"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs sm:text-sm transition"
         >
           <span>🖨️</span>
           <span id="printLabel">Print</span>
@@ -1232,14 +1257,15 @@
               <p id="videoStatusHint" class="text-[11px] font-medium text-stone-500"></p>
 
               <div id="videoEmbedContainer" class="hidden pt-1">
-                <div class="aspect-video w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
+                <div class="aspect-video w-full rounded-2xl overflow-hidden border border-stone-200 bg-black relative">
                   <iframe
                     id="videoEmbedIframe"
-                    class="hidden w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    class="hidden w-full h-full border-0"
+                    referrerpolicy="no-referrer"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                     allowfullscreen
                   ></iframe>
-                  <video id="videoEmbedNative" class="hidden w-full h-full" controls playsinline></video>
+                  <video id="videoEmbedNative" class="hidden w-full h-full" controls playsinline preload="metadata"></video>
                 </div>
               </div>
             </div>
@@ -2884,16 +2910,18 @@
       const url = (rawUrl || '').trim();
       if (!url) return { type: 'none' };
 
-      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       if (ytMatch) {
         return {
           type: 'iframe',
           provider: 'YouTube',
-          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`,
+          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`,
         };
       }
 
-      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      const driveMatch =
+        url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/) ||
+        url.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([A-Za-z0-9_-]+)/);
       if (driveMatch) {
         return {
           type: 'iframe',
@@ -2902,7 +2930,16 @@
         };
       }
 
-      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+      const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch) {
+        return {
+          type: 'iframe',
+          provider: 'Vimeo',
+          embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
+        };
+      }
+
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
         return {
           type: 'video',
           provider: 'Direct Video',
@@ -2910,10 +2947,11 @@
         };
       }
 
+      const normalizedUrl = /^https?:\/\//i.test(url) ? url : `https://${url}`;
       return {
-        type: 'external',
-        provider: 'External Link',
-        embedUrl: url,
+        type: 'iframe',
+        provider: 'Embedded Link',
+        embedUrl: normalizedUrl,
       };
     }
 
@@ -2944,47 +2982,53 @@
         copyBtn.classList.add('hidden');
         clearBtn.classList.add('hidden');
         embedBox.classList.add('hidden');
-        iframeEl.src = '';
-        videoEl.src = '';
+        iframeEl.removeAttribute('src');
+        videoEl.removeAttribute('src');
         hintEl.textContent = '';
         return;
       }
 
-      openBtn.href = rawUrl;
+      const safeHref = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+      openBtn.href = safeHref;
       openBtn.textContent = `↗ ${t('openNewTab')}`;
       copyBtn.textContent = t('copyLink');
+      toggleBtn.classList.remove('hidden');
       openBtn.classList.remove('hidden');
       copyBtn.classList.remove('hidden');
       if (!appState.isParentMode) {
         clearBtn.classList.remove('hidden');
       }
 
-      const canEmbed = parsed.type === 'iframe' || parsed.type === 'video';
-      toggleBtn.classList.toggle('hidden', !canEmbed);
       toggleBtn.textContent = appState.videoEmbedVisible ? `▲ ${t('hideVideo')}` : `▶ ${t('watchInline')}`;
 
       hintEl.textContent =
         appState.lang === 'vi'
-          ? `✅ Đã gắn link (${parsed.provider}) — Phụ huynh có thể bấm xem trực tiếp.`
-          : `✅ Video attached (${parsed.provider}) — Parents can watch directly from the shared link.`;
+          ? `✅ Đã gắn link (${parsed.provider}) — Bấm "${t('watchInline')}" để xem ngay bên dưới (nếu Google Drive báo hạn chế quyền, hãy bật "Bất kỳ ai có đường liên kết").`
+          : `✅ Video attached (${parsed.provider}) — Click "${t('watchInline')}" below (for Google Drive, ensure link sharing is set to "Anyone with the link").`;
 
-      if (canEmbed && appState.videoEmbedVisible) {
+      if (appState.videoEmbedVisible) {
         embedBox.classList.remove('hidden');
         if (parsed.type === 'iframe') {
           videoEl.classList.add('hidden');
-          videoEl.src = '';
+          videoEl.pause();
+          videoEl.removeAttribute('src');
           iframeEl.classList.remove('hidden');
-          if (iframeEl.src !== parsed.embedUrl) iframeEl.src = parsed.embedUrl;
+          if (iframeEl.getAttribute('src') !== parsed.embedUrl) {
+            iframeEl.setAttribute('src', parsed.embedUrl);
+          }
         } else {
           iframeEl.classList.add('hidden');
-          iframeEl.src = '';
+          iframeEl.removeAttribute('src');
           videoEl.classList.remove('hidden');
-          if (videoEl.src !== parsed.embedUrl) videoEl.src = parsed.embedUrl;
+          if (videoEl.getAttribute('src') !== parsed.embedUrl) {
+            videoEl.setAttribute('src', parsed.embedUrl);
+          }
         }
       } else {
         embedBox.classList.add('hidden');
-        iframeEl.src = '';
-        videoEl.src = '';
+        iframeEl.removeAttribute('src');
+        videoEl.pause();
+        videoEl.removeAttribute('src');
       }
     }
 
@@ -3254,11 +3298,60 @@
         appState.lang === 'vi' ? '📋 Đã sao chép báo cáo gửi phụ huynh!' : '📋 Student performance report copied!'
       );
     }
+    function triggerPrintSheet() {
+      const stu = getCurrentStudent();
+      const test = getCurrentTest();
+      const cfg = LEVEL_CONFIGS[appState.activeLevel];
 
-    /* Reset Modal */
+      // Ensure speaking card is expanded and all 3 print blocks have up-to-date values
+      appState.sectionsCollapsed.speaking = false;
+      applyCollapsedStates();
+
+      const largeNameEl = document.getElementById('speakingStudentLargeName');
+      const printTestPillEl = document.getElementById('speakingPrintTestPill');
+      const classPillEl = document.getElementById('speakingStudentClassPill');
+      const agePillEl = document.getElementById('speakingStudentAgePill');
+      const datePillEl = document.getElementById('speakingStudentDatePill');
+      const printCommentEl = document.getElementById('teacherCommentsPrintView');
+
+      if (largeNameEl) largeNameEl.textContent = stu.studentName || 'Student';
+      if (printTestPillEl) printTestPillEl.textContent = `${test.book || 'Book 2'} · ${test.unit || 'Unit 1'}`;
+      if (classPillEl) classPillEl.textContent = stu.className || cfg.defaultClass;
+      if (agePillEl) agePillEl.textContent = stu.studentAge || cfg.defaultAge;
+      if (datePillEl) datePillEl.textContent = test.date || '';
+      if (printCommentEl) {
+        printCommentEl.textContent =
+          (test.comments || '').trim() ||
+          (appState.lang === 'vi' ? '(Chưa có nhận xét)' : '(No comments)');
+      }
+
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    /* Reset Current Test Modal Handlers */
     function requestResetCurrentTest() {
       if (appState.isParentMode) return;
       const modal = document.getElementById('resetModal');
+      const titleEl = document.getElementById('resetModalTitle');
+      const descEl = document.getElementById('resetModalDesc');
+      const cancelBtn = document.getElementById('resetCancelBtn');
+      const confirmBtn = document.getElementById('resetConfirmBtn');
+
+      if (titleEl) {
+        titleEl.textContent =
+          appState.lang === 'vi' ? 'Xóa điểm bài kiểm tra hiện tại?' : 'Clear scores for this test?';
+      }
+      if (descEl) {
+        descEl.textContent =
+          appState.lang === 'vi'
+            ? 'Thao tác này sẽ xóa toàn bộ điểm 1–2–3, link video và nhận xét giáo viên của bài Book & Unit đang chọn.'
+            : 'This will clear the 1–2–3 grades, video link, and teacher comments for the currently selected Book & Unit test.';
+      }
+      if (cancelBtn) cancelBtn.textContent = appState.lang === 'vi' ? 'Hủy' : 'Cancel';
+      if (confirmBtn) confirmBtn.textContent = appState.lang === 'vi' ? 'Xóa điểm' : 'Reset';
+
       if (modal) {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -3281,9 +3374,14 @@
       test.videoLink = '';
       appState.videoEmbedVisible = false;
       closeResetModal();
-      saveState();
+      markUnsavedChanges();
       applyLevelUI();
-      showToast(appState.lang === 'vi' ? '↺ Đã xóa điểm bài kiểm tra hiện tại' : '↺ Current test cleared');
+      saveState();
+      showToast(
+        appState.lang === 'vi'
+          ? '↺ Đã xóa điểm bài kiểm tra hiện tại!'
+          : '↺ Current test scores cleared!'
+      );
     }
 
     /* Utilities */
@@ -3360,9 +3458,23 @@
       toggleVideoEmbed,
       clearVideoLink,
       copyVideoLinkOnly,
+      triggerPrintSheet,
       requestResetCurrentTest,
       closeResetModal,
       confirmResetAssessment,
+    });
+
+    window.addEventListener('beforeprint', () => {
+      const stu = getCurrentStudent();
+      const test = getCurrentTest();
+      const largeNameEl = document.getElementById('speakingStudentLargeName');
+      const printCommentEl = document.getElementById('teacherCommentsPrintView');
+      if (largeNameEl) largeNameEl.textContent = stu.studentName || 'Student';
+      if (printCommentEl) {
+        printCommentEl.textContent =
+          (test.comments || '').trim() ||
+          (appState.lang === 'vi' ? '(Chưa có nhận xét)' : '(No comments)');
+      }
     });
 
     /* Bootstrap Application */
