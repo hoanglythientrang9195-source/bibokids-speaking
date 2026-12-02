@@ -238,12 +238,30 @@
         grid-template-rows: 1fr !important;
         opacity: 1 !important;
       }
-      #teacherCommentsInput {
-        min-height: 280px !important;
-        height: auto !important;
-        overflow: visible !important;
+      #speakingAssessmentSection {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      #speakingCollapseBody > .collapse-inner > div {
         background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #teacherCommentsInput {
+        display: none !important;
+      }
+      #teacherCommentsPrintView {
+        display: block !important;
+        min-height: 270px !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+        color: #1c1917 !important;
+        padding: 12px 14px !important;
         border: 1.5px solid #e7e5e4 !important;
+        border-radius: 16px !important;
+        background: #ffffff !important;
       }
     }
   </style>
@@ -972,7 +990,7 @@
          ========================================================= -->
     <section id="speakingAssessmentSection" class="rounded-3xl overflow-hidden shadow-md border-2 theme-border bg-white">
       <!-- Top Speaking Header Band -->
-      <div class="theme-header-band relative flex items-center justify-between pl-4 sm:pl-6 pr-0 py-3 border-b theme-border">
+      <div class="no-print theme-header-band relative flex items-center justify-between pl-4 sm:pl-6 pr-0 py-3 border-b theme-border">
         <button
           id="speakingCollapseBtn"
           type="button"
@@ -1031,7 +1049,7 @@
       <div id="speakingCollapseBody" class="collapse-body">
         <div class="collapse-inner">
           <div class="p-4 sm:p-7 space-y-5" style="background-color: var(--page-bg);">
-            <!-- Prominent Student Identity Banner (Visible on Screen & Print: Name -> Table -> Comments) -->
+            <!-- 1. STUDENT NAME BANNER (Print Step 1: Tên học sinh) -->
             <div class="bg-white rounded-3xl px-4 sm:px-6 py-3.5 sm:py-4 border-2 theme-border shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="min-w-0">
                 <span id="speakingStudentBannerLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-stone-400 block">
@@ -1042,6 +1060,9 @@
                 </h2>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 sm:justify-end shrink-0">
+                <span id="speakingPrintTestPill" class="px-3 py-1 rounded-full theme-accent-pill font-display font-bold text-xs text-white">
+                  Book 2 · Unit 1
+                </span>
                 <span id="speakingStudentClassPill" class="px-3 py-1 rounded-full theme-header-band border theme-border font-display font-bold text-xs text-bee-brown">
                   Bee-ginner
                 </span>
@@ -1081,7 +1102,7 @@
               </div>
             </div>
 
-            <!-- 4-Criteria Rubric Table (Parts 1 - 2 - 3) -->
+            <!-- 2. 4-CRITERIA RUBRIC SCORE TABLE (Print Step 2: Bảng điểm) -->
             <div class="rounded-2xl overflow-hidden border-[2.5px] theme-border bg-white shadow-sm">
               <div class="overflow-x-auto">
                 <table class="w-full border-collapse min-w-[620px]">
@@ -1210,7 +1231,20 @@
 
               <p id="videoStatusHint" class="text-[11px] font-medium text-stone-500"></p>
 
-            <!-- Teacher's Comments Cloud Card (Expanded 10-12 Lines Height) -->
+              <div id="videoEmbedContainer" class="hidden pt-1">
+                <div class="aspect-video w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
+                  <iframe
+                    id="videoEmbedIframe"
+                    class="hidden w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                  <video id="videoEmbedNative" class="hidden w-full h-full" controls playsinline></video>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. TEACHER'S COMMENTS CLOUD CARD (Print Step 3: Nhận xét của giáo viên) -->
             <div class="comment-cloud bg-white p-4 sm:p-6 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label id="commentsTitleLabel" for="teacherCommentsInput" class="font-display font-bold text-base sm:text-lg text-stone-900">
@@ -1235,28 +1269,11 @@
                 class="w-full min-h-[270px] rounded-2xl bg-stone-50/70 border border-stone-200/80 p-4 text-sm sm:text-base text-stone-800 leading-relaxed focus:outline-none focus:border-amber-400 resize-y"
               ></textarea>
 
+              <!-- Full-height print mirror so all 10-12+ lines print cleanly without clipping -->
+              <div id="teacherCommentsPrintView" class="hidden"></div>
+
               <!-- Bottom Action Row (Admin Only) -->
               <div class="no-print teacher-only flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
-                <button
-                  type="button"
-                  onclick="insertSuggestedComment()"
-                  class="teacher-only px-3 py-1 rounded-xl theme-header-band hover:brightness-95 text-stone-800 font-bold text-xs transition flex items-center gap-1"
-                >
-                  <span>✨</span>
-                  <span id="quickFillCommentLabel">Auto-suggest comment from scores</span>
-                </button>
-              </div>
-
-              <textarea
-                id="teacherCommentsInput"
-                rows="4"
-                placeholder="Write encouraging comments on pronunciation, vocabulary, confidence, and classroom attitude..."
-                oninput="handleTestMetaChange('comments', this.value)"
-                class="w-full rounded-2xl bg-stone-50/70 border border-stone-200/80 p-3.5 text-sm sm:text-base text-stone-800 leading-relaxed focus:outline-none focus:border-amber-400 resize-y"
-              ></textarea>
-
-              <!-- Bottom Action Row (Admin Only) -->
-              <div class="teacher-only flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
                 <button
                   type="button"
                   onclick="requestResetCurrentTest()"
@@ -2406,6 +2423,8 @@
       document.getElementById('assessmentDateInput').value = test.date || '';
       document.getElementById('assessedByInput').value = test.assessedBy || '';
       document.getElementById('teacherCommentsInput').value = test.comments || '';
+      const printCommentEl = document.getElementById('teacherCommentsPrintView');
+      if (printCommentEl) printCommentEl.textContent = test.comments || '';
       document.getElementById('videoLinkInput').value = test.videoLink || '';
 
       document.getElementById('activeTestBookInput').value = test.book || 'Book 2';
@@ -2413,10 +2432,12 @@
       document.getElementById('speakingActiveTestChip').textContent = `${test.book || 'Book 2'} · ${test.unit || 'Unit 1'}`;
 
       const largeNameEl = document.getElementById('speakingStudentLargeName');
+      const printTestPillEl = document.getElementById('speakingPrintTestPill');
       const classPillEl = document.getElementById('speakingStudentClassPill');
       const agePillEl = document.getElementById('speakingStudentAgePill');
       const datePillEl = document.getElementById('speakingStudentDatePill');
       if (largeNameEl) largeNameEl.textContent = stu.studentName || 'Student';
+      if (printTestPillEl) printTestPillEl.textContent = `${test.book || 'Book 2'} · ${test.unit || 'Unit 1'}`;
       if (classPillEl) classPillEl.textContent = stu.className || cfg.defaultClass;
       if (agePillEl) agePillEl.textContent = stu.studentAge || cfg.defaultAge;
       if (datePillEl) datePillEl.textContent = test.date || '';
@@ -2690,8 +2711,15 @@
       const test = getCurrentTest();
       test[field] = value;
       markUnsavedChanges();
+      if (field === 'comments') {
+        const printCommentEl = document.getElementById('teacherCommentsPrintView');
+        if (printCommentEl) printCommentEl.textContent = value || '';
+      }
       if (field === 'book' || field === 'unit' || field === 'date') {
-        document.getElementById('speakingActiveTestChip').textContent = `${test.book || 'Book 2'} · ${test.unit || 'Unit 1'}`;
+        const testChipText = `${test.book || 'Book 2'} · ${test.unit || 'Unit 1'}`;
+        document.getElementById('speakingActiveTestChip').textContent = testChipText;
+        const printTestPillEl = document.getElementById('speakingPrintTestPill');
+        if (printTestPillEl) printTestPillEl.textContent = testChipText;
         const datePillEl = document.getElementById('speakingStudentDatePill');
         if (datePillEl) datePillEl.textContent = test.date || '';
         renderBookUnitTimeline();
@@ -2844,6 +2872,8 @@
 
       test.comments = chosen;
       document.getElementById('teacherCommentsInput').value = chosen;
+      const printCommentEl = document.getElementById('teacherCommentsPrintView');
+      if (printCommentEl) printCommentEl.textContent = chosen;
       markUnsavedChanges();
       saveState();
       showToast(appState.lang === 'vi' ? '✨ Đã chèn gợi ý nhận xét!' : '✨ Suggested comment inserted!');
