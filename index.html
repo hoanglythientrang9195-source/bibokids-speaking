@@ -1967,6 +1967,21 @@
     let isAdminAuthenticated = currentAuthRole === "admin";
     let isReadOnlyMode = currentAuthRole !== "admin";
     let selectedGateRole = "parent";
+    const ADMIN_SESSION_KEY = "bibokids_admin_session_v1";
+
+    function todayIsoString() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getAdminCredentials() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CREDS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
           if (parsed && parsed.username && parsed.password) return parsed;
         }
       } catch (e) {}
@@ -2832,66 +2847,6 @@
     // -------------------------------------------------------------------------
     // 6. ADMIN AUTHENTICATION & READ-ONLY ENFORCEMENT
     // -------------------------------------------------------------------------
-    function openAdminLoginModal() {
-      const errEl = document.getElementById("adminLoginError");
-      if (errEl) errEl.classList.add("hidden");
-      const userIn = document.getElementById("adminUsernameInput");
-      if (userIn && !userIn.value) userIn.value = getAdminCredentials().username;
-      const modal = document.getElementById("adminLoginModal");
-      if (modal) modal.classList.remove("hidden");
-    }
-
-    function closeAdminLoginModal() {
-      const modal = document.getElementById("adminLoginModal");
-      if (modal) modal.classList.add("hidden");
-    }
-
-    function resetDefaultAdminCredentials() {
-      localStorage.removeItem(ADMIN_CREDS_KEY);
-      const userIn = document.getElementById("adminUsernameInput");
-      const passIn = document.getElementById("adminPasswordInput");
-      if (userIn) userIn.value = "admin";
-      if (passIn) passIn.value = "bibokids2026";
-      const errEl = document.getElementById("adminLoginError");
-      if (errEl) errEl.classList.add("hidden");
-      showToast(currentLang === "vi" ? "Đã khôi phục tài khoản mặc định: admin / bibokids2026" : "Restored default login: admin / bibokids2026");
-    }
-
-    function submitAdminLogin(event) {
-      event.preventDefault();
-      const userVal = (document.getElementById("adminUsernameInput")?.value || "").trim();
-      const passVal = (document.getElementById("adminPasswordInput")?.value || "").trim();
-      const creds = getAdminCredentials();
-      const errEl = document.getElementById("adminLoginError");
-
-      const isValidCustom = userVal === creds.username && passVal === creds.password;
-      const isValidMasterDefault = userVal === "admin" && passVal === "bibokids2026";
-
-      if (isValidCustom || isValidMasterDefault) {
-        isAdminAuthenticated = true;
-        isReadOnlyMode = false;
-        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
-        localStorage.setItem(ADMIN_SESSION_KEY, "true");
-        syncUrlQueryParams({ m: null, mode: null });
-        closeAdminLoginModal();
-        updateAuthUI();
-        renderAll();
-        showToast(currentLang === "vi" ? "Đăng nhập Admin thành công!" : "Signed in as Admin!");
-      } else if (errEl) {
-        errEl.classList.remove("hidden");
-      }
-    }
-
-    function logoutAdmin() {
-      isAdminAuthenticated = false;
-      isReadOnlyMode = true;
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      localStorage.removeItem(ADMIN_SESSION_KEY);
-      updateAuthUI();
-      renderAll();
-      showToast(currentLang === "vi" ? "Đã đăng xuất về chế độ Phụ huynh." : "Logged out to Parent view-only mode.");
-    }
-
     function openAdminSettingsModal() {
       if (!isAdminAuthenticated) return;
       const creds = getAdminCredentials();
@@ -3154,6 +3109,9 @@
           </div>
         `
         )
+        .join("");
+    }
+
     function selectStudent(studentId, levelOverride = null) {
       if (levelOverride && LEVEL_CONFIGS[levelOverride]) {
         currentLevel = levelOverride;
