@@ -1961,9 +1961,132 @@
     function copyParentLink() {
       openShareParentModal();
     }
+
+    const STORAGE_KEY_PREFIX = 'bibokids_speaking_roster_v5_';
+    const ADMIN_AUTH_SESSION_KEY = 'bibokids_admin_session_v1';
+    const ADMIN_CREDS_STORAGE_KEY = 'bibokids_admin_creds_v1';
+
+    function getAdminCredentials() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CREDS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.username && parsed.password) {
+            return { username: String(parsed.username), password: String(parsed.password) };
+          }
+        }
       } catch (e) {}
       return { username: 'admin', password: 'bibokids2026' };
     }
+
+    const UI_STRINGS = {
+      en: {
+        parentBannerBadge: '👀 PARENT VIEW-ONLY MODE',
+        parentBannerText: 'Public view-only mode: Parents can view student scores, Book & Unit history, comments & videos without logging in.',
+        exitParentPreview: '← Back to Admin Edit',
+        adminLoginBtn: 'Admin Login',
+        adminLogoutBtn: 'Logout',
+        adminLoginTitle: 'Admin / Teacher Login',
+        adminLoginSub: 'Sign in to edit grades, students & updates',
+        adminUsernameLabel: 'Admin Username',
+        adminPasswordLabel: 'Password',
+        adminLoginError: 'Invalid username or password.',
+        adminDefaultHint: 'Default account: <strong>admin</strong> · Password: <strong>bibokids2026</strong>',
+        adminLoginCancel: 'Cancel',
+        adminLoginSubmit: 'Sign In',
+        saveStudent: 'Save Student',
+        savedSuccess: 'Saved!',
+        unsavedChanges: 'Unsaved edits',
+        parentPreview: 'Parent Preview',
+        shareParent: 'Share Parent Link',
+        copyReport: 'Copy Report',
+        printBtn: 'Print',
+        rosterTitle: 'Class Student Roster',
+        rosterSub: 'Select a student to view their Book & Unit tests',
+        addStudent: '+ Add Student',
+        duplicateStudent: 'Duplicate',
+        deleteStudent: 'Delete',
+        searchPlaceholder: 'Search student name...',
+        allLevels: 'All Classes',
+        studentDetailsTitle: 'Student Info & Book / Unit Test Timeline',
+        timelineHeading: 'Book & Unit Assessment History',
+        addTestBtn: '+ Add Test (Book / Unit)',
+        studentNameLabel: 'Student Name:',
+        ageGroupLabel: 'Age Group:',
+        classNameLabel: 'Class:',
+        testDateLabel: 'Test Date:',
+        speakingSubtitle: 'Preschool English Speaking Assessment',
+        assessedByLabel: 'Assessed by:',
+        colPart: 'Part',
+        colGrade: 'Grade',
+        rubricGuideTitle: '1–2–3 Scoring Criteria Guide',
+        rubricLegend: '*Excellent – 3, Good – 2, Need improvement – 1',
+        videoBoxTitle: 'Speaking Test Video Link',
+        videoBoxHint: 'Paste YouTube, Google Drive, or MP4 link for parents',
+        watchInline: 'Watch Inline',
+        hideVideo: 'Hide Video',
+        openNewTab: 'Open Link',
+        copyLink: 'Copy Link',
+        commentsTitle: "Teacher's Comments:",
+        quickFillComment: 'Auto-suggest comment from scores',
+        clearAllBtn: 'Clear Current Test',
+        localSaved: 'Saved locally',
+        cloudSynced: 'Synced online',
+      },
+      vi: {
+        parentBannerBadge: '👀 CHẾ ĐỘ PHỤ HUYNH (CHỈ XEM)',
+        parentBannerText: 'Truy cập công khai không cần đăng nhập: Phụ huynh xem điểm, nhận xét và video bài nói của bé.',
+        exitParentPreview: '← Quay lại chỉnh sửa Admin',
+        adminLoginBtn: 'Đăng nhập Admin',
+        adminLogoutBtn: 'Đăng xuất',
+        adminLoginTitle: 'Đăng nhập Admin / Giáo viên',
+        adminLoginSub: 'Đăng nhập để chấm điểm, thêm học sinh & cập nhật',
+        adminUsernameLabel: 'Tài khoản Admin',
+        adminPasswordLabel: 'Mật khẩu',
+        adminLoginError: 'Sai tên tài khoản hoặc mật khẩu.',
+        adminDefaultHint: 'Tài khoản mặc định: <strong>admin</strong> · Mật khẩu: <strong>bibokids2026</strong>',
+        adminLoginCancel: 'Hủy',
+        adminLoginSubmit: 'Đăng nhập',
+        saveStudent: 'Lưu học sinh',
+        savedSuccess: 'Đã lưu!',
+        unsavedChanges: 'Chưa lưu',
+        parentPreview: 'Xem thử PH',
+        shareParent: 'Gửi link Phụ huynh',
+        copyReport: 'Copy báo cáo',
+        printBtn: 'In phiếu',
+        rosterTitle: 'Danh sách học sinh lớp',
+        rosterSub: 'Chọn học sinh để xem lộ trình kiểm tra theo Book & Unit',
+        addStudent: '+ Thêm học sinh',
+        duplicateStudent: 'Nhân bản',
+        deleteStudent: 'Xóa',
+        searchPlaceholder: 'Tìm tên học sinh...',
+        allLevels: 'Tất cả lớp',
+        studentDetailsTitle: 'Thông tin bé & Lộ trình kiểm tra Book / Unit',
+        timelineHeading: 'Lịch sử kiểm tra Book & Unit',
+        addTestBtn: '+ Thêm bài (Book / Unit)',
+        studentNameLabel: 'Tên học sinh:',
+        ageGroupLabel: 'Độ tuổi:',
+        classNameLabel: 'Lớp:',
+        testDateLabel: 'Ngày kiểm tra:',
+        speakingSubtitle: 'Đánh giá năng lực nói tiếng Anh mầm non',
+        assessedByLabel: 'Giáo viên đánh giá:',
+        colPart: 'Phần',
+        colGrade: 'Điểm',
+        rubricGuideTitle: 'Hướng dẫn chấm tiêu chí 1–2–3',
+        rubricLegend: '*Excellent – 3, Good – 2, Need improvement – 1',
+        videoBoxTitle: 'Link video bài Speaking của bé',
+        videoBoxHint: 'Dán link YouTube, Google Drive hoặc MP4 cho phụ huynh xem',
+        watchInline: 'Xem trực tiếp',
+        hideVideo: 'Ẩn video',
+        openNewTab: 'Mở link',
+        copyLink: 'Copy link',
+        commentsTitle: 'Nhận xét của giáo viên:',
+        quickFillComment: 'Gợi ý nhận xét theo điểm',
+        clearAllBtn: 'Xóa điểm bài này',
+        localSaved: 'Đã lưu trên máy',
+        cloudSynced: 'Đã đồng bộ',
+      },
+    };
 
     /* Level Definitions for Preschool Age Groups */
     const LEVEL_CONFIGS = {
@@ -2139,16 +2262,16 @@
 
     const CRITERIA_KEYS = ['wordUsage', 'sentenceOrg', 'fluency', 'attitude'];
 
-    /* URL Params & Session Auth State */
+    /* URL Params & Session Auth State (Supports both short ?r=&m=&l=&s= and long params) */
     const urlParams = new URLSearchParams(window.location.search);
-    const initialModeParam = urlParams.get('mode');
-    const initialLevelParam = urlParams.get('level');
+    const initialModeParam = urlParams.get('m') || urlParams.get('mode');
+    const initialLevelParam = urlParams.get('l') || urlParams.get('level');
     const initialLangParam = urlParams.get('lang');
-    const initialStudentParam = urlParams.get('student');
+    const initialStudentParam = urlParams.get('s') || urlParams.get('student');
     const initialAdminParam = urlParams.get('admin');
 
     function getOrCreateRosterId() {
-      const fromUrl = urlParams.get('roster');
+      const fromUrl = urlParams.get('r') || urlParams.get('roster');
       if (fromUrl) {
         try {
           localStorage.setItem('bibokids_active_roster_id', fromUrl);
@@ -2460,13 +2583,17 @@
           return;
         }
         const url = new URL(window.location.href);
-        url.searchParams.set('roster', appState.rosterId);
-        url.searchParams.set('level', appState.activeLevel);
+        url.searchParams.delete('roster');
+        url.searchParams.delete('level');
+        url.searchParams.delete('mode');
+        url.searchParams.delete('student');
+        url.searchParams.set('r', appState.rosterId);
+        url.searchParams.set('l', appState.activeLevel);
         url.searchParams.set('lang', appState.lang);
         if (appState.isParentMode) {
-          url.searchParams.set('mode', 'parent');
+          url.searchParams.set('m', 'parent');
         } else {
-          url.searchParams.delete('mode');
+          url.searchParams.delete('m');
         }
         window.history.replaceState({}, '', url.toString());
       } catch (e) {}
@@ -3519,31 +3646,6 @@
           : appState.lang === 'vi'
           ? '✏️ Đã quay lại Chế độ Admin'
           : '✏️ Returned to Admin Edit Mode'
-      );
-    }
-
-    function copyParentLink() {
-      if (appState.isAdminAuthenticated && !appState.isParentPreviewOverride) {
-        saveState();
-      }
-      const shareUrl = new URL(window.location.href);
-      shareUrl.searchParams.set('roster', appState.rosterId);
-      shareUrl.searchParams.set('mode', 'parent');
-      shareUrl.searchParams.set('level', appState.activeLevel);
-      shareUrl.searchParams.set('lang', appState.lang);
-      const bucket = getLevelBucket(appState.activeLevel);
-      if (bucket.activeStudentId) {
-        shareUrl.searchParams.set('student', bucket.activeStudentId);
-      }
-      const encodedPayload = encodeRosterToHash(appState.roster.levels);
-      if (encodedPayload) {
-        shareUrl.hash = `data=${encodedPayload}`;
-      }
-      copyPlainText(
-        shareUrl.toString(),
-        appState.lang === 'vi'
-          ? '🔗 Đã sao chép link Phụ huynh (mở xem ngay, không cần đăng nhập)!'
-          : '🔗 Parent view-only link copied (opens directly with no login required)!'
       );
     }
 
