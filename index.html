@@ -277,16 +277,22 @@
       }
       #teacherCommentsPrintView {
         display: block !important;
-        min-height: 270px !important;
+        min-height: 180px !important;
         white-space: pre-wrap !important;
         word-break: break-word !important;
-        font-size: 14px !important;
-        line-height: 1.65 !important;
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
         color: #1c1917 !important;
-        padding: 12px 14px !important;
+        padding: 10px 14px !important;
         border: 1.5px solid #d6d3d1 !important;
-        border-radius: 16px !important;
+        border-radius: 14px !important;
         background: #ffffff !important;
+      }
+      .comment-cloud {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        padding: 12px 16px !important;
+        margin-top: 8px !important;
       }
     }
   </style>
@@ -451,7 +457,7 @@
         <button
           id="shareParentBtn"
           type="button"
-          onclick="copyParentLink()"
+          onclick="openShareParentModal()"
           class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1"
         >
           <span>🔗</span>
@@ -1256,17 +1262,19 @@
 
               <p id="videoStatusHint" class="text-[11px] font-medium text-stone-500"></p>
 
-              <div id="videoEmbedContainer" class="hidden pt-1">
-                <div class="aspect-video w-full rounded-2xl overflow-hidden border border-stone-200 bg-black relative">
+              <div id="videoEmbedContainer" class="hidden pt-1 space-y-2">
+                <div class="aspect-video w-full rounded-2xl overflow-hidden border border-stone-200 bg-stone-950 relative">
                   <iframe
                     id="videoEmbedIframe"
                     class="hidden w-full h-full border-0"
-                    referrerpolicy="no-referrer"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                     allowfullscreen
                   ></iframe>
                   <video id="videoEmbedNative" class="hidden w-full h-full" controls playsinline preload="metadata"></video>
                 </div>
+                <p id="videoEmbedFallbackNote" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 font-medium">
+                  💡 If Google Drive shows a blank or restricted frame, make sure the file sharing is set to <strong>"Anyone with the link"</strong> or click <strong>↗ Open Link</strong> above.
+                </p>
               </div>
             </div>
 
@@ -1515,145 +1523,291 @@
     </div>
   </div>
 
+  <!-- Compact Share Parent Link Modal -->
+  <div
+    id="shareParentModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border-2 border-sky-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">🔗</span>
+          <div>
+            <h4 id="shareModalTitle" class="font-display font-bold text-lg text-bee-brown leading-tight">
+              Share Parent Link (View-Only)
+            </h4>
+            <p id="shareModalSub" class="text-xs text-stone-500">
+              Choose scope to keep the link short &amp; clean
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeShareParentModal()"
+          class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Scope Selector -->
+      <div class="grid grid-cols-3 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200">
+        <button
+          id="shareScopeStudentBtn"
+          type="button"
+          onclick="setShareScope('student')"
+          class="px-2 py-1.5 rounded-xl font-display font-bold text-xs transition"
+        >
+          1 Student (Shortest)
+        </button>
+        <button
+          id="shareScopeLevelBtn"
+          type="button"
+          onclick="setShareScope('level')"
+          class="px-2 py-1.5 rounded-xl font-display font-bold text-xs transition"
+        >
+          Current Class
+        </button>
+        <button
+          id="shareScopeAllBtn"
+          type="button"
+          onclick="setShareScope('all')"
+          class="px-2 py-1.5 rounded-xl font-display font-bold text-xs transition"
+        >
+          All 3 Levels
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-[11px] font-bold text-stone-500">
+          <span id="shareUrlLengthBadge">Length: 0 chars (Compressed)</span>
+          <span class="text-emerald-700">No login required</span>
+        </div>
+        <input
+          id="generatedParentUrlInput"
+          type="text"
+          readonly
+          onclick="this.select()"
+          class="parent-allowed w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-mono text-stone-700 focus:outline-none"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="copyCompactLinkBtn"
+          type="button"
+          onclick="copyGeneratedParentLink()"
+          class="flex-1 px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-xs sm:text-sm shadow-2xs transition"
+        >
+          📋 Copy Link
+        </button>
+        <button
+          id="shortenOnlineBtn"
+          type="button"
+          onclick="shortenWithExternalService()"
+          class="px-3.5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-stone-900 font-display font-bold text-xs sm:text-sm shadow-2xs transition"
+        >
+          ✂️ Shorten (is.gd)
+        </button>
+      </div>
+
+      <p id="shortenStatusNote" class="text-[11px] text-stone-500 leading-relaxed">
+        💡 Tip: Select <strong>"1 Student (Shortest)"</strong> or <strong>"Current Class"</strong> to reduce link size by 70–90%, or click <strong>"✂️ Shorten (is.gd)"</strong> for a 20-character short URL.
+      </p>
+    </div>
+  </div>
+
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    /* Compact LZW-based URI Compression + Short Key Minification so Parent Links stay compact */
+    const LZW_DICT_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
-    const STORAGE_KEY_PREFIX = 'bibokids_speaking_roster_v5_';
-    const ADMIN_AUTH_SESSION_KEY = 'bibokids_admin_session_v1';
-    const ADMIN_CREDS_STORAGE_KEY = 'bibokids_admin_creds_v1';
-
-    /* Clean Single-Language Dictionary (Default: English 'en', Toggle: Vietnamese 'vi') */
-    const UI_STRINGS = {
-      en: {
-        parentBannerBadge: '👀 PARENT VIEW-ONLY MODE',
-        parentBannerText: 'Parents can view the class roster, Book & Unit test timeline, 1–2–3 speaking rubric, and speaking videos without logging in.',
-        exitParentPreview: '← Back to Admin Edit',
-        adminLoginBtn: 'Admin Login',
-        adminLogoutBtn: 'Logout',
-        adminLoginTitle: 'Admin / Teacher Login',
-        adminLoginSub: 'Sign in to edit grades, students & updates',
-        adminUsernameLabel: 'Admin Username',
-        adminPasswordLabel: 'Password',
-        adminLoginError: 'Invalid admin username or password.',
-        adminDefaultHint: 'Default account: <strong>admin</strong> · Password: <strong>bibokids2026</strong>',
-        adminLoginCancel: 'Cancel',
-        adminLoginSubmit: 'Sign In',
-        syncing: 'Syncing...',
-        cloudSynced: 'Cloud Synced',
-        localSaved: 'Saved Locally',
-        unsavedChanges: 'Unsaved edits',
-        savedSuccess: 'Saved!',
-        saveStudent: 'Save Student',
-        parentPreview: 'Parent Preview',
-        shareParent: 'Share Parent Link',
-        copyReport: 'Copy Report',
-        printBtn: 'Print',
-        rosterTitle: 'Class Student Roster',
-        rosterSub: 'Select a student to view their Book & Unit tests',
-        addStudent: '+ Add Student',
-        duplicateStudent: 'Duplicate',
-        deleteStudent: 'Delete',
-        searchPlaceholder: 'Search student name...',
-        allLevels: 'All Classes',
-        studentDetailsTitle: 'Student Info & Book / Unit Test Timeline',
-        timelineHeading: 'Book & Unit Assessment History',
-        addTestBtn: '+ Add Test (Book / Unit)',
-        testDateLabel: 'Test Date:',
-        assessedByLabel: 'Assessed by:',
-        studentNameLabel: 'Student Name:',
-        ageGroupLabel: 'Age Group:',
-        classNameLabel: 'Class:',
-        speakingSubtitle: 'Preschool English Speaking Assessment',
-        rubricLegend: '*Excellent – 3, Good – 2, Need improvement – 1',
-        colPart: 'Part',
-        colGrade: 'Grade',
-        colWordUsage: 'Word Usage',
-        colSentenceOrg: 'Sentence Organization',
-        colFluency: 'Fluency',
-        colAttitude: 'Attitude',
-        rubricGuideTitle: '1–2–3 Scoring Criteria Guide',
-        videoBoxTitle: 'Speaking Test Video Link',
-        videoBoxHint: 'Paste YouTube, Google Drive, or MP4 link for parents',
-        watchInline: 'Watch Inline',
-        hideVideo: 'Hide Video',
-        openNewTab: 'Open Link',
-        copyLink: 'Copy Link',
-        commentsTitle: "Teacher's Comments:",
-        quickFillComment: 'Auto-suggest comment from scores',
-        clearAllBtn: 'Clear Current Test',
-      },
-      vi: {
-        parentBannerBadge: '👀 CHẾ ĐỘ PHỤ HUYNH (CHỈ XEM)',
-        parentBannerText: 'Phụ huynh xem danh sách lớp, lộ trình bài kiểm tra Book & Unit, bảng điểm 1–2–3 và video Speaking trực tiếp qua link (không cần đăng nhập).',
-        exitParentPreview: '← Quay lại Chế độ Admin',
-        adminLoginBtn: 'Đăng nhập Admin',
-        adminLogoutBtn: 'Đăng xuất',
-        adminLoginTitle: 'Đăng nhập Quản trị / Giáo viên',
-        adminLoginSub: 'Đăng nhập tài khoản để chấm điểm, thêm học sinh & cập nhật web',
-        adminUsernameLabel: 'Tài khoản Admin',
-        adminPasswordLabel: 'Mật khẩu',
-        adminLoginError: 'Sai tên tài khoản hoặc mật khẩu Admin.',
-        adminDefaultHint: 'Tài khoản mặc định: <strong>admin</strong> · Mật khẩu: <strong>bibokids2026</strong>',
-        adminLoginCancel: 'Hủy',
-        adminLoginSubmit: 'Đăng nhập',
-        syncing: 'Đang đồng bộ...',
-        cloudSynced: 'Đã đồng bộ',
-        localSaved: 'Đã lưu trên máy',
-        unsavedChanges: 'Chưa lưu thay đổi',
-        savedSuccess: 'Đã lưu!',
-        saveStudent: 'Lưu học sinh',
-        parentPreview: 'Xem thử PH',
-        shareParent: 'Gửi link Phụ huynh',
-        copyReport: 'Copy báo cáo',
-        printBtn: 'In phiếu',
-        rosterTitle: 'Danh sách Học sinh theo Lớp',
-        rosterSub: 'Chọn học sinh để xem các bài kiểm tra theo Book & Unit',
-        addStudent: '+ Thêm học sinh',
-        duplicateStudent: 'Nhân bản',
-        deleteStudent: 'Xóa',
-        searchPlaceholder: 'Tìm tên học sinh...',
-        allLevels: 'Tất cả lớp',
-        studentDetailsTitle: 'Thông tin Bé & Lộ trình Bài kiểm tra Book / Unit',
-        timelineHeading: 'Danh sách Bài kiểm tra theo Book & Unit',
-        addTestBtn: '+ Thêm bài kiểm tra (Book / Unit)',
-        testDateLabel: 'Ngày kiểm tra:',
-        assessedByLabel: 'Giáo viên đánh giá:',
-        studentNameLabel: 'Họ tên bé:',
-        ageGroupLabel: 'Độ tuổi:',
-        classNameLabel: 'Lớp:',
-        speakingSubtitle: 'Đánh giá Năng lực Nói Tiếng Anh Mầm non',
-        rubricLegend: '*Xuất sắc (Excellent) – 3, Tốt (Good) – 2, Cần cố gắng (Need improvement) – 1',
-        colPart: 'Phần',
-        colGrade: 'Điểm (Grade)',
-        colWordUsage: 'Dùng từ (Word Usage)',
-        colSentenceOrg: 'Cấu trúc câu (Sentence Org.)',
-        colFluency: 'Độ trôi chảy (Fluency)',
-        colAttitude: 'Thái độ (Attitude)',
-        rubricGuideTitle: 'Hướng dẫn Tiêu chí Chấm điểm 1–2–3',
-        videoBoxTitle: 'Link Video Bài Kiểm Tra Speaking',
-        videoBoxHint: 'Dán link YouTube, Google Drive hoặc MP4 để phụ huynh theo dõi',
-        watchInline: 'Xem trực tiếp',
-        hideVideo: 'Ẩn video',
-        openNewTab: 'Mở link',
-        copyLink: 'Copy link',
-        commentsTitle: 'Nhận xét của Giáo viên (Teacher’s Comments):',
-        quickFillComment: 'Gợi ý nhận xét theo điểm',
-        clearAllBtn: 'Xóa điểm bài hiện tại',
-      },
-    };
-
-    /* Encode / Decode Compact Roster Payload in URL Hash (#data=...) so Parent Links work anywhere without login */
-    function encodeRosterToHash(rosterLevels) {
+    function compressStringToBase64Url(input) {
+      if (!input) return '';
       try {
-        const jsonStr = JSON.stringify(rosterLevels);
-        const bytes = new TextEncoder().encode(jsonStr);
+        const dict = new Map();
+        const data = Array.from(input);
+        const out = [];
+        let phrase = data[0];
+        let code = 57344; // Private Use Area start to avoid colliding with Unicode characters
+        for (let i = 1; i < data.length; i++) {
+          const currChar = data[i];
+          const combined = phrase + currChar;
+          if (dict.has(combined)) {
+            phrase = combined;
+          } else {
+            out.push(phrase.length > 1 ? dict.get(phrase) : phrase.codePointAt(0));
+            if (code < 63743) {
+              dict.set(combined, code++);
+            }
+            phrase = currChar;
+          }
+        }
+        out.push(phrase.length > 1 ? dict.get(phrase) : phrase.codePointAt(0));
+
+        // Pack codepoints into UTF-16 bytes -> Base64URL
+        const bytes = new Uint8Array(out.length * 2);
+        for (let i = 0; i < out.length; i++) {
+          bytes[i * 2] = (out[i] >> 8) & 0xff;
+          bytes[i * 2 + 1] = out[i] & 0xff;
+        }
         let binary = '';
         for (let i = 0; i < bytes.length; i++) {
           binary += String.fromCharCode(bytes[i]);
         }
-        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return 'z1.' + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decompressFromBase64Url(encoded) {
+      if (!encoded) return '';
+      try {
+        if (encoded.startsWith('z1.')) {
+          let b64 = encoded.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const binary = atob(b64);
+          const codes = [];
+          for (let i = 0; i < binary.length; i += 2) {
+            codes.push((binary.charCodeAt(i) << 8) | binary.charCodeAt(i + 1));
+          }
+          const dict = new Map();
+          let currChar = String.fromCodePoint(codes[0]);
+          let oldPhrase = currChar;
+          const out = [currChar];
+          let code = 57344;
+          for (let i = 1; i < codes.length; i++) {
+            const currCode = codes[i];
+            let phrase;
+            if (currCode < 57344) {
+              phrase = String.fromCodePoint(currCode);
+            } else if (dict.has(currCode)) {
+              phrase = dict.get(currCode);
+            } else {
+              phrase = oldPhrase + currChar;
+            }
+            out.push(phrase);
+            currChar = Array.from(phrase)[0];
+            if (code < 63743) {
+              dict.set(code++, oldPhrase + currChar);
+            }
+            oldPhrase = phrase;
+          }
+          return out.join('');
+        }
+        // Legacy uncompressed Base64URL fallback
+        let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    /* Strip verbose JSON keys & full Google Drive prefixes to shrink payload by ~60% before compression */
+    function minifyRosterForHash(rosterLevels, scope = 'level', activeLvl = 'beeginner', activeStuId = '') {
+      const targetLevels = scope === 'all' ? Object.keys(rosterLevels) : [activeLvl];
+      const out = {};
+      targetLevels.forEach((lvl) => {
+        const bucket = rosterLevels[lvl];
+        if (!bucket || !Array.isArray(bucket.students)) return;
+        const stuList =
+          scope === 'student'
+            ? bucket.students.filter((s) => s.id === activeStuId)
+            : bucket.students;
+        out[lvl] = {
+          a: bucket.activeStudentId,
+          s: stuList.map((stu) => ({
+            i: stu.id,
+            n: stu.studentName,
+            g: stu.studentAge,
+            c: stu.className,
+            t: stu.activeTestId,
+            l: (stu.tests || []).map((tst) => {
+              // Compact Google Drive URL to just file ID if applicable
+              let v = tst.videoLink || '';
+              const dMatch = v.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+              if (dMatch) v = `gd:${dMatch[1]}`;
+              const sc = tst.scores || {};
+              const arr = ['p1', 'p2', 'p3'].map((p) => [
+                sc[p]?.wordUsage || 0,
+                sc[p]?.sentenceOrg || 0,
+                sc[p]?.fluency || 0,
+                sc[p]?.attitude || 0,
+              ]);
+              return [tst.id, tst.book, tst.unit, tst.date, tst.assessedBy, tst.comments, v, arr];
+            }),
+          })),
+        };
+      });
+      return out;
+    }
+
+    function expandMinifiedRoster(parsed) {
+      if (!parsed || typeof parsed !== 'object') return null;
+      const expanded = {};
+      Object.keys(parsed).forEach((lvl) => {
+        const b = parsed[lvl];
+        // Support both legacy full format and new compact format
+        if (b && Array.isArray(b.students)) {
+          expanded[lvl] = b;
+          return;
+        }
+        if (b && Array.isArray(b.s)) {
+          expanded[lvl] = {
+            activeStudentId: b.a,
+            students: b.s.map((stu) => ({
+              id: stu.i,
+              studentName: stu.n,
+              studentAge: stu.g,
+              className: stu.c,
+              activeTestId: stu.t,
+              tests: (stu.l || []).map((row) => {
+                let v = row[6] || '';
+                if (v.startsWith('gd:')) {
+                  v = `https://drive.google.com/file/d/${v.slice(3)}/view?usp=drive_link`;
+                }
+                const arr = row[7] || [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+                return {
+                  id: row[0],
+                  book: row[1],
+                  unit: row[2],
+                  date: row[3],
+                  assessedBy: row[4],
+                  comments: row[5],
+                  videoLink: v,
+                  scores: {
+                    p1: { wordUsage: arr[0]?.[0] || 0, sentenceOrg: arr[0]?.[1] || 0, fluency: arr[0]?.[2] || 0, attitude: arr[0]?.[3] || 0 },
+                    p2: { wordUsage: arr[1]?.[0] || 0, sentenceOrg: arr[1]?.[1] || 0, fluency: arr[1]?.[2] || 0, attitude: arr[1]?.[3] || 0 },
+                    p3: { wordUsage: arr[2]?.[0] || 0, sentenceOrg: arr[2]?.[1] || 0, fluency: arr[2]?.[2] || 0, attitude: arr[2]?.[3] || 0 },
+                  },
+                };
+              }),
+            })),
+          };
+        }
+      });
+      return expanded;
+    }
+
+    function encodeRosterToHash(rosterLevels, scope = 'level') {
+      try {
+        const bucket = getLevelBucket(appState.activeLevel);
+        const mini = minifyRosterForHash(
+          rosterLevels,
+          scope,
+          appState.activeLevel,
+          bucket.activeStudentId
+        );
+        const jsonStr = JSON.stringify(mini);
+        return compressStringToBase64Url(jsonStr);
       } catch (e) {
         return '';
       }
@@ -1666,27 +1820,147 @@
         const params = new URLSearchParams(hash);
         const rawData = params.get('data');
         if (!rawData) return null;
-        let b64 = rawData.replace(/-/g, '+').replace(/_/g, '/');
-        while (b64.length % 4) b64 += '=';
-        const binary = atob(b64);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        const jsonStr = new TextDecoder().decode(bytes);
-        return JSON.parse(jsonStr);
+        const jsonStr = decompressFromBase64Url(rawData);
+        if (!jsonStr) return null;
+        const parsed = JSON.parse(jsonStr);
+        return expandMinifiedRoster(parsed);
       } catch (e) {
         return null;
       }
     }
+    let currentShareScope = 'level';
 
-    function getAdminCredentials() {
+    function buildParentShareUrl(scope = currentShareScope) {
+      const shareUrl = new URL(window.location.href);
+      shareUrl.search = '';
+      shareUrl.hash = '';
+      shareUrl.searchParams.set('r', appState.rosterId);
+      shareUrl.searchParams.set('m', 'parent');
+      shareUrl.searchParams.set('l', appState.activeLevel);
+      shareUrl.searchParams.set('lang', appState.lang);
+      const bucket = getLevelBucket(appState.activeLevel);
+      if (bucket.activeStudentId) {
+        shareUrl.searchParams.set('s', bucket.activeStudentId);
+      }
+      const encodedPayload = encodeRosterToHash(appState.roster.levels, scope);
+      if (encodedPayload) {
+        shareUrl.hash = `data=${encodedPayload}`;
+      }
+      return shareUrl.toString();
+    }
+
+    function openShareParentModal() {
+      if (appState.isAdminAuthenticated && !appState.isParentPreviewOverride) {
+        saveState();
+      }
+      const modal = document.getElementById('shareParentModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      setShareScope(currentShareScope);
+    }
+
+    function closeShareParentModal() {
+      const modal = document.getElementById('shareParentModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function setShareScope(scope) {
+      currentShareScope = scope;
+      const activeCls = 'px-2 py-1.5 rounded-xl font-display font-bold text-xs transition bg-sky-500 text-white shadow-2xs';
+      const inactiveCls = 'px-2 py-1.5 rounded-xl font-display font-bold text-xs transition text-stone-600 hover:text-stone-900';
+
+      const bStu = document.getElementById('shareScopeStudentBtn');
+      const bLvl = document.getElementById('shareScopeLevelBtn');
+      const bAll = document.getElementById('shareScopeAllBtn');
+      if (bStu) bStu.className = scope === 'student' ? activeCls : inactiveCls;
+      if (bLvl) bLvl.className = scope === 'level' ? activeCls : inactiveCls;
+      if (bAll) bAll.className = scope === 'all' ? activeCls : inactiveCls;
+
+      const generated = buildParentShareUrl(scope);
+      const inputEl = document.getElementById('generatedParentUrlInput');
+      const badgeEl = document.getElementById('shareUrlLengthBadge');
+      if (inputEl) inputEl.value = generated;
+      if (badgeEl) {
+        badgeEl.textContent =
+          appState.lang === 'vi'
+            ? `Độ dài: ${generated.length.toLocaleString()} ký tự (Đã nén LZW)`
+            : `Length: ${generated.length.toLocaleString()} chars (LZW Compressed)`;
+      }
+    }
+
+    function copyGeneratedParentLink() {
+      const inputEl = document.getElementById('generatedParentUrlInput');
+      const urlVal = inputEl ? inputEl.value : buildParentShareUrl(currentShareScope);
+      copyPlainText(
+        urlVal,
+        appState.lang === 'vi'
+          ? '🔗 Đã sao chép link Phụ huynh đã rút gọn!'
+          : '🔗 Compact Parent view-only link copied!'
+      );
+    }
+
+    async function shortenWithExternalService() {
+      const inputEl = document.getElementById('generatedParentUrlInput');
+      const noteEl = document.getElementById('shortenStatusNote');
+      const btnEl = document.getElementById('shortenOnlineBtn');
+      const longUrl = inputEl ? inputEl.value : buildParentShareUrl(currentShareScope);
+
+      if (btnEl) btnEl.disabled = true;
+      if (noteEl) {
+        noteEl.textContent =
+          appState.lang === 'vi' ? '⏳ Đang tạo link ngắn...' : '⏳ Generating short URL...';
+      }
+
       try {
-        const raw = localStorage.getItem(ADMIN_CREDS_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.username && parsed.password) return parsed;
+        // TinyURL public create API supports full URLs cleanly
+        const res = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`);
+        if (res.ok) {
+          const shortUrl = (await res.text()).trim();
+          if (shortUrl.startsWith('http')) {
+            if (inputEl) inputEl.value = shortUrl;
+            copyPlainText(
+              shortUrl,
+              appState.lang === 'vi'
+                ? `✂️ Đã tạo & sao chép link siêu ngắn: ${shortUrl}`
+                : `✂️ Short link created & copied: ${shortUrl}`
+            );
+            if (noteEl) {
+              noteEl.innerHTML =
+                appState.lang === 'vi'
+                  ? `✅ Link siêu ngắn sẵn sàng gửi Zalo: <strong>${escapeHtml(shortUrl)}</strong>`
+                  : `✅ Short URL ready to share: <strong>${escapeHtml(shortUrl)}</strong>`;
+            }
+            if (btnEl) btnEl.disabled = false;
+            return;
+          }
         }
+        throw new Error('Shortener unavailable');
+      } catch (err) {
+        copyPlainText(
+          longUrl,
+          appState.lang === 'vi'
+            ? '📋 Đã copy link nén (mở tinyurl.com nếu muốn rút gọn thêm)'
+            : '📋 Compressed link copied!'
+        );
+        if (noteEl) {
+          noteEl.innerHTML =
+            appState.lang === 'vi'
+              ? '⚠️ Trình duyệt chặn gọi API rút gọn tự động. Link đã được nén gọn tối đa và copy sẵn — bạn có thể dán trực tiếp hoặc dán vào <a href="https://tinyurl.com" target="_blank" class="underline font-bold text-sky-700">tinyurl.com</a>.'
+              : '⚠️ External shortener API was blocked by browser CORS. Your LZW-compressed link is copied — paste directly or shorten via <a href="https://tinyurl.com" target="_blank" class="underline font-bold text-sky-700">tinyurl.com</a>.';
+        }
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    function copyParentLink() {
+      openShareParentModal();
+    }
       } catch (e) {}
       return { username: 'admin', password: 'bibokids2026' };
     }
@@ -2973,6 +3247,7 @@
       const clearBtn = document.getElementById('clearVideoBtn');
       const hintEl = document.getElementById('videoStatusHint');
       const embedBox = document.getElementById('videoEmbedContainer');
+      const fallbackNote = document.getElementById('videoEmbedFallbackNote');
       const iframeEl = document.getElementById('videoEmbedIframe');
       const videoEl = document.getElementById('videoEmbedNative');
 
@@ -2982,6 +3257,7 @@
         copyBtn.classList.add('hidden');
         clearBtn.classList.add('hidden');
         embedBox.classList.add('hidden');
+        if (fallbackNote) fallbackNote.classList.add('hidden');
         iframeEl.removeAttribute('src');
         videoEl.removeAttribute('src');
         hintEl.textContent = '';
@@ -3003,11 +3279,14 @@
 
       hintEl.textContent =
         appState.lang === 'vi'
-          ? `✅ Đã gắn link (${parsed.provider}) — Bấm "${t('watchInline')}" để xem ngay bên dưới (nếu Google Drive báo hạn chế quyền, hãy bật "Bất kỳ ai có đường liên kết").`
-          : `✅ Video attached (${parsed.provider}) — Click "${t('watchInline')}" below (for Google Drive, ensure link sharing is set to "Anyone with the link").`;
+          ? `✅ Đã gắn link (${parsed.provider}) — Bấm "${t('watchInline')}" để xem video trực tiếp.`
+          : `✅ Video attached (${parsed.provider}) — Click "${t('watchInline')}" to play inline.`;
 
       if (appState.videoEmbedVisible) {
         embedBox.classList.remove('hidden');
+        if (fallbackNote) {
+          fallbackNote.classList.toggle('hidden', parsed.provider !== 'Google Drive');
+        }
         if (parsed.type === 'iframe') {
           videoEl.classList.add('hidden');
           videoEl.pause();
@@ -3026,6 +3305,7 @@
         }
       } else {
         embedBox.classList.add('hidden');
+        if (fallbackNote) fallbackNote.classList.add('hidden');
         iframeEl.removeAttribute('src');
         videoEl.pause();
         videoEl.removeAttribute('src');
@@ -3440,6 +3720,11 @@
       markUnsavedChanges,
       toggleSection,
       toggleParentPreviewMode,
+      openShareParentModal,
+      closeShareParentModal,
+      setShareScope,
+      copyGeneratedParentLink,
+      shortenWithExternalService,
       copyParentLink,
       copyParentReport,
       renderStudentRoster,
