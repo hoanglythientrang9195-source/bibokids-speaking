@@ -291,25 +291,138 @@
   </style>
 </head>
 <body class="min-h-screen pb-14">
-  <!-- Read-Only Parent Mode Banner (Public Default — No Login Required) -->
-  <div id="parentModeBanner" class="bg-emerald-700 text-white px-4 py-2.5 text-xs sm:text-sm shadow-md">
+  <!-- Login Gate Overlay (Blocks access until signed in as Parent or Admin) -->
+  <div id="loginGateOverlay" class="fixed inset-0 z-50 bg-amber-50/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border-[3px] border-amber-300 max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center justify-center gap-1.5">
+          <span class="font-display font-bold text-3xl tracking-tight text-[#6B3E1D]">Project</span>
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-b from-[#F9B934] to-[#EE7F1A] text-white font-display font-bold text-2xl shadow-sm border-2 border-white">
+            B
+          </span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 bg-amber-100/80 border border-amber-300 px-3.5 py-1 rounded-full">
+          <span class="font-display font-extrabold text-xs tracking-wider text-amber-800">BIBOKIDS PORTAL</span>
+          <span class="text-amber-500 text-xs">★</span>
+        </div>
+        <h1 id="gateTitle" class="font-display font-bold text-xl sm:text-2xl text-slate-900 pt-1">
+          Student Performance Assessment
+        </h1>
+        <p id="gateSubtitle" class="text-xs sm:text-sm text-slate-500 font-semibold">
+          Please sign in with your Parent or Admin account to continue
+        </p>
+      </div>
+
+      <!-- Quick Role Tabs -->
+      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl text-xs font-extrabold">
+        <button
+          type="button"
+          id="gateTabParent"
+          onclick="selectLoginRoleTab('parent')"
+          class="py-2 px-3 rounded-xl bg-emerald-600 text-white shadow-xs transition flex items-center justify-center gap-1.5"
+        >
+          <span>👨‍👩‍👧</span>
+          <span id="gateTabParentLabel">Parent (View Only)</span>
+        </button>
+        <button
+          type="button"
+          id="gateTabAdmin"
+          onclick="selectLoginRoleTab('admin')"
+          class="py-2 px-3 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5"
+        >
+          <span>🛡️</span>
+          <span id="gateTabAdminLabel">Admin / Teacher</span>
+        </button>
+      </div>
+
+      <form onsubmit="submitPortalLogin(event)" class="space-y-3.5">
+        <div>
+          <label id="gateUserLabel" for="portalUsernameInput" class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+          <input
+            id="portalUsernameInput"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder="bibokids"
+            class="w-full rounded-2xl border-2 border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+        <div>
+          <label id="gatePassLabel" for="portalPasswordInput" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input
+            id="portalPasswordInput"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full rounded-2xl border-2 border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <p id="portalLoginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2">
+          Incorrect username or password. Please check and try again.
+        </p>
+
+        <!-- Helpful Account Hint Box -->
+        <div id="gateAccountHintBox" class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-900 space-y-1">
+          <div class="font-extrabold flex items-center justify-between">
+            <span>👨‍👩‍👧 Parent Account (View Only):</span>
+            <button type="button" onclick="fillParentDemoLogin()" class="underline text-emerald-700 hover:text-emerald-950 font-extrabold">
+              Auto-fill
+            </button>
+          </div>
+          <div>
+            User: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200">bibokids</code> ·
+            Pass: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200">bibokids</code>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="gateSubmitBtn"
+          class="w-full py-3 rounded-2xl text-sm font-display font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition active:scale-[0.99]"
+        >
+          Sign In to View Assessments
+        </button>
+      </form>
+
+      <!-- Language Switcher inside Login Gate -->
+      <div class="flex items-center justify-center gap-2 pt-1 border-t border-slate-100 text-xs font-bold text-slate-500">
+        <span>Language:</span>
+        <button type="button" onclick="switchLanguage('en')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800">EN</button>
+        <button type="button" onclick="switchLanguage('vi')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800">Tiếng Việt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Read-Only Parent Mode Banner (Shown when logged in with bibokids / bibokids) -->
+  <div id="parentModeBanner" class="hidden bg-emerald-700 text-white px-4 py-2.5 text-xs sm:text-sm shadow-md">
     <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span id="parentBannerBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white text-emerald-800 font-extrabold text-xs">
-          👀 PARENT VIEW-ONLY MODE
+          👀 PARENT VIEW-ONLY (bibokids)
         </span>
         <span id="parentBannerText" class="font-semibold">
-          Public view-only mode: Parents can view student scores, Book &amp; Unit history, comments &amp; videos without logging in.
+          Signed in as Parent: You can view all classes, student scores, comments &amp; videos (read-only).
         </span>
       </div>
-      <button
-        type="button"
-        id="parentBannerLoginBtn"
-        onclick="openAdminLoginModal()"
-        class="rounded-full bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-xs px-3.5 py-1 transition shadow-sm"
-      >
-        🔐 Admin Login
-      </button>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="parentBannerLoginBtn"
+          onclick="openAdminLoginModal()"
+          class="rounded-full bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-xs px-3.5 py-1 transition shadow-sm"
+        >
+          🛡️ Switch to Admin
+        </button>
+        <button
+          type="button"
+          onclick="logoutPortal()"
+          class="rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3 py-1 transition"
+        >
+          🚪 Logout
+        </button>
+      </div>
     </div>
   </div>
 
@@ -321,7 +434,7 @@
           🛡️ ADMIN EDIT MODE
         </span>
         <span id="adminActiveText" class="font-semibold">
-          You are signed in as Admin. You can add students, edit scores, comments &amp; videos.
+          You are signed in as Admin. You can add students, edit scores, publish &amp; manage videos.
         </span>
       </div>
       <div class="flex items-center gap-2">
@@ -334,7 +447,7 @@
         </button>
         <button
           type="button"
-          onclick="logoutAdmin()"
+          onclick="logoutPortal()"
           class="rounded-full bg-rose-500 hover:bg-rose-600 text-white font-bold px-3 py-1 transition"
         >
           🚪 Logout
@@ -427,11 +540,11 @@
           <span id="adminLoginBtnLabel">Admin Login</span>
         </button>
 
-        <!-- Admin Logout Button (Visible when Admin is logged in) -->
+        <!-- Admin Logout Button (Visible when logged in) -->
         <button
           type="button"
           id="adminLogoutBtn"
-          onclick="logoutAdmin()"
+          onclick="logoutPortal()"
           class="hidden rounded-full bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs px-3 py-1.5 shadow-sm transition active:scale-95 flex items-center gap-1.5"
         >
           <span>🚪</span>
@@ -1396,13 +1509,13 @@
     const UI_STRINGS = {
       en: {
         allSchoolTab: "All School",
-        parentBannerBadge: "👀 PARENT VIEW-ONLY MODE",
-        parentBannerText: "Public view-only mode: Parents can view all classes & students across the school without logging in.",
-        adminLoginBtn: "🔐 Admin Login",
+        parentBannerBadge: "👀 PARENT VIEW-ONLY (bibokids)",
+        parentBannerText: "Signed in as Parent: View all classes & students across the school (read-only).",
+        adminLoginBtn: "🛡️ Switch to Admin",
         adminLogoutBtn: "🚪 Logout",
         adminActiveBadge: "🛡️ ADMIN EDIT MODE",
-        adminActiveText: "You are signed in as Admin. All changes sync automatically to the public Parent link.",
-        shareParentBtn: "Copy School Parent Link",
+        adminActiveText: "You are signed in as Admin. All changes sync automatically for Parents.",
+        shareParentBtn: "Copy School Link",
         publishHtmlBtn: "Backup HTML",
         copyReportBtn: "Copy Report",
         printBtn: "Print",
@@ -1451,17 +1564,17 @@
         quickFeedbackLabel: "Quick Feedback:",
         noVideoPrompt: "Paste a YouTube, Google Drive, or MP4 video link above so parents can watch their child's speaking test.",
         videoReadyMsg: "✅ Video attached — Parents can watch directly from the shared link.",
-        readOnlyLockedToast: "View-only mode: Sign in as Admin to edit."
+        readOnlyLockedToast: "Parent account (bibokids) is view-only. Sign in as Admin to edit."
       },
       vi: {
         allSchoolTab: "Toàn trường",
-        parentBannerBadge: "👀 CHẾ ĐỘ PHỤ HUYNH (CHỈ XEM)",
-        parentBannerText: "Chế độ công khai chỉ xem: Phụ huynh xem được toàn bộ học sinh của tất cả các lớp mà không cần đăng nhập.",
-        adminLoginBtn: "🔐 Đăng nhập Admin",
+        parentBannerBadge: "👀 TÀI KHOẢN PHỤ HUYNH (bibokids)",
+        parentBannerText: "Đã đăng nhập tài khoản Phụ huynh (Chỉ xem): Xem toàn bộ học sinh của tất cả các lớp.",
+        adminLoginBtn: "🛡️ Đăng nhập Admin",
         adminLogoutBtn: "🚪 Đăng xuất",
         adminActiveBadge: "🛡️ CHẾ ĐỘ QUẢN TRỊ (ADMIN)",
-        adminActiveText: "Bạn đã đăng nhập quyền Admin. Mọi chỉnh sửa tự động đồng bộ lên link công khai cho Phụ huynh.",
-        shareParentBtn: "Copy link Phụ huynh",
+        adminActiveText: "Bạn đã đăng nhập quyền Admin. Có thể sửa, chấm điểm & đăng bài.",
+        shareParentBtn: "Copy link đăng nhập",
         publishHtmlBtn: "Tải bản sao lưu HTML",
         copyReportBtn: "Copy báo cáo",
         printBtn: "In phiếu",
@@ -1510,7 +1623,7 @@
         quickFeedbackLabel: "Gợi ý nhận xét nhanh:",
         noVideoPrompt: "Dán link video YouTube, Google Drive hoặc MP4 ở trên để phụ huynh xem bài nói của bé.",
         videoReadyMsg: "✅ Đã gắn video — Phụ huynh có thể xem trực tiếp qua link chia sẻ.",
-        readOnlyLockedToast: "Chế độ chỉ xem: Vui lòng đăng nhập Admin để chỉnh sửa."
+        readOnlyLockedToast: "Tài khoản phụ huynh (bibokids) chỉ được xem. Đăng nhập Admin để sửa."
       }
     };
 
@@ -1803,11 +1916,11 @@
     // -------------------------------------------------------------------------
     const STORAGE_KEY_PREFIX = "bibokids_speaking_roster_v5_";
     const ADMIN_CREDS_KEY = "bibokids_admin_credentials_v1";
-    const ADMIN_SESSION_KEY = "bibokids_admin_authenticated_v1";
+    const AUTH_ROLE_KEY = "bibokids_portal_auth_role_v2";
     const PUBLIC_CLOUD_ID_KEY = "bibokids_public_cloud_blob_id_v1";
     // Fixed school-wide public cloud vault ID so 1 single link works for all parents across all devices
     const DEFAULT_SCHOOL_CLOUD_ID = "019aed3a-7f8b-7c2d-9e41-bibokids2026";
-
+    const PARENT_CREDENTIALS = { username: "bibokids", password: "bibokids" };
     const urlParams = new URLSearchParams(window.location.search);
     const initialLevelParam = urlParams.get("l") || urlParams.get("level");
     const initialLangParam = urlParams.get("lang");
@@ -1841,19 +1954,19 @@
     }
     syncUrlQueryParams();
 
-    let isAdminAuthenticated =
-      initialModeParam === "parent"
-        ? false
-        : sessionStorage.getItem(ADMIN_SESSION_KEY) === "true" ||
-          localStorage.getItem(ADMIN_SESSION_KEY) === "true";
+    // Two-account portal role state: null (not signed in), 'parent' (bibokids/bibokids), or 'admin'
+    let currentAuthRole =
+      sessionStorage.getItem(AUTH_ROLE_KEY) ||
+      localStorage.getItem(AUTH_ROLE_KEY) ||
+      null;
 
-    let isReadOnlyMode = !isAdminAuthenticated;
+    if (currentAuthRole !== "admin" && currentAuthRole !== "parent") {
+      currentAuthRole = null;
+    }
 
-    function getAdminCredentials() {
-      try {
-        const saved = localStorage.getItem(ADMIN_CREDS_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
+    let isAdminAuthenticated = currentAuthRole === "admin";
+    let isReadOnlyMode = currentAuthRole !== "admin";
+    let selectedGateRole = "parent";
           if (parsed && parsed.username && parsed.password) return parsed;
         }
       } catch (e) {}
@@ -1877,10 +1990,184 @@
     const appId = typeof __app_id !== "undefined" ? __app_id : "bibokids-speaking-app";
 
     // -------------------------------------------------------------------------
-    // 4. DATA HELPERS & LZW URL PAYLOAD COMPRESSION
+    // 6. TWO-ACCOUNT AUTHENTICATION (1: ADMIN EDIT, 2: PARENT bibokids/bibokids)
     // -------------------------------------------------------------------------
-    function todayIsoString() {
-      return new Date().toISOString().split("T")[0];
+    function selectLoginRoleTab(role) {
+      selectedGateRole = role === "admin" ? "admin" : "parent";
+      const tabParent = document.getElementById("gateTabParent");
+      const tabAdmin = document.getElementById("gateTabAdmin");
+      const userIn = document.getElementById("portalUsernameInput");
+      const passIn = document.getElementById("portalPasswordInput");
+      const hintBox = document.getElementById("gateAccountHintBox");
+      const submitBtn = document.getElementById("gateSubmitBtn");
+      const errEl = document.getElementById("portalLoginError");
+      if (errEl) errEl.classList.add("hidden");
+
+      if (selectedGateRole === "parent") {
+        if (tabParent) tabParent.className = "py-2 px-3 rounded-xl bg-emerald-600 text-white shadow-xs transition flex items-center justify-center gap-1.5";
+        if (tabAdmin) tabAdmin.className = "py-2 px-3 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5";
+        if (userIn) {
+          userIn.placeholder = "bibokids";
+          userIn.value = "";
+        }
+        if (passIn) {
+          passIn.placeholder = "bibokids";
+          passIn.value = "";
+        }
+        if (hintBox) {
+          hintBox.className = "rounded-2xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-900 space-y-1";
+          hintBox.innerHTML = `
+            <div class="font-extrabold flex items-center justify-between">
+              <span>${currentLang === "vi" ? "👨‍👩‍👧 Tài khoản Phụ huynh (Chỉ xem):" : "👨‍👩‍👧 Parent Account (View Only):"}</span>
+              <button type="button" onclick="fillParentDemoLogin()" class="underline text-emerald-700 hover:text-emerald-950 font-extrabold">
+                ${currentLang === "vi" ? "Điền nhanh" : "Auto-fill"}
+              </button>
+            </div>
+            <div>
+              User: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200">bibokids</code> ·
+              Pass: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200">bibokids</code>
+            </div>
+          `;
+        }
+        if (submitBtn) {
+          submitBtn.className = "w-full py-3 rounded-2xl text-sm font-display font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition active:scale-[0.99]";
+          submitBtn.textContent = currentLang === "vi" ? "Đăng nhập Phụ huynh (Chỉ xem)" : "Sign In as Parent (View Only)";
+        }
+      } else {
+        if (tabAdmin) tabAdmin.className = "py-2 px-3 rounded-xl bg-amber-600 text-white shadow-xs transition flex items-center justify-center gap-1.5";
+        if (tabParent) tabParent.className = "py-2 px-3 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5";
+        if (userIn) {
+          userIn.placeholder = "admin";
+          userIn.value = "";
+        }
+        if (passIn) {
+          passIn.placeholder = "••••••••";
+          passIn.value = "";
+        }
+        if (hintBox) {
+          hintBox.className = "rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 space-y-1";
+          hintBox.innerHTML = `
+            <div class="font-extrabold">🛡️ ${currentLang === "vi" ? "Tài khoản Admin (Chỉnh sửa & Đăng bài):" : "Admin Account (Edit & Publish):"}</div>
+            <div>${currentLang === "vi" ? "Nhập tài khoản & mật khẩu quản trị viên của trung tâm." : "Enter your center administrator username & password."}</div>
+          `;
+        }
+        if (submitBtn) {
+          submitBtn.className = "w-full py-3 rounded-2xl text-sm font-display font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-md transition active:scale-[0.99]";
+          submitBtn.textContent = currentLang === "vi" ? "Đăng nhập Admin" : "Sign In as Admin";
+        }
+      }
+    }
+
+    function fillParentDemoLogin() {
+      const userIn = document.getElementById("portalUsernameInput");
+      const passIn = document.getElementById("portalPasswordInput");
+      if (userIn) userIn.value = PARENT_CREDENTIALS.username;
+      if (passIn) passIn.value = PARENT_CREDENTIALS.password;
+    }
+
+    function completeRoleLogin(role) {
+      currentAuthRole = role;
+      isAdminAuthenticated = role === "admin";
+      isReadOnlyMode = role !== "admin";
+      sessionStorage.setItem(AUTH_ROLE_KEY, role);
+      localStorage.setItem(AUTH_ROLE_KEY, role);
+      const gate = document.getElementById("loginGateOverlay");
+      if (gate) gate.classList.add("hidden");
+      closeAdminLoginModal();
+      updateAuthUI();
+      renderAll();
+    }
+
+    function submitPortalLogin(event) {
+      event.preventDefault();
+      const userVal = (document.getElementById("portalUsernameInput")?.value || "").trim();
+      const passVal = (document.getElementById("portalPasswordInput")?.value || "").trim();
+      const errEl = document.getElementById("portalLoginError");
+
+      // Check Parent account (bibokids / bibokids)
+      if (userVal.toLowerCase() === PARENT_CREDENTIALS.username && passVal === PARENT_CREDENTIALS.password) {
+        if (errEl) errEl.classList.add("hidden");
+        completeRoleLogin("parent");
+        showToast(
+          currentLang === "vi"
+            ? "Đăng nhập tài khoản Phụ huynh (bibokids) thành công!"
+            : "Signed in with Parent account (bibokids) — View Only!"
+        );
+        return;
+      }
+
+      // Check Admin account
+      const creds = getAdminCredentials();
+      const isValidCustomAdmin = userVal === creds.username && passVal === creds.password;
+      const isValidMasterAdmin = userVal === "admin" && passVal === "bibokids2026";
+      if (isValidCustomAdmin || isValidMasterAdmin) {
+        if (errEl) errEl.classList.add("hidden");
+        completeRoleLogin("admin");
+        showToast(currentLang === "vi" ? "Đăng nhập Admin thành công!" : "Signed in as Admin!");
+        return;
+      }
+
+      if (errEl) {
+        errEl.textContent =
+          currentLang === "vi"
+            ? "Sai tên đăng nhập hoặc mật khẩu. (Phụ huynh: bibokids / bibokids)"
+            : "Incorrect username or password. (Parents: bibokids / bibokids)";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function openAdminLoginModal() {
+      const errEl = document.getElementById("adminLoginError");
+      if (errEl) errEl.classList.add("hidden");
+      const userIn = document.getElementById("adminUsernameInput");
+      if (userIn && !userIn.value) userIn.value = getAdminCredentials().username;
+      const modal = document.getElementById("adminLoginModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById("adminLoginModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function resetDefaultAdminCredentials() {
+      localStorage.removeItem(ADMIN_CREDS_KEY);
+      const userIn = document.getElementById("adminUsernameInput");
+      const passIn = document.getElementById("adminPasswordInput");
+      if (userIn) userIn.value = "admin";
+      if (passIn) passIn.value = "bibokids2026";
+      const errEl = document.getElementById("adminLoginError");
+      if (errEl) errEl.classList.add("hidden");
+      showToast(currentLang === "vi" ? "Đã khôi phục tài khoản mặc định: admin / bibokids2026" : "Restored default login: admin / bibokids2026");
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const userVal = (document.getElementById("adminUsernameInput")?.value || "").trim();
+      const passVal = (document.getElementById("adminPasswordInput")?.value || "").trim();
+      const creds = getAdminCredentials();
+      const errEl = document.getElementById("adminLoginError");
+
+      const isValidCustom = userVal === creds.username && passVal === creds.password;
+      const isValidMasterDefault = userVal === "admin" && passVal === "bibokids2026";
+
+      if (isValidCustom || isValidMasterDefault) {
+        completeRoleLogin("admin");
+        showToast(currentLang === "vi" ? "Đăng nhập Admin thành công!" : "Signed in as Admin!");
+      } else if (errEl) {
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function logoutPortal() {
+      currentAuthRole = null;
+      isAdminAuthenticated = false;
+      isReadOnlyMode = true;
+      sessionStorage.removeItem(AUTH_ROLE_KEY);
+      localStorage.removeItem(AUTH_ROLE_KEY);
+      updateAuthUI();
+      selectLoginRoleTab("parent");
+      showToast(currentLang === "vi" ? "Đã đăng xuất khỏi hệ thống." : "Signed out.");
     }
 
     function createEmptyScores() {
@@ -2628,6 +2915,7 @@
     }
 
     function updateAuthUI() {
+      const gateOverlay = document.getElementById("loginGateOverlay");
       const parentBanner = document.getElementById("parentModeBanner");
       const adminBanner = document.getElementById("adminActiveBanner");
       const loginBtn = document.getElementById("adminLoginBtn");
@@ -2646,12 +2934,24 @@
       const saveTopBtn = document.getElementById("saveStudentTopBtn");
       const saveBottomBtn = document.getElementById("saveStudentBottomBtn");
 
+      if (!currentAuthRole) {
+        if (gateOverlay) gateOverlay.classList.remove("hidden");
+      } else {
+        if (gateOverlay) gateOverlay.classList.add("hidden");
+      }
+
       if (isReadOnlyMode) {
         document.body.classList.add("parent-readonly");
-        if (parentBanner) parentBanner.classList.remove("hidden");
+        if (parentBanner) {
+          if (currentAuthRole === "parent") parentBanner.classList.remove("hidden");
+          else parentBanner.classList.add("hidden");
+        }
         if (adminBanner) adminBanner.classList.add("hidden");
         if (loginBtn) loginBtn.classList.remove("hidden");
-        if (logoutBtn) logoutBtn.classList.add("hidden");
+        if (logoutBtn) {
+          if (currentAuthRole === "parent") logoutBtn.classList.remove("hidden");
+          else logoutBtn.classList.add("hidden");
+        }
         if (settingsBtn) {
           settingsBtn.classList.add("hidden");
           settingsBtn.classList.remove("inline-flex");
@@ -3816,11 +4116,14 @@
     // Expose handlers globally for inline HTML attributes
     window.switchLevel = switchLevel;
     window.switchLanguage = switchLanguage;
+    window.selectLoginRoleTab = selectLoginRoleTab;
+    window.fillParentDemoLogin = fillParentDemoLogin;
+    window.submitPortalLogin = submitPortalLogin;
     window.openAdminLoginModal = openAdminLoginModal;
     window.closeAdminLoginModal = closeAdminLoginModal;
     window.resetDefaultAdminCredentials = resetDefaultAdminCredentials;
     window.submitAdminLogin = submitAdminLogin;
-    window.logoutAdmin = logoutAdmin;
+    window.logoutPortal = logoutPortal;
     window.openAdminSettingsModal = openAdminSettingsModal;
     window.closeAdminSettingsModal = closeAdminSettingsModal;
     window.saveAdminSettings = saveAdminSettings;
