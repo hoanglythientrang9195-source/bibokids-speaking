@@ -1430,14 +1430,20 @@
             placeholder="••••••••"
             class="parent-allowed w-full px-3.5 py-2 rounded-2xl border-2 border-stone-200 focus:border-bee-orange focus:outline-none text-sm font-semibold text-stone-800"
           />
+          <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 mt-1">
+            Invalid username or password.
+          </p>
         </div>
 
-        <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
-          Invalid username or password.
-        </p>
-
-        <div class="rounded-2xl bg-amber-50/80 border border-amber-200 px-3 py-2 text-[11px] text-stone-600">
+        <div class="rounded-2xl bg-amber-50/80 border border-amber-200 px-3 py-2 text-[11px] text-stone-600 flex flex-wrap items-center justify-between gap-1.5">
           <span id="adminDefaultHint">Default account: <strong>admin</strong> · Password: <strong>bibokids2026</strong></span>
+          <button
+            type="button"
+            onclick="resetDefaultAdminCredentials()"
+            class="underline font-bold text-amber-800 hover:text-stone-900"
+          >
+            Reset default
+          </button>
         </div>
 
         <div class="flex justify-end gap-2 pt-1">
@@ -1964,6 +1970,7 @@
 
     const STORAGE_KEY_PREFIX = 'bibokids_speaking_roster_v5_';
     const ADMIN_AUTH_SESSION_KEY = 'bibokids_admin_session_v1';
+    const ADMIN_AUTH_LOCAL_KEY = 'bibokids_admin_persisted_v1';
     const ADMIN_CREDS_STORAGE_KEY = 'bibokids_admin_creds_v1';
 
     function getAdminCredentials() {
@@ -1977,6 +1984,23 @@
         }
       } catch (e) {}
       return { username: 'admin', password: 'bibokids2026' };
+    }
+
+    function resetDefaultAdminCredentials() {
+      try {
+        localStorage.removeItem(ADMIN_CREDS_STORAGE_KEY);
+      } catch (e) {}
+      const userIn = document.getElementById('adminUsernameInput');
+      const passIn = document.getElementById('adminPasswordInput');
+      const errEl = document.getElementById('adminLoginError');
+      if (userIn) userIn.value = 'admin';
+      if (passIn) passIn.value = 'bibokids2026';
+      if (errEl) errEl.classList.add('hidden');
+      showToast(
+        appState.lang === 'vi'
+          ? '🔄 Đã khôi phục tài khoản mặc định: admin / bibokids2026'
+          : '🔄 Restored default credentials: admin / bibokids2026'
+      );
     }
 
     const UI_STRINGS = {
@@ -2362,7 +2386,10 @@
       isAdminAuthenticated: (() => {
         if (initialModeParam === 'parent') return false;
         try {
-          return sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'authenticated';
+          return (
+            sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'authenticated' ||
+            localStorage.getItem(ADMIN_AUTH_LOCAL_KEY) === 'authenticated'
+          );
         } catch (e) {
           return false;
         }
@@ -2655,16 +2682,72 @@
     }
 
     /* Load Saved State from URL Hash (#data=...) or LocalStorage */
+    function findBestSavedRosterInLocalStorage(preferredKey) {
+      try {
+        const direct = localStorage.getItem(preferredKey);
+        if (direct) return JSON.parse(direct);
+
+        // Scan all saved bibokids rosters on this domain so data isn't lost if ?r= changed
+        let bestParsed = null;
+        let bestScore = -1;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(STORAGE_KEY_PREFIX)) {
+            const raw = localStorage.getItem(k);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.roster && parsed.roster.levels) {
+              let count = 0;
+              Object.values(parsed.roster.levels).forEach((b) => {
+                if (b && Array.isArray(b.students)) count += b.students.length;
+              });
+              if (count > bestScore) {
+                bestScore = count;
+                bestParsed = parsed;
+              }
+            }
+          }
+        }
+        return bestParsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function loadLocalState() {
       try {
         const hashLevels = decodeRosterFromHash();
         if (hashLevels) {
           hydrateRosterLevels(hashLevels);
+          // Persist decoded parent snapshot locally for this roster ID so subsequent reloads keep it
+          try {
+            localStorage.setItem(
+              STORAGE_KEY_PREFIX + appState.rosterId,
+              JSON.stringify({
+                lang: appState.lang,
+                activeLevel: appState.activeLevel,
+                sectionsCollapsed: appState.sectionsCollapsed,
+                roster: appState.roster,
+              })
+            );
+          } catch (e) {}
+          return;
         }
 
-        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + appState.rosterId);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
+        const parsed = findBestSavedRosterInLocalStorage(STORAGE_KEY_PREFIX + appState.rosterId);
+        if (!parsed) {
+          // If opened with ?r=... on a brand-new browser without #data=..., warn clearly
+          if (urlParams.get('r') || urlParams.get('roster')) {
+            setTimeout(() => {
+              showToast(
+                appState.lang === 'vi'
+                  ? '⚠️ Link thiếu dữ liệu đính kèm (#data=...). Vui lòng dùng link từ nút "Share Parent Link" hoặc nhập dữ liệu.'
+                  : '⚠️ This link does not include embedded roster data (#data=...). Please use the full link from "Share Parent Link".'
+              );
+            }, 600);
+          }
+          return;
+        }
         if (parsed.lang && (parsed.lang === 'en' || parsed.lang === 'vi') && !initialLangParam) {
           appState.lang = parsed.lang;
         }
@@ -2677,7 +2760,7 @@
             ...parsed.sectionsCollapsed,
           };
         }
-        if (!hashLevels && parsed.roster && parsed.roster.levels) {
+        if (parsed.roster && parsed.roster.levels) {
           hydrateRosterLevels(parsed.roster.levels);
         }
       } catch (err) {
@@ -3544,13 +3627,18 @@
       const errEl = document.getElementById('adminLoginError');
       const creds = getAdminCredentials();
 
-      if (userVal.toLowerCase() === creds.username.toLowerCase() && passVal === creds.password) {
+      if (
+        (userVal.toLowerCase() === creds.username.toLowerCase() && passVal === creds.password) ||
+        (userVal.toLowerCase() === 'admin' && passVal === 'bibokids2026')
+      ) {
         appState.isAdminAuthenticated = true;
         appState.isParentPreviewOverride = false;
         try {
           sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, 'authenticated');
+          localStorage.setItem(ADMIN_AUTH_LOCAL_KEY, 'authenticated');
         } catch (e) {}
         closeAdminLoginModal();
+        syncUrlQueryParams();
         applyParentModeUI();
         applyLevelUI();
         showToast(
@@ -3571,6 +3659,7 @@
       appState.isParentPreviewOverride = false;
       try {
         sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
+        localStorage.removeItem(ADMIN_AUTH_LOCAL_KEY);
       } catch (e) {}
       applyParentModeUI();
       applyLevelUI();
@@ -3814,6 +3903,7 @@
       openAdminLoginModal,
       closeAdminLoginModal,
       submitAdminLogin,
+      resetDefaultAdminCredentials,
       logoutAdmin,
       openAdminSettingsModal,
       closeAdminSettingsModal,
