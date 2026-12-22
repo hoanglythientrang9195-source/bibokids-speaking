@@ -1519,6 +1519,18 @@
     </div>
   </div>
 
+  <!-- Confirmation Modal for Deleting a Single Unit / Test -->
+  <div id="deleteTestModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-rose-300 max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 id="deleteTestModalTitle" class="font-display font-bold text-lg text-slate-900">Delete this Unit / Test?</h3>
+      <p id="deleteTestModalText" class="text-sm text-slate-600">This Book/Unit test and its scores/comments will be removed from this student.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeDeleteTestModal()" class="px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
+        <button type="button" onclick="confirmDeleteStudentTest()" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-500 text-white hover:bg-rose-600">Delete Unit</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastMessage" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg">
     Copied to clipboard!
@@ -2026,6 +2038,7 @@
     let showRubric = false;
     let showVideoPreview = false;
     let pendingDeleteStudentId = null;
+    let pendingDeleteTestId = null;
     let hasUnsavedChanges = false;
 
     let db = null;
@@ -3284,6 +3297,67 @@
       renderAll();
     }
 
+    function requestDeleteStudentTest(testId, event) {
+      if (event) event.stopPropagation();
+      if (isReadOnlyMode) {
+        openAdminLoginModal();
+        return;
+      }
+      const stu = getActiveStudent();
+      if (!stu.tests || stu.tests.length <= 1) {
+        showToast(
+          currentLang === "vi"
+            ? "Mỗi học sinh cần giữ lại ít nhất 1 bài kiểm tra (Unit)."
+            : "Each student must keep at least 1 test (Unit)."
+        );
+        return;
+      }
+      const target = stu.tests.find((t) => t.id === testId);
+      if (!target) return;
+      pendingDeleteTestId = testId;
+      const titleEl = document.getElementById("deleteTestModalTitle");
+      const textEl = document.getElementById("deleteTestModalText");
+      if (titleEl) {
+        titleEl.textContent =
+          currentLang === "vi"
+            ? `Xóa ${target.book} · ${target.unit}?`
+            : `Delete ${target.book} · ${target.unit}?`;
+      }
+      if (textEl) {
+        textEl.textContent =
+          currentLang === "vi"
+            ? `Bài kiểm tra "${target.book} · ${target.unit}" của học sinh ${stu.studentName || ""} sẽ bị xóa.`
+            : `Remove "${target.book} · ${target.unit}" from ${stu.studentName || "this student"}?`;
+      }
+      document.getElementById("deleteTestModal").classList.remove("hidden");
+    }
+
+    function closeDeleteTestModal() {
+      pendingDeleteTestId = null;
+      document.getElementById("deleteTestModal").classList.add("hidden");
+    }
+
+    function confirmDeleteStudentTest() {
+      if (!pendingDeleteTestId || isReadOnlyMode) return;
+      const stu = getActiveStudent();
+      const target = stu.tests.find((t) => t.id === pendingDeleteTestId);
+      stu.tests = stu.tests.filter((t) => t.id !== pendingDeleteTestId);
+      if (stu.tests.length === 0) {
+        stu.tests = [createDefaultTest("Book 2", "Unit 1", todayIsoString(), "")];
+      }
+      if (!stu.tests.some((t) => t.id === stu.activeTestId)) {
+        stu.activeTestId = stu.tests[stu.tests.length - 1].id;
+      }
+      closeDeleteTestModal();
+      markUnsaved();
+      renderAll();
+      showToast(
+        currentLang === "vi"
+          ? `Đã xóa ${target ? `${target.book} · ${target.unit}` : "Unit"}`
+          : `Deleted ${target ? `${target.book} · ${target.unit}` : "Unit"}`
+      );
+    }
+
     // -------------------------------------------------------------------------
     // 8. RENDERING: ROSTER, TEST TIMELINE, SPEAKING TABLE, VIDEO & COMMENTS
     // -------------------------------------------------------------------------
@@ -3425,17 +3499,19 @@
           .map((t, index) => {
             const isSel = t.id === activeTest.id;
             const pts = calculateTestTotal(t);
+            const canDelete = !isReadOnlyMode && stu.tests.length > 1;
             return `
-              <button
-                type="button"
+              <div
                 onclick="selectStudentTest('${t.id}')"
-                class="rounded-2xl px-3 py-2 border-2 text-left transition flex items-center gap-2 ${
+                role="button"
+                tabindex="0"
+                class="rounded-2xl px-3 py-2 border-2 text-left transition flex items-center gap-2 cursor-pointer ${
                   isSel
                     ? "bg-white theme-border shadow-xs"
                     : "bg-white/60 border-slate-200 hover:bg-white"
                 }"
               >
-                <span class="w-5 h-5 rounded-full text-[10px] font-display font-bold flex items-center justify-center ${
+                <span class="w-5 h-5 rounded-full text-[10px] font-display font-bold flex items-center justify-center shrink-0 ${
                   isSel ? "theme-badge-circle text-white" : "bg-slate-200 text-slate-600"
                 }">
                   ${index + 1}
@@ -3444,7 +3520,17 @@
                   <div class="text-xs font-extrabold text-slate-900">${escapeHtml(t.book)} · ${escapeHtml(t.unit)}</div>
                   <div class="text-[10px] font-bold text-slate-500">${escapeHtml(t.date || "")} · <span class="theme-accent-text">${pts}/36</span></div>
                 </div>
-              </button>
+                ${
+                  canDelete
+                    ? `<button
+                        type="button"
+                        onclick="requestDeleteStudentTest('${t.id}', event)"
+                        title="${currentLang === "vi" ? "Xóa Unit này" : "Delete this Unit"}"
+                        class="ml-1 w-5 h-5 rounded-full bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 flex items-center justify-center text-[11px] font-extrabold transition shrink-0"
+                      >×</button>`
+                    : ""
+                }
+              </div>
             `;
           })
           .join("");
@@ -4136,6 +4222,9 @@
     window.syncAssessedBy = syncAssessedBy;
     window.selectStudentTest = selectStudentTest;
     window.addStudentTest = addStudentTest;
+    window.requestDeleteStudentTest = requestDeleteStudentTest;
+    window.closeDeleteTestModal = closeDeleteTestModal;
+    window.confirmDeleteStudentTest = confirmDeleteStudentTest;
     window.updateActiveTestMeta = updateActiveTestMeta;
     window.toggleRubricGuide = toggleRubricGuide;
     window.setScore = setScore;
