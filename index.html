@@ -1441,6 +1441,9 @@
           onclick="this.select()"
           class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-700 focus:outline-none focus:border-sky-400"
         />
+        <p id="shareShortLinkNote" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+          ✅ Link ngắn gửi Phụ huynh: Đăng nhập <strong>bibokids / bibokids</strong> để xem toàn bộ học sinh của tất cả các lớp. (Admin nhớ bấm <strong>Save &amp; Sync</strong> hoặc <strong>Backup HTML</strong> lên GitHub sau khi sửa điểm).
+        </p>
       </div>
 
       <!-- Shortened URL Result -->
@@ -3909,36 +3912,37 @@
       if (scope !== "all") params.set("l", currentLevel);
       if (scope === "student" && student && student.id) params.set("s", student.id);
 
+      const qs = params.toString();
+
+      // Default "All 3 Levels" link is always short & clean (uses Cloud Sync / Baked HTML + bibokids login)
+      if (scope === "all") {
+        return `${baseUrl}${qs ? `?${qs}` : ""}`;
+      }
+
+      // Single-student or single-class scopes include compact #data payload as an offline fallback
       let encodedHash = "";
       try {
         const subset = {};
-        const levelsToPack = scope === "all" ? ["beelittle", "beeginner", "beeyond"] : [currentLevel];
-        levelsToPack.forEach((lvlKey) => {
-          const lvlState = stateByLevel[lvlKey] || loadLevelFromLocal(lvlKey);
-          if (!lvlState || !Array.isArray(lvlState.students)) return;
-          if (scope === "student" && lvlKey === currentLevel && student) {
-            subset[lvlKey] = {
+        const lvlState = stateByLevel[currentLevel] || loadLevelFromLocal(currentLevel);
+        if (lvlState && Array.isArray(lvlState.students)) {
+          if (scope === "student" && student) {
+            subset[currentLevel] = {
               activeStudentId: student.id,
               students: [student]
             };
           } else {
-            subset[lvlKey] = {
+            subset[currentLevel] = {
               activeStudentId: lvlState.activeStudentId,
               students: lvlState.students
             };
           }
-        });
+        }
         const minified = minifyRosterForHash(subset);
         encodedHash = encodePayloadToHash(minified);
       } catch (e) {
         console.warn("Unable to encode roster into share URL", e);
       }
 
-      const qs = params.toString();
-      // If cloud sync is active and scope is "all", prefer the short ?cid=... link while keeping #data fallback only when needed
-      if (hasValidCloudId && scope === "all" && isCloudReady) {
-        return `${baseUrl}?${qs}`;
-      }
       return `${baseUrl}${qs ? `?${qs}` : ""}${encodedHash ? `#data=${encodedHash}` : ""}`;
     }
 
@@ -4007,8 +4011,19 @@
       const url = buildShareParentUrl(scope);
       const input = document.getElementById("shareGeneratedUrlInput");
       const lenBadge = document.getElementById("shareUrlLengthBadge");
+      const noteEl = document.getElementById("shareShortLinkNote");
       if (input) input.value = url;
       if (lenBadge) lenBadge.textContent = `${url.length} chars`;
+      if (noteEl) {
+        noteEl.innerHTML =
+          scope === "all"
+            ? (currentLang === "vi"
+                ? `✅ Link ngắn gửi Phụ huynh: Đăng nhập <strong>bibokids / bibokids</strong> để xem toàn bộ học sinh của tất cả các lớp. (Admin nhớ bấm <strong>Save &amp; Sync</strong> hoặc <strong>Backup HTML</strong> lên GitHub sau khi sửa điểm).`
+                : `✅ Short school link: Parents sign in with <strong>bibokids / bibokids</strong> to browse all classes &amp; students. (Admin: click <strong>Save &amp; Sync</strong> or <strong>Backup HTML</strong> after edits.)`)
+            : (currentLang === "vi"
+                ? `ℹ️ Link riêng cho ${scope === "student" ? "1 học sinh" : "lớp hiện tại"} (có kèm dữ liệu nén dự phòng). Bạn có thể bấm <strong>Shorten URL</strong> để rút gọn thêm.`
+                : `ℹ️ Scoped link for ${scope === "student" ? "1 student" : "the current class"} (includes compact data fallback). Click <strong>Shorten URL</strong> if you want it even shorter.`);
+      }
       const box = document.getElementById("shortenedUrlBox");
       if (box) box.classList.add("hidden");
     }
@@ -4187,8 +4202,8 @@
         });
       }
 
-      // Auto-open in Parent View-Only Mode when someone visits a shared link (#data=... or ?cid=...)
-      if ((loadedFromUrl || urlParams.get("cid")) && !currentAuthRole) {
+      // Require login via the Portal Login Gate for standard short links (bibokids / bibokids for Parents)
+      if (loadedFromUrl && !currentAuthRole) {
         currentAuthRole = "parent";
         isAdminAuthenticated = false;
         isReadOnlyMode = true;
