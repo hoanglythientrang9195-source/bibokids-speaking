@@ -3901,66 +3901,92 @@
         baseUrl = "https://hoanglythientrang9195-source.github.io/bibokids-speaking/";
       }
       const cid = localStorage.getItem(PUBLIC_CLOUD_ID_KEY);
-      // If cloud sync ID is active, return ultra-short single link for the whole school!
-      if (cid && cid !== DEFAULT_SCHOOL_CLOUD_ID && scope === "all") {
-        return `${baseUrl}?cid=${cid}`;
-      }
+      const hasValidCloudId = cid && cid !== DEFAULT_SCHOOL_CLOUD_ID;
 
       const student = getActiveStudent();
       const params = new URLSearchParams();
-      if (cid && cid !== DEFAULT_SCHOOL_CLOUD_ID) params.set("cid", cid);
+      if (hasValidCloudId) params.set("cid", cid);
       if (scope !== "all") params.set("l", currentLevel);
       if (scope === "student" && student && student.id) params.set("s", student.id);
 
       let encodedHash = "";
-      if (!cid || cid === DEFAULT_SCHOOL_CLOUD_ID) {
-        try {
-          const subset = {};
-          const levelsToPack = scope === "all" ? ["beelittle", "beeginner", "beeyond"] : [currentLevel];
-          levelsToPack.forEach((lvlKey) => {
-            const lvlState = stateByLevel[lvlKey];
-            if (!lvlState || !Array.isArray(lvlState.students)) return;
-            if (scope === "student" && lvlKey === currentLevel && student) {
-              subset[lvlKey] = {
-                activeStudentId: student.id,
-                students: [student]
-              };
-            } else {
-              subset[lvlKey] = {
-                activeStudentId: lvlState.activeStudentId,
-                students: lvlState.students
-              };
-            }
-          });
-          const minified = minifyRosterForHash(subset);
-          encodedHash = encodePayloadToHash(minified);
-        } catch (e) {
-          console.warn("Unable to encode roster into share URL", e);
-        }
+      try {
+        const subset = {};
+        const levelsToPack = scope === "all" ? ["beelittle", "beeginner", "beeyond"] : [currentLevel];
+        levelsToPack.forEach((lvlKey) => {
+          const lvlState = stateByLevel[lvlKey] || loadLevelFromLocal(lvlKey);
+          if (!lvlState || !Array.isArray(lvlState.students)) return;
+          if (scope === "student" && lvlKey === currentLevel && student) {
+            subset[lvlKey] = {
+              activeStudentId: student.id,
+              students: [student]
+            };
+          } else {
+            subset[lvlKey] = {
+              activeStudentId: lvlState.activeStudentId,
+              students: lvlState.students
+            };
+          }
+        });
+        const minified = minifyRosterForHash(subset);
+        encodedHash = encodePayloadToHash(minified);
+      } catch (e) {
+        console.warn("Unable to encode roster into share URL", e);
       }
 
       const qs = params.toString();
+      // If cloud sync is active and scope is "all", prefer the short ?cid=... link while keeping #data fallback only when needed
+      if (hasValidCloudId && scope === "all" && isCloudReady) {
+        return `${baseUrl}?${qs}`;
+      }
       return `${baseUrl}${qs ? `?${qs}` : ""}${encodedHash ? `#data=${encodedHash}` : ""}`;
     }
 
     async function copyParentShareLink() {
+      // Ensure latest edits from all 3 levels are loaded & saved before building link
+      ["beelittle", "beeginner", "beeyond"].forEach((lvl) => {
+        if (!stateByLevel[lvl]) stateByLevel[lvl] = loadLevelFromLocal(lvl);
+      });
       if (!isReadOnlyMode) {
         persistAllLevelsToLocal();
-        await syncAllToCloudNow();
         hasUnsavedChanges = false;
-        updateSaveStatusBadge("saved");
+        updateSaveStatusBadge("saving");
+        syncAllToCloudNow()
+          .then(() => {
+            updateSaveStatusBadge("saved");
+            const modal = document.getElementById("shareLinkModal");
+            if (modal && !modal.classList.contains("hidden")) {
+              setShareScope(currentShareScope);
+            }
+          })
+          .catch(() => {
+            updateSaveStatusBadge("saved");
+          });
       }
+      currentShareScope = "all";
       openShareLinkModal();
+      const url = buildShareParentUrl("all");
+      if (url) {
+        copyTextToClipboard(
+          url,
+          currentLang === "vi"
+            ? "Đã tạo & sao chép link xem tất cả học sinh cho Phụ huynh!"
+            : "School-wide Parent link created & copied!"
+        );
+      }
     }
 
     function openShareLinkModal() {
-      document.getElementById("shortenedUrlBox").classList.add("hidden");
+      const box = document.getElementById("shortenedUrlBox");
+      if (box) box.classList.add("hidden");
       setShareScope(currentShareScope);
-      document.getElementById("shareLinkModal").classList.remove("hidden");
+      const modal = document.getElementById("shareLinkModal");
+      if (modal) modal.classList.remove("hidden");
     }
 
     function closeShareLinkModal() {
-      document.getElementById("shareLinkModal").classList.add("hidden");
+      const modal = document.getElementById("shareLinkModal");
+      if (modal) modal.classList.add("hidden");
     }
 
     function setShareScope(scope) {
@@ -3983,15 +4009,20 @@
       const lenBadge = document.getElementById("shareUrlLengthBadge");
       if (input) input.value = url;
       if (lenBadge) lenBadge.textContent = `${url.length} chars`;
-      document.getElementById("shortenedUrlBox").classList.add("hidden");
+      const box = document.getElementById("shortenedUrlBox");
+      if (box) box.classList.add("hidden");
     }
 
     function copyModalShareUrl() {
-      const url = document.getElementById("shareGeneratedUrlInput")?.value || "";
-      if (!url) return;
+      const input = document.getElementById("shareGeneratedUrlInput");
+      const url = input?.value || "";
+      if (!url) {
+        showToast(currentLang === "vi" ? "Chưa có đường link để sao chép." : "No link available to copy.");
+        return;
+      }
       copyTextToClipboard(
         url,
-        currentLang === "vi" ? "Đã sao chép link chỉ xem cho Phụ huynh!" : "Copied Parent view-only link!"
+        currentLang === "vi" ? "Đã sao chép link cho Phụ huynh!" : "Copied Parent view-only link!"
       );
     }
 
@@ -4154,6 +4185,13 @@
         ["beelittle", "beeginner", "beeyond"].forEach((lvl) => {
           stateByLevel[lvl] = loadLevelFromLocal(lvl);
         });
+      }
+
+      // Auto-open in Parent View-Only Mode when someone visits a shared link (#data=... or ?cid=...)
+      if ((loadedFromUrl || urlParams.get("cid")) && !currentAuthRole) {
+        currentAuthRole = "parent";
+        isAdminAuthenticated = false;
+        isReadOnlyMode = true;
       }
 
       const missingBanner = document.getElementById("missingDataBanner");
